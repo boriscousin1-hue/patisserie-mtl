@@ -8,10 +8,21 @@ Ce document grossit à chaque étape. Cocher au fur et à mesure.
 ## 1. Pour démarrer le développement (gratuit, environ 15 minutes)
 
 - [ ] Créer un compte Shopify Partners : <https://www.shopify.com/partners>
-- [ ] Depuis ce compte, créer une **boutique de développement**. Elle est gratuite et sans limite de temps. On la passera au forfait Basic au lancement.
-- [ ] Noter son adresse `xxx.myshopify.com` et la donner à Claude (elle remplacera les `[À REMPLACER : boutique]`).
+- [ ] Ouvrir le **Dev Dashboard** : <https://dev.shopify.com/dashboard/> (aussi accessible depuis le Partner Dashboard : **Stores**, ou ton nom, puis **Dev dashboard**).
+- [ ] Barre de gauche : **Stores** > **Create store** > type **Dev**.
+- [ ] Nom : `patisserie-mtl-dev`. Il fixe l'adresse `patisserie-mtl-dev.myshopify.com`, qu'on ne peut plus changer.
+- [ ] Forfait : **Basic**, celui du lancement, pour tester le B2B dans les mêmes conditions.
+- [ ] Ne pas cocher **Test a feature preview** (sinon, pas d'accès aux domaines).
+- [ ] **Create store**, puis se connecter à la boutique.
+- [ ] Donner l'adresse `xxx.myshopify.com` à Claude (elle remplacera les `[À REMPLACER : boutique]`).
 - [ ] Au premier `shopify theme dev`, se connecter dans le navigateur qui s'ouvre.
-- [ ] Créer un dépôt GitHub **privé**, vide (sans README ni licence), nommé `patisserie-mtl`, et donner son adresse à Claude.
+- [x] Dépôt GitHub privé `patisserie-mtl` créé (09/12/2026).
+
+À savoir sur la boutique de développement (doc Shopify, déc. 2026) :
+
+- Elle est gratuite, toujours protégée par un mot de passe et sert uniquement aux tests : pas de vraies ventes, seulement des commandes test (passerelle « Bogus »).
+- **Elle ne pourra pas devenir la vraie boutique** : Shopify ne permet pas de la convertir. Au lancement, on ouvre une vraie boutique au forfait Basic, on y envoie le thème depuis Git, puis on recrée produits, métachamps et réglages à partir de `docs/produits-exemple.csv` et de ce document. C'est pour ça que tout est consigné ici.
+- Pour installer une application tierce (par exemple, les créneaux de livraison), Shopify demande de vérifier ton identité.
 
 ## 2. Langues de la boutique
 
