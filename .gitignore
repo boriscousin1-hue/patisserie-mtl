@@ -1,0 +1,17 @@
+# Shopify CLI
+.shopify/
+config.yml
+
+# Système et éditeur
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+
+# Divers
+node_modules/
+*.log
+*.zip
+.env
+.claude/settings.local.json

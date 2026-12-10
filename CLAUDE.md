@@ -1,0 +1,45 @@
+# patisserie-mtl : thème Shopify
+
+Thème Shopify d'une pâtisserie montréalaise 100 % végétale (nom de code ; nom réel à venir).
+Référence complète : `docs/brief.md`. Le relire en cas de doute. Communiquer avec Boris en **français**.
+
+## Pile technique
+
+- Shopify, forfait Basic, avec les fonctions **B2B natives** (entreprises, catalogues, règles de quantité, paiement à terme). Pas de headless.
+- Thème basé sur **Horizon 4.5.0** (Shopify). On personnalise sa structure (sections, blocs, réglages), on ne la réécrit pas.
+- Liquid, CSS, JavaScript natif et composants web, comme Horizon. Pas de framework, pas de jQuery, pas d'étape de build.
+- Panier, paiement, taxes et comptes clients : ceux de Shopify, jamais reconstruits.
+- Doc Shopify : serveur **Shopify Dev MCP** (`.mcp.json`). Le consulter avant d'utiliser un objet Liquid, un filtre ou un réglage plutôt que deviner.
+
+## Commandes (PowerShell, une par ligne, jamais `&&`)
+
+```powershell
+shopify theme dev --store [À REMPLACER : boutique].myshopify.com
+shopify theme check --fail-level error
+shopify theme push --unpublished
+shopify theme list
+```
+
+## Règles
+
+1. Une étape = un commit, message en anglais avec préfixe (`feat:`, `fix:`, `chore:`, `docs:`), puis push.
+2. `shopify theme check --fail-level error` doit passer sans erreur avant chaque commit.
+3. **Jamais** `shopify theme publish`, ni de push sur le thème en ligne. Aperçu partagé : `shopify theme push --unpublished`.
+4. Ne jamais toucher aux réglages ou données de la boutique (produits, clients, commandes, taxes, applications). Tout ce que Boris doit faire va dans `docs/configuration-admin.md`.
+5. Aucune application payante ni dépendance lourde sans accord.
+6. Inconnu → marqueur `[À REMPLACER : …]`, jamais une valeur inventée.
+7. Dépôt GitHub **privé** : la licence d'Horizon interdit de redistribuer un thème dérivé.
+
+## Conventions
+
+- **Textes** : jamais en dur. Clés dans `locales/fr.json` et `locales/en.default.json` (les deux à chaque ajout), réglages de l'éditeur dans `*.schema.json`. Nos clés sont regroupées sous un espace de noms dédié pour les distinguer de celles d'Horizon.
+- **Ton** : chaleureux, gourmand, québécois, vouvoiement, phrases courtes. « Végane » n'apparaît jamais dans un titre ou une accroche ; « 100 % végétal » reste discret (badge, FAQ, page Pros).
+- **Prix** : toujours depuis Shopify, jamais codés en dur.
+- **Contenu structuré** : métachamps et métaobjets plutôt que du texte en dur ; chaque définition est décrite dans `docs/configuration-admin.md`.
+- **Fichiers ajoutés** : préfixer nos sections, blocs et snippets par `pm-` pour les distinguer d'Horizon et faciliter ses mises à jour.
+- **Mobile d'abord**, WCAG 2.1 AA (contraste, clavier, focus visible, textes alternatifs), Lighthouse mobile ≥ 90.
+- Photos : images de remplacement neutres, jamais de banque d'images présentée comme nos produits. Aucun faux avis.
+
+## Mettre à jour Horizon plus tard
+
+Le premier commit est Horizon 4.5.0 intact. Pour une nouvelle version : cloner Horizon à part, comparer avec ce commit, reporter les changements fichier par fichier (nos fichiers `pm-*` ne sont pas concernés).
