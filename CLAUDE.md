@@ -14,7 +14,7 @@ Référence complète : `docs/brief.md`. Le relire en cas de doute. Communiquer 
 ## Commandes (PowerShell, une par ligne, jamais `&&`)
 
 ```powershell
-shopify theme dev --store [À REMPLACER : boutique].myshopify.com
+shopify theme dev --store patisserie-mtl-dev.myshopify.com
 shopify theme check --fail-level error
 shopify theme push --unpublished
 shopify theme list

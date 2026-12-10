@@ -11,7 +11,7 @@ Prérequis : Node.js 20 ou plus récent, Git, et un accès à la boutique Shopif
 
 ```powershell
 npm install -g @shopify/cli
-git clone [À REMPLACER : URL du dépôt GitHub]
+git clone https://github.com/boriscousin1-hue/patisserie-mtl.git
 cd patisserie-mtl
 ```
 
@@ -19,7 +19,7 @@ cd patisserie-mtl
 
 | Commande | Rôle |
 | --- | --- |
-| `shopify theme dev --store [À REMPLACER].myshopify.com` | Aperçu local, rechargé à chaque modification. La première fois, la CLI ouvre le navigateur pour se connecter. |
+| `shopify theme dev --store patisserie-mtl-dev.myshopify.com` | Aperçu local, rechargé à chaque modification. La première fois, la CLI ouvre le navigateur pour se connecter. |
 | `shopify theme check --fail-level error` | Vérifie le thème. Doit passer sans erreur avant chaque commit. |
 | `shopify theme push --unpublished` | Envoie le thème comme **nouveau thème non publié**, pour partager un aperçu. |
 | `shopify theme list` | Liste les thèmes de la boutique. |

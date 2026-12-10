@@ -7,15 +7,10 @@ Ce document grossit à chaque étape. Cocher au fur et à mesure.
 
 ## 1. Pour démarrer le développement (gratuit, environ 15 minutes)
 
-- [ ] Créer un compte Shopify Partners : <https://www.shopify.com/partners>
-- [ ] Ouvrir le **Dev Dashboard** : <https://dev.shopify.com/dashboard/> (aussi accessible depuis le Partner Dashboard : **Stores**, ou ton nom, puis **Dev dashboard**).
-- [ ] Barre de gauche : **Stores** > **Create store** > type **Dev**.
-- [ ] Nom : `patisserie-mtl-dev`. Il fixe l'adresse `patisserie-mtl-dev.myshopify.com`, qu'on ne peut plus changer.
-- [ ] Forfait : **Basic**, celui du lancement, pour tester le B2B dans les mêmes conditions.
-- [ ] Ne pas cocher **Test a feature preview** (sinon, pas d'accès aux domaines).
-- [ ] **Create store**, puis se connecter à la boutique.
-- [ ] Donner l'adresse `xxx.myshopify.com` à Claude (elle remplacera les `[À REMPLACER : boutique]`).
+- [x] Compte Shopify Partners créé (organisation « MTL-Pâtisserie »).
+- [x] Boutique de développement créée via le Dev Dashboard (<https://dev.shopify.com/dashboard/>) : **patisserie-mtl-dev.myshopify.com**, type Dev (09/12/2026).
 - [ ] Au premier `shopify theme dev`, se connecter dans le navigateur qui s'ouvre.
+- [ ] Ne pas payer l'« App Store registration » (19 $ US) proposée dans les réglages de l'organisation : elle sert à publier des applications, pas à faire un thème.
 - [x] Dépôt GitHub privé `patisserie-mtl` créé (09/12/2026).
 
 À savoir sur la boutique de développement (doc Shopify, déc. 2026) :
