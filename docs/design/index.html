@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux directions visuelles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&family=Young+Serif&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font: 400 1.0625rem/1.55 system-ui, sans-serif; color: #222; background: #fafafa; }
+  .wrap { width: min(100% - 2.5rem, 68rem); margin: 0 auto; padding-block: 3rem; }
+  h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); margin: 0 0 .5rem; }
+  .intro { max-width: 60ch; margin: 0 0 2.5rem; color: #555; }
+  .grid { display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .grid { grid-template-columns: 1fr 1fr; } }
+  .dir { border-radius: 16px; overflow: hidden; border: 1px solid #ddd; background: #fff; display: flex; flex-direction: column; }
+  .sample { padding: 2rem 1.5rem; min-height: 15rem; display: flex; flex-direction: column; justify-content: end; gap: 1rem; }
+  .a .sample { background: #F3D98B; color: #2B1810; }
+  .a .sample h2 { font: 800 clamp(2.25rem, 7vw, 3.25rem)/.9 "Bricolage Grotesque", sans-serif; letter-spacing: -.045em; margin: 0; }
+  .a .sample h2 span { display: block; color: #B0243A; }
+  .a .sample p { font: 400 1rem/1.5 Figtree, sans-serif; margin: 0; }
+  .b .sample { background: #FCFCFA; color: #1E3B30; border-bottom: 1px solid #ddd; }
+  .b .sample h2 { font: 400 clamp(2rem, 6vw, 2.75rem)/1.05 "Young Serif", serif; margin: 0; }
+  .b .sample p { font: 400 1.0625rem/1.5 Karla, sans-serif; margin: 0; }
+  .body { padding: 1.5rem; display: grid; gap: 1rem; flex: 1; }
+  .body h3 { margin: 0; font-size: 1.25rem; }
+  .swatches { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+  .swatches li { display: flex; align-items: center; gap: .4rem; font-size: .875rem; }
+  .swatches i { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid rgb(0 0 0 / .15); display: inline-block; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; font-size: .9375rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: #444; }
+  .open { margin-top: auto; display: inline-flex; justify-content: center; padding: .875rem 1.25rem; border-radius: 999px; background: #222; color: #fff; text-decoration: none; font-weight: 600; }
+  .open:focus-visible { outline: 3px solid #0a58ca; outline-offset: 3px; }
+  .tip { margin-top: 2.5rem; color: #555; font-size: .9375rem; max-width: 64ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Deux directions visuelles</h1>
+  <p class="intro">Même contenu, deux personnalités. Ouvrez chaque maquette, regardez-la aussi sur téléphone. Vous pouvez choisir l'une, ou mélanger (par exemple la palette de l'une et les polices de l'autre).</p>
+
+  <div class="grid">
+    <article class="dir a">
+      <div class="sample">
+        <h2>Commandez mercredi. <span>Croquez samedi.</span></h2>
+        <p>Croissants qui feuillettent pour vrai, gâteaux de fête moelleux.</p>
+      </div>
+      <div class="body">
+        <h3>A. Le comptoir</h3>
+        <p>Énergique et graphique, comme l'enseigne d'une boulangerie de quartier. Le rendez-vous du samedi est au cœur du design : un « billet de fournée » affiche la date limite de la semaine.</p>
+        <ul class="swatches" aria-label="Palette">
+          <li><i style="background:#F3D98B"></i>Beurre</li>
+          <li><i style="background:#2B1810"></i>Cacao</li>
+          <li><i style="background:#B0243A"></i>Framboise</li>
+          <li><i style="background:#DCE3BC"></i>Pistache</li>
+          <li><i style="background:#FFFDF7"></i>Blanc</li>
+        </ul>
+        <dl>
+          <dt>Titres</dt><dd>Bricolage Grotesque, très gras, serré</dd>
+          <dt>Texte</dt><dd>Figtree</dd>
+          <dt>Forme</dt><dd>Boutons ronds, gros titres, contours épais</dd>
+        </dl>
+        <a class="open" href="direction-a-comptoir.html">Ouvrir la maquette A</a>
+      </div>
+    </article>
+
+    <article class="dir b">
+      <div class="sample">
+        <h2>Des croissants qui feuillettent pour vrai.</h2>
+        <p>Viennoiseries et gâteaux de fête, faits à Montréal.</p>
+      </div>
+      <div class="body">
+        <h3>B. La carte</h3>
+        <p>Calme et éditoriale, les photos d'abord. Les produits sont présentés comme la carte d'un café, avec leurs prix au bout de pointillés. Vert forêt et érable, pour un clin d'œil au Québec.</p>
+        <ul class="swatches" aria-label="Palette">
+          <li><i style="background:#1E3B30"></i>Forêt</li>
+          <li><i style="background:#9A5B12"></i>Érable</li>
+          <li><i style="background:#E0A23A"></i>Érable clair</li>
+          <li><i style="background:#F1E8DC"></i>Cajou</li>
+          <li><i style="background:#FCFCFA"></i>Farine</li>
+        </ul>
+        <dl>
+          <dt>Titres</dt><dd>Young Serif</dd>
+          <dt>Texte</dt><dd>Karla</dd>
+          <dt>Forme</dt><dd>Angles presque droits, grandes photos, beaucoup d'air</dd>
+        </dl>
+        <a class="open" href="direction-b-carte.html">Ouvrir la maquette B</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="tip">Les quatre polices font partie de la bibliothèque de Shopify : elles seront chargées par Shopify, sans fichier à héberger. Toutes les couleurs de texte respectent le contraste WCAG AA. Les photos sont des emplacements neutres : elles seront remplacées par les vôtres.</p>
+</div>
+</body>
+</html>
