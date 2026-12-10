@@ -1,0 +1,148 @@
+{%- doc -%}
+  Informations produit dépliables, lues dans les métachamps custom.* :
+  ingrédients, allergènes (+ mention de contamination croisée, toujours affichée), conservation,
+  portions, et instructions de cuisson réservées aux clients pros connectés (customer.b2b?).
+  Une rangée sans donnée n'est pas affichée.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign mf = product.metafields.custom
+
+  assign cross_contamination = block.settings.cross_contamination
+  if cross_contamination == blank
+    assign cross_contamination = 'pm.produit.cross_contamination' | t
+  endif
+
+  assign show_cuisson = false
+  if customer and customer.b2b? and mf.cuisson != blank
+    assign show_cuisson = true
+  endif
+-%}
+
+<div class="pm-infos" {{ block.shopify_attributes }}>
+  {%- if mf.portions != blank -%}
+    <p class="pm-infos__portions">{{ 'pm.produit.portions_value' | t: count: mf.portions.value }}</p>
+  {%- endif -%}
+
+  {%- if mf.ingredients != blank -%}
+    <details class="pm-infos__row"{% if block.settings.open_first %} open{% endif %}>
+      <summary class="pm-infos__summary">{{ 'pm.produit.ingredients' | t }}</summary>
+      <div class="pm-infos__content">{{ mf.ingredients.value | escape | newline_to_br }}</div>
+    </details>
+  {%- endif -%}
+
+  <details class="pm-infos__row">
+    <summary class="pm-infos__summary">{{ 'pm.produit.allergens' | t }}</summary>
+    <div class="pm-infos__content">
+      {%- if mf.allergenes != blank -%}
+        {%- assign allergen_list = mf.allergenes.value | join: ', ' | escape -%}
+        <p>{{ 'pm.produit.allergens_contains' | t: list: allergen_list }}</p>
+      {%- endif -%}
+      <p>{{ cross_contamination | escape }}</p>
+    </div>
+  </details>
+
+  {%- if mf.conservation != blank -%}
+    <details class="pm-infos__row">
+      <summary class="pm-infos__summary">{{ 'pm.produit.conservation' | t }}</summary>
+      <div class="pm-infos__content">{{ mf.conservation.value | escape | newline_to_br }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- if show_cuisson -%}
+    <details class="pm-infos__row">
+      <summary class="pm-infos__summary">{{ 'pm.produit.cuisson' | t }}</summary>
+      <div class="pm-infos__content">{{ mf.cuisson.value | escape | newline_to_br }}</div>
+    </details>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .pm-infos {
+    width: 100%;
+  }
+
+  .pm-infos__portions {
+    margin: 0 0 1rem;
+    font-weight: 700;
+  }
+
+  .pm-infos__row {
+    border-top: 1px solid rgb(var(--color-foreground-rgb) / 0.25);
+  }
+
+  .pm-infos__row:last-child {
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.25);
+  }
+
+  .pm-infos__summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3rem;
+    padding-block: 0.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+  }
+
+  .pm-infos__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pm-infos__summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .pm-infos__row[open] > .pm-infos__summary::after {
+    content: '−';
+  }
+
+  .pm-infos__content {
+    padding-bottom: 1.25rem;
+    max-width: 60ch;
+  }
+
+  .pm-infos__content p {
+    margin: 0 0 0.75rem;
+  }
+
+  .pm-infos__content p:last-child {
+    margin-bottom: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:pm.blocks.infos_produit",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:pm.settings.infos_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:pm.settings.open_first",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "cross_contamination",
+      "label": "t:pm.settings.cross_contamination",
+      "info": "t:pm.settings.cross_contamination_info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:pm.blocks.infos_produit"
+    }
+  ]
+}
+{% endschema %}

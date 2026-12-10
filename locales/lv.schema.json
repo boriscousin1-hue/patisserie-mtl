@@ -1143,7 +1143,9 @@
     },
     "blocks": {
       "cutoff": "Order deadline",
-      "step": "Step"
+      "step": "Step",
+      "badge_vegetal": "100% plant-based badge",
+      "infos_produit": "Product information"
     },
     "settings": {
       "heading": "Heading",
@@ -1164,7 +1166,12 @@
       "pickup_day": "Bake day",
       "carte_info": "Each product shows its tagline (custom.accroche metafield), or else the start of its description. Prices come from Shopify.",
       "partenaires_info": "Locations come from the “Partner location” metaobjects (Content > Metaobjects).",
-      "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser."
+      "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser.",
+      "badge_info": "Shown only when the custom.vegetal product metafield is checked.",
+      "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Baking instructions are only shown to signed-in B2B customers.",
+      "open_first": "Open “Ingredients” by default",
+      "cross_contamination": "Cross-contamination notice (optional)",
+      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language."
     },
     "days": {
       "sunday": "Sunday",

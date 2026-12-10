@@ -415,6 +415,17 @@
     },
     "partenaires": {
       "editor_empty": "No partner locations yet. Add “Partner location” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+    },
+    "produit": {
+      "badge_vegetal": "100% plant-based",
+      "badge_editor": "“100% plant-based” badge: shown when the custom.vegetal metafield is checked.",
+      "portions_value": "{{ count }} servings",
+      "ingredients": "Ingredients",
+      "allergens": "Allergens",
+      "allergens_contains": "Contains: {{ list }}.",
+      "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
+      "conservation": "Storage",
+      "cuisson": "Baking instructions"
     }
   }
 }

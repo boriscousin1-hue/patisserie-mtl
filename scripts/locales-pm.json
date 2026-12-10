@@ -15,6 +15,17 @@
     },
     "partenaires": {
       "editor_empty": "Aucun point de vente partenaire pour l'instant. Ajoutez des entrées « Point de vente partenaire » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    },
+    "produit": {
+      "badge_vegetal": "100 % végétal",
+      "badge_editor": "Badge « 100 % végétal » : visible quand le métachamp custom.vegetal est coché.",
+      "portions_value": "{{ count }} portions",
+      "ingredients": "Ingrédients",
+      "allergens": "Allergènes",
+      "allergens_contains": "Contient : {{ list }}.",
+      "cross_contamination": "Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes.",
+      "conservation": "Conservation",
+      "cuisson": "Instructions de cuisson"
     }
   },
   "en.default.json": {
@@ -33,17 +44,30 @@
     },
     "partenaires": {
       "editor_empty": "No partner locations yet. Add “Partner location” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+    },
+    "produit": {
+      "badge_vegetal": "100% plant-based",
+      "badge_editor": "“100% plant-based” badge: shown when the custom.vegetal metafield is checked.",
+      "portions_value": "{{ count }} servings",
+      "ingredients": "Ingredients",
+      "allergens": "Allergens",
+      "allergens_contains": "Contains: {{ list }}.",
+      "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
+      "conservation": "Storage",
+      "cuisson": "Baking instructions"
     }
   },
   "fr.schema.json": {
     "sections": {
       "carte": "Carte de la semaine",
-      "etapes": "Comment ça marche (étapes)",
-      "partenaires": "Points de vente partenaires"
+      "etapes": "Comment ça marche",
+      "partenaires": "Points de vente"
     },
     "blocks": {
       "cutoff": "Date limite de commande",
-      "step": "Étape"
+      "step": "Étape",
+      "badge_vegetal": "Badge 100 % végétal",
+      "infos_produit": "Informations produit"
     },
     "settings": {
       "heading": "Titre",
@@ -64,7 +88,12 @@
       "pickup_day": "Jour de la fournée",
       "carte_info": "Chaque produit affiche son accroche (métachamp custom.accroche), ou à défaut le début de sa description. Les prix viennent de Shopify.",
       "partenaires_info": "Les points de vente viennent des métaobjets « Point de vente partenaire » (Contenu > Métaobjets).",
-      "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur."
+      "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur.",
+      "badge_info": "Affiché seulement si le métachamp produit custom.vegetal est coché.",
+      "infos_info": "Lit les métachamps custom.ingredients, custom.allergenes, custom.conservation, custom.portions et custom.cuisson. Les instructions de cuisson ne s'affichent qu'aux clients pros connectés.",
+      "open_first": "Ouvrir « Ingrédients » par défaut",
+      "cross_contamination": "Mention de contamination croisée (facultatif)",
+      "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues."
     },
     "days": {
       "sunday": "Dimanche",
@@ -97,7 +126,9 @@
     },
     "blocks": {
       "cutoff": "Order deadline",
-      "step": "Step"
+      "step": "Step",
+      "badge_vegetal": "100% plant-based badge",
+      "infos_produit": "Product information"
     },
     "settings": {
       "heading": "Heading",
@@ -118,7 +149,12 @@
       "pickup_day": "Bake day",
       "carte_info": "Each product shows its tagline (custom.accroche metafield), or else the start of its description. Prices come from Shopify.",
       "partenaires_info": "Locations come from the “Partner location” metaobjects (Content > Metaobjects).",
-      "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser."
+      "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser.",
+      "badge_info": "Shown only when the custom.vegetal product metafield is checked.",
+      "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Baking instructions are only shown to signed-in B2B customers.",
+      "open_first": "Open “Ingredients” by default",
+      "cross_contamination": "Cross-contamination notice (optional)",
+      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language."
     },
     "days": {
       "sunday": "Sunday",

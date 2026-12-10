@@ -1138,12 +1138,14 @@
   "pm": {
     "sections": {
       "carte": "Carte de la semaine",
-      "etapes": "Comment ça marche (étapes)",
-      "partenaires": "Points de vente partenaires"
+      "etapes": "Comment ça marche",
+      "partenaires": "Points de vente"
     },
     "blocks": {
       "cutoff": "Date limite de commande",
-      "step": "Étape"
+      "step": "Étape",
+      "badge_vegetal": "Badge 100 % végétal",
+      "infos_produit": "Informations produit"
     },
     "settings": {
       "heading": "Titre",
@@ -1164,7 +1166,12 @@
       "pickup_day": "Jour de la fournée",
       "carte_info": "Chaque produit affiche son accroche (métachamp custom.accroche), ou à défaut le début de sa description. Les prix viennent de Shopify.",
       "partenaires_info": "Les points de vente viennent des métaobjets « Point de vente partenaire » (Contenu > Métaobjets).",
-      "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur."
+      "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur.",
+      "badge_info": "Affiché seulement si le métachamp produit custom.vegetal est coché.",
+      "infos_info": "Lit les métachamps custom.ingredients, custom.allergenes, custom.conservation, custom.portions et custom.cuisson. Les instructions de cuisson ne s'affichent qu'aux clients pros connectés.",
+      "open_first": "Ouvrir « Ingrédients » par défaut",
+      "cross_contamination": "Mention de contamination croisée (facultatif)",
+      "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues."
     },
     "days": {
       "sunday": "Dimanche",

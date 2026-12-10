@@ -73,9 +73,61 @@ Utilisé par la carte de la semaine (sinon, elle affiche le début de la descrip
 
 ### Réglages dans l'éditeur de thème (après l'import des produits, étape 4)
 
-- [ ] Section **Carte de la semaine** : choisir la collection des produits pour particuliers (elle affiche toute la boutique, « all », en attendant).
+- [x] Section **Carte de la semaine** et bouton **Commander pour samedi** : déjà reliés à la collection `particuliers` (à créer, voir 5.2).
 - [ ] Section **Accueil : photo et accroche** : quand la photo existe, Média d'arrière-plan > Image. Le fond sauge est provisoire.
-- [ ] Bouton **Commander pour samedi** : pointer vers la collection des particuliers.
+
+## 5. Produits, collections et fiche produit (étape 4)
+
+À faire **dans cet ordre** : les définitions de métachamps d'abord, sinon l'import ignore ces colonnes.
+
+### 5.1 Définitions de métachamps produit
+
+Paramètres > Métachamps et métaobjets > Produits > Ajouter une définition. Pour chacune : **accès vitrine activé**. L'identifiant doit être exact (espace de noms `custom`).
+
+| Nom | Identifiant | Type | Utilisé par |
+| --- | --- | --- | --- |
+| Accroche | `custom.accroche` | Texte sur une ligne | Carte de la semaine (déjà décrit en 4) |
+| Ingrédients | `custom.ingredients` | Texte sur plusieurs lignes | Fiche produit |
+| Allergènes | `custom.allergenes` | Texte sur une ligne, **liste de valeurs** | Fiche produit (« Contient : … ») |
+| Conservation | `custom.conservation` | Texte sur plusieurs lignes | Fiche produit |
+| Instructions de cuisson | `custom.cuisson` | Texte sur plusieurs lignes | Fiche produit, **visible seulement des clients pros connectés** |
+| Portions | `custom.portions` | Nombre entier | Fiche produit (« 12 portions ») |
+| 100 % végétal | `custom.vegetal` | Vrai ou faux | Badge discret de la fiche produit |
+
+Conseil pour **Allergènes** : dans la définition, ajouter une validation « choix prédéfinis » avec les allergènes prioritaires de Santé Canada qui peuvent vous concerner, écrits toujours de la même façon (ex. : `Blé (gluten)`, `Soya`, `Noix de cajou`, `Amandes`, `Arachides`, `Sésame`, `Moutarde`, `Sulfites`). La liste exacte est à valider avec vos recettes.
+
+### 5.2 Collections automatisées (Produits > Collections > Créer une collection)
+
+Type **automatisée**, condition « Balise du produit est égale à ». L'identifiant (handle, en bas de page dans « Référencement ») doit être exact : l'accueil s'en sert déjà.
+
+| Collection | Identifiant | Balise |
+| --- | --- | --- |
+| Commander pour samedi | `particuliers` | `particuliers` |
+| Gâteaux de fête | `gateaux-de-fete` | `gateaux` |
+| Boîte du week-end | `boite-du-week-end` | `boite` |
+| Pros | `pros` | `pros` |
+
+Dès que `particuliers` existe, la carte de la semaine et le bouton « Commander pour samedi » de l'accueil fonctionnent.
+
+### 5.3 Import des 7 produits
+
+- [ ] Produits > Importer > choisir `docs/produits-exemple.csv`, cocher « Remplacer les produits existants ayant le même identifiant ».
+- [ ] Après l'import, ouvrir **Gâteau de fête** : vérifier que les métachamps (accroche, portions, 100 % végétal) sont remplis. Si le badge « 100 % végétal » ou la liste d'allergènes ne sont pas repris, les renseigner à la main : le format de ces deux types dans un CSV n'est pas documenté précisément par Shopify.
+- [ ] **Remplacer tous les `[À REMPLACER]`** : ingrédients, conservation, instructions de cuisson. Ce sont des informations de sécurité alimentaire : Claude ne les invente pas.
+- [ ] **Renseigner les allergènes** de chaque produit (laissés vides volontairement).
+- [ ] Vérifier la mention de contamination croisée affichée sur chaque fiche produit : « Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes. » **À adapter à la réalité de la cuisine** (thème > fiche produit > bloc Informations produit, ou demander à Claude de changer le texte par défaut).
+- [ ] Ajouter les photos (voir `docs/contenu-a-fournir.md`, à venir).
+
+Ce que contient le fichier :
+
+- **Particuliers** : Gâteau de fête (variantes Chocolat 65 $, Carottes 60 $), Boîte du week-end (26 $).
+- **Pros** : 5 produits vendus à la caisse. Prix de base = prix à la pièce × nombre de pièces (croissants 36,00 $, chocolatines 43,20 $, biscuits 62,40 $, brownies 54,00 $, gâteau façon fromage 48,00 $). Les vrais prix de gros viendront du catalogue B2B (étape 6).
+- Textes de description et de référencement : propositions à relire.
+
+À savoir :
+
+- **Taxes** : le fichier met « Facturer la taxe » à **non** pour les 7 produits, selon la règle générale des produits de boulangerie détaxés (gâteau entier, lots de 6 et plus). **À confirmer avec un comptable avant le lancement**, produit par produit.
+- **Produits pros visibles par tous pour l'instant** : leur visibilité réservée aux comptes entreprise sera réglée à l'étape 6. D'ici là, c'est sans conséquence sur une boutique de développement.
 
 ---
 

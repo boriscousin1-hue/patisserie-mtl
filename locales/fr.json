@@ -394,6 +394,17 @@
     },
     "partenaires": {
       "editor_empty": "Aucun point de vente partenaire pour l'instant. Ajoutez des entrées « Point de vente partenaire » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    },
+    "produit": {
+      "badge_vegetal": "100 % végétal",
+      "badge_editor": "Badge « 100 % végétal » : visible quand le métachamp custom.vegetal est coché.",
+      "portions_value": "{{ count }} portions",
+      "ingredients": "Ingrédients",
+      "allergens": "Allergènes",
+      "allergens_contains": "Contient : {{ list }}.",
+      "cross_contamination": "Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes.",
+      "conservation": "Conservation",
+      "cuisson": "Instructions de cuisson"
     }
   }
 }

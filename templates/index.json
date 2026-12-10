@@ -87,7 +87,7 @@
                   "name": "Commander",
                   "settings": {
                     "label": "Commander pour samedi",
-                    "link": "shopify://collections/all",
+                    "link": "shopify://collections/particuliers",
                     "style_class": "button"
                   }
                 },
@@ -123,7 +123,7 @@
       "settings": {
         "heading": "La carte de la semaine",
         "intro": "Tout est fait à la commande. Ce qui n'est pas commandé n'est pas cuit.",
-        "collection": "all",
+        "collection": "particuliers",
         "max_products": 4,
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding_top": 96,

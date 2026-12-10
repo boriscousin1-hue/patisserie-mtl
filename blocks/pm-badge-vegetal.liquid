@@ -1,0 +1,50 @@
+{%- doc -%}
+  Badge discret « 100 % végétal », affiché seulement si le métachamp produit custom.vegetal vaut vrai.
+{%- enddoc -%}
+
+{%- assign product = closest.product -%}
+
+{%- if product.metafields.custom.vegetal.value == true -%}
+  <p class="pm-badge" {{ block.shopify_attributes }}>
+    {{- 'pm.produit.badge_vegetal' | t -}}
+  </p>
+{%- elsif request.design_mode -%}
+  <p class="pm-badge pm-badge--editor" {{ block.shopify_attributes }}>
+    {{- 'pm.produit.badge_editor' | t -}}
+  </p>
+{%- endif -%}
+
+{% stylesheet %}
+  .pm-badge {
+    display: inline-block;
+    margin: 0;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .pm-badge--editor {
+    border-style: dashed;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:pm.blocks.badge_vegetal",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:pm.settings.badge_info"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:pm.blocks.badge_vegetal"
+    }
+  ]
+}
+{% endschema %}
