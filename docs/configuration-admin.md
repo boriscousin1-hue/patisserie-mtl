@@ -9,7 +9,7 @@ Ce document grossit à chaque étape. Cocher au fur et à mesure.
 
 - [x] Compte Shopify Partners créé (organisation « MTL-Pâtisserie »).
 - [x] Boutique de développement créée via le Dev Dashboard (<https://dev.shopify.com/dashboard/>) : **patisserie-mtl-dev.myshopify.com**, type Dev (09/12/2026).
-- [ ] Au premier `shopify theme dev`, se connecter dans le navigateur qui s'ouvre.
+- [x] Premier `shopify theme dev` : connexion faite, aperçu fonctionnel sur http://127.0.0.1:9292 (09/12/2026). Garder le terminal ouvert pendant le travail ; si la boutique demande un mot de passe, ajouter `--store-password` (mot de passe dans Online Store > Preferences > Store access).
 - [ ] Ne pas payer l'« App Store registration » (19 $ US) proposée dans les réglages de l'organisation : elle sert à publier des applications, pas à faire un thème.
 - [x] Dépôt GitHub privé `patisserie-mtl` créé (09/12/2026).
 
