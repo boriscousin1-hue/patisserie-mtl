@@ -137,3 +137,4 @@ Utilise des métachamps et des métaobjets plutôt que du texte en dur. Décris 
 - **Horizon récupéré depuis le dépôt officiel GitHub** (`shopify theme init --clone-url https://github.com/Shopify/horizon.git`) au lieu de `shopify theme pull`, faute de boutique au départ. Version de base : Horizon 4.5.0 (commit `c531fd5`).
 - **Dépôt GitHub privé, obligatoire** : la licence d'Horizon interdit de redistribuer un thème dérivé.
 - **Modèle** : Sonnet par défaut ; Opus pour l'étape 2 (design) et l'étape 6 (B2B).
+- **Identité visuelle** : direction B « La carte » retenue (vert forêt, érable, Young Serif + Karla). Détails dans `CLAUDE.md`, maquettes dans `docs/design/`.

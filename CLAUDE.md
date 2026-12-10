@@ -40,6 +40,24 @@ shopify theme list
 - **Mobile d'abord**, WCAG 2.1 AA (contraste, clavier, focus visible, textes alternatifs), Lighthouse mobile ≥ 90.
 - Photos : images de remplacement neutres, jamais de banque d'images présentée comme nos produits. Aucun faux avis.
 
+## Identité visuelle : direction B « La carte » (choisie le 09/12/2026)
+
+Maquette de référence : `docs/design/direction-b-carte.html`. Calme, éditoriale, photos d'abord ; élément signature = les produits présentés comme la carte d'un café (prix au bout de pointillés).
+
+| Palette (`settings.color_palette`) | Hex | Rôle |
+| --- | --- | --- |
+| `background` farine | `#FCFCFA` | fond |
+| `foreground` forêt | `#1E3B30` | texte, boutons principaux, bandeaux sombres |
+| `color1` forêt doux | `#4C6158` | texte secondaire, bordures de champs (≥ 3:1) |
+| `color2` cajou | `#F1E8DC` | fond de section chaude (la carte) |
+| `color3` sauge | `#DDE5DC` | fond de photo de remplacement, décor |
+| `color4` érable | `#9A5B12` | accent texte sur fond clair (5,4:1) |
+| `color5` érable clair | `#E0A23A` | accent sur fond forêt uniquement, jamais en texte sur fond clair |
+
+- Polices : titres **Young Serif** (`young_serif_n4`), texte **Karla** (`karla_n4`, `karla_n7`).
+- Formes : arrondis 4 px (boutons, champs), 0 sur les cartes et produits. Pas de transitions de page ni d'effet au survol des cartes.
+- Un seul mouvement par page au plus. Pas d'étiquettes en majuscules, pas de « → » dans les boutons.
+
 ## Mettre à jour Horizon plus tard
 
 Le premier commit est Horizon 4.5.0 intact. Pour une nouvelle version : cloner Horizon à part, comparer avec ce commit, reporter les changements fichier par fichier (nos fichiers `pm-*` ne sont pas concernés).
