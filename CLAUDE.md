@@ -32,7 +32,10 @@ shopify theme list
 
 ## Conventions
 
-- **Textes** : jamais en dur. Clés dans `locales/fr.json` et `locales/en.default.json` (les deux à chaque ajout), réglages de l'éditeur dans `*.schema.json`. Nos clés sont regroupées sous un espace de noms dédié pour les distinguer de celles d'Horizon.
+- **Textes** : jamais en dur. Nos clés vivent sous l'espace de noms `pm` et se modifient **uniquement** dans `scripts/locales-pm.json` (fr, en, et leurs versions `.schema`), puis `node scripts/locales-pm.js` les recopie dans `locales/`. Les autres langues d'Horizon reçoivent l'anglais : theme check exige les mêmes clés partout (sinon 1 000 erreurs `MatchingTranslations`).
+- **Contenu des sections** (accroches, titres saisis dans `templates/*.json`) : rédigé en français ; l'anglais se fera avec la traduction de contenu de Shopify (étape 8), pas dans les fichiers `locales/`.
+- **Liquid** : `{% doc %}` seulement dans les snippets et les blocs ; dans les sections, `{% comment %}`.
+- **Sections maison** : réutiliser le gabarit d'Horizon (`contrast-override` + `.section.section--page-width` + `.section-background`), styles dans `{% stylesheet %}`, couleurs lues dans `settings.color_palette`.
 - **Ton** : chaleureux, gourmand, québécois, vouvoiement, phrases courtes. « Végane » n'apparaît jamais dans un titre ou une accroche ; « 100 % végétal » reste discret (badge, FAQ, page Pros).
 - **Prix** : toujours depuis Shopify, jamais codés en dur.
 - **Contenu structuré** : métachamps et métaobjets plutôt que du texte en dur ; chaque définition est décrite dans `docs/configuration-admin.md`.

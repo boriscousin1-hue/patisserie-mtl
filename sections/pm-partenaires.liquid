@@ -1,0 +1,190 @@
+{%- comment -%}
+  Où nous trouver : les cafés et restaurants partenaires, lus dans les métaobjets « Point de vente partenaire »
+  (type point_de_vente ; champs nom, quartier, adresse, lien, produits).
+  Section masquée sur la boutique tant qu'aucun point de vente n'existe : jamais de faux partenaires.
+{%- endcomment -%}
+
+{%- liquid
+  assign partners = shop.metaobjects.point_de_vente.values
+  assign partners_count = partners.size | default: 0
+-%}
+
+{%- if partners_count > 0 or request.design_mode -%}
+  {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+
+  <div class="section-background color-custom-{{ section.id }}"></div>
+  <div
+    class="section section--page-width color-custom-{{ section.id }}"
+    style="
+      --pm-pad-top: {{ section.settings.padding_top }}px;
+      --pm-pad-bottom: {{ section.settings.padding_bottom }}px;
+      --pm-rule: {{ settings.color_palette.color5 }};
+      --pm-muted: {{ settings.color_palette.color1 }};
+    "
+  >
+    <div class="pm-partenaires">
+      <div class="pm-partenaires__head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pm-partenaires__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.link != blank and section.settings.link_label != blank -%}
+          <a class="pm-partenaires__all" href="{{ section.settings.link }}">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if partners_count > 0 -%}
+        <ul class="pm-partenaires__list" role="list">
+          {%- for partner in partners limit: section.settings.max_partners -%}
+            <li class="pm-partenaires__item">
+              {%- if partner.lien != blank -%}
+                <a class="pm-partenaires__name" href="{{ partner.lien.value }}">{{ partner.nom.value | escape }}</a>
+              {%- else -%}
+                <span class="pm-partenaires__name">{{ partner.nom.value | escape }}</span>
+              {%- endif -%}
+              {%- if partner.quartier != blank -%}
+                <span class="pm-partenaires__area">{{ partner.quartier.value | escape }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="pm-partenaires__editor-note">{{ 'pm.partenaires.editor_empty' | t }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pm-partenaires {
+    padding-block: var(--pm-pad-top) var(--pm-pad-bottom);
+  }
+
+  .pm-partenaires__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .pm-partenaires__title {
+    margin: 0;
+  }
+
+  .pm-partenaires__all {
+    color: inherit;
+    text-underline-offset: 5px;
+  }
+
+  .pm-partenaires__list {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .pm-partenaires__item {
+    border-left: 3px solid var(--pm-rule, currentColor);
+    padding-left: 1rem;
+  }
+
+  .pm-partenaires__name {
+    display: block;
+    color: inherit;
+    font-family: var(--font-heading--family);
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  a.pm-partenaires__name {
+    text-underline-offset: 5px;
+  }
+
+  .pm-partenaires__area {
+    color: var(--pm-muted, currentColor);
+  }
+
+  .pm-partenaires__editor-note {
+    margin: 2rem 0 0;
+    padding: 1rem;
+    border: 1px dashed currentColor;
+    max-width: 60ch;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pm-partenaires__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:pm.sections.partenaires",
+  "tag": "section",
+  "class": "pm-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:pm.settings.partenaires_info"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:pm.settings.heading",
+      "default": "t:pm.defaults.partenaires_heading"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "t:pm.settings.link_label",
+      "default": "t:pm.defaults.partenaires_link"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:pm.settings.link"
+    },
+    {
+      "type": "range",
+      "id": "max_partners",
+      "label": "t:pm.settings.max_partners",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:pm.settings.background_color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:pm.settings.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:pm.settings.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:pm.sections.partenaires"
+    }
+  ]
+}
+{% endschema %}

@@ -370,5 +370,23 @@
       "default_title": "Standardtitel",
       "sticky_add_to_cart": "Fält för att lägga till snabbt i varukorgen"
     }
+  },
+  "pm": {
+    "cutoff": {
+      "message_html": "Next bake: {{ pickup }}. Order by {{ cutoff }}, 11:59 p.m.",
+      "pickup_generic": "Saturday",
+      "cutoff_generic": "Wednesday"
+    },
+    "carte": {
+      "from_price": "From {{ price }}",
+      "placeholder_name": "Product name",
+      "editor_empty": "Choose a collection in the section settings to fill the menu. This section stays hidden on the store while it is empty."
+    },
+    "etapes": {
+      "step_label": "Step {{ number }}"
+    },
+    "partenaires": {
+      "editor_empty": "No partner locations yet. Add “Partner location” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+    }
   }
 }

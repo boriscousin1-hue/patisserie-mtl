@@ -34,6 +34,49 @@ Ces points ne bloquent pas la construction du site, mais ils viennent avant la p
 - [ ] **Assurance responsabilité** pour les produits alimentaires.
 - [ ] **Nom de l'entreprise et domaine** : vérifier la disponibilité du nom au registre et du domaine `.ca` / `.com`.
 
+## 4. Accueil et navigation (étape 3)
+
+### Nom de la boutique
+
+- [ ] Paramètres > Général > **Nom de la boutique** : il s'affiche au centre de l'en-tête tant qu'il n'y a pas de logo. Pour l'instant : `patisserie-mtl-dev`.
+- [ ] Plus tard, un logo : Boutique en ligne > Thèmes > Personnaliser > Paramètres du thème > Logo.
+
+### Menus (Contenu > Menus)
+
+Le thème lit deux menus par leur identifiant. Les pages Pros, Où nous trouver, etc. seront créées à l'étape 7 : on pourra compléter les liens à ce moment-là.
+
+- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Gâteaux de fête, Boîte du week-end, Où nous trouver, Pros, Notre histoire.
+- [ ] **Pied de page** (identifiant `footer`, existe déjà) : FAQ, Cueillette et livraison, Notre histoire, Contact.
+
+### Métaobjet « Point de vente partenaire » (Contenu > Métaobjets > Ajouter une définition)
+
+La section « Où nous trouver » de l'accueil reste **masquée** tant qu'il n'y a aucune entrée.
+
+- [ ] Nom : `Point de vente partenaire` ; **type (identifiant) : `point_de_vente`**, exactement.
+- [ ] Champs (identifiants exacts) :
+
+  | Nom | Identifiant | Type |
+  | --- | --- | --- |
+  | Nom | `nom` | Texte sur une ligne (obligatoire) |
+  | Quartier | `quartier` | Texte sur une ligne |
+  | Adresse | `adresse` | Texte sur plusieurs lignes |
+  | Lien | `lien` | URL |
+  | Produits servis | `produits` | Produit (liste) |
+
+- [ ] Options : activer l'**accès vitrine** (« Storefronts ») et la **publication**, sinon le thème ne voit pas les entrées.
+
+### Métachamp produit « Accroche »
+
+Utilisé par la carte de la semaine (sinon, elle affiche le début de la description).
+
+- [ ] Paramètres > Métachamps et métaobjets > Produits > Ajouter une définition : nom `Accroche`, identifiant **`custom.accroche`**, type texte sur une ligne, accès vitrine activé. Exemple : « Ganache épaisse, mie fondante. 20 cm, douze portions. »
+
+### Réglages dans l'éditeur de thème (après l'import des produits, étape 4)
+
+- [ ] Section **Carte de la semaine** : choisir la collection des produits pour particuliers (elle affiche toute la boutique, « all », en attendant).
+- [ ] Section **Accueil : photo et accroche** : quand la photo existe, Média d'arrière-plan > Image. Le fond sauge est provisoire.
+- [ ] Bouton **Commander pour samedi** : pointer vers la collection des particuliers.
+
 ---
 
 Sections à venir : B2B (entreprises, catalogues, règles de quantité, paiement à terme), taxes dans Shopify, cueillette et livraison locale, application de créneaux, Shopify Forms, métachamps et métaobjets, traductions, confidentialité (Loi 25), domaine.

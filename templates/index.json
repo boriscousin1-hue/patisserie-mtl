@@ -1,282 +1,323 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+    "hero": {
+      "type": "section",
+      "name": "Accueil : photo et accroche",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
         "content_direction": "column",
         "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
+        "horizontal_alignment_flex_direction_column": "flex-start",
         "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
+        "gap": 0,
         "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
-      }
-    },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+        "section_height": "custom",
+        "section_height_custom": 80,
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.color3 }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      },
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "panel": {
+          "type": "group",
+          "name": "Panneau de texte",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
+            "content_direction": "column",
             "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 24,
+            "width": "custom",
+            "custom_width": 62,
             "width_mobile": "fill",
-            "custom_width_mobile": 100,
             "height": "fit",
-            "custom_height": 100,
             "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "background_color": "{{ settings.color_palette.background }}",
+            "padding-block-start": 40,
+            "padding-block-end": 40,
+            "padding-inline-start": 32,
+            "padding-inline-end": 32
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
+            "headline": {
+              "type": "text",
+              "name": "Accroche",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
+                "text": "<h1>Des croissants qui feuillettent pour vrai.</h1>",
+                "width": "100%",
+                "max_width": "none",
                 "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
+                "type_preset": "h1",
+                "wrap": "balance"
+              }
             },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
+            "lede": {
+              "type": "text",
+              "name": "Sous-titre",
               "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
-          "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
+                "text": "<p>Viennoiseries et gâteaux de fête, faits à Montréal. Une fournée par semaine, le samedi.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "paragraph",
+                "type_preset": "custom",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
+                "font_size": "1.125rem",
+                "line_height": "loose",
+                "text_color": "{{ settings.color_palette.color1 }}",
+                "wrap": "pretty"
+              }
             },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
+            "actions": {
+              "type": "group",
+              "name": "Boutons",
               "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "content_direction": "row",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "gap": 24,
+                "width": "fill",
+                "width_mobile": "fill",
+                "height": "fit",
+                "background_media": "none"
               },
-              "blocks": {}
+              "blocks": {
+                "order": {
+                  "type": "button",
+                  "name": "Commander",
+                  "settings": {
+                    "label": "Commander pour samedi",
+                    "link": "shopify://collections/all",
+                    "style_class": "button"
+                  }
+                },
+                "pro_link": {
+                  "type": "button",
+                  "name": "Lien Pros",
+                  "settings": {
+                    "label": "Vous êtes un café ou un restaurant ?",
+                    "link": "/pages/pros",
+                    "style_class": "button-unstyled"
+                  }
+                }
+              },
+              "block_order": ["order", "pro_link"]
+            },
+            "cutoff": {
+              "type": "pm-cutoff",
+              "name": "Date limite de commande",
+              "settings": {
+                "cutoff_day": "3",
+                "pickup_day": "6",
+                "text_color": "{{ settings.color_palette.color4 }}"
+              }
             }
           },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+          "block_order": ["headline", "lede", "actions", "cutoff"]
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": ["panel"]
+    },
+    "carte": {
+      "type": "pm-carte-semaine",
       "settings": {
+        "heading": "La carte de la semaine",
+        "intro": "Tout est fait à la commande. Ce qui n'est pas commandé n'est pas cuit.",
         "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "max_products": 4,
+        "background_color": "{{ settings.color_palette.color2 }}",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
+    },
+    "etapes": {
+      "type": "pm-etapes",
+      "settings": {
+        "heading": "Comment ça marche",
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Commandez avant mercredi minuit",
+            "text": "On cuit seulement ce qui est commandé."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Choisissez cueillette ou livraison",
+            "text": "Cueillette le samedi matin, ou livraison dans [À REMPLACER : quartiers]."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Dégustez samedi",
+            "text": "Idéalement avec un café, et sans attendre."
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3"]
+    },
+    "histoire": {
+      "type": "section",
+      "name": "Notre histoire (aperçu)",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "gap": 48,
+        "section_width": "page-width",
+        "background_media": "none",
+        "padding-block-start": 0,
+        "padding-block-end": 64
+      },
+      "blocks": {
+        "photo": {
+          "type": "image",
+          "name": "Photo à venir : vos mains qui façonnent les croissants",
+          "settings": {
+            "image_ratio": "square"
+          }
+        },
+        "story_text": {
+          "type": "group",
+          "name": "Texte",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "gap": 20,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "background_media": "none"
+          },
+          "blocks": {
+            "story_heading": {
+              "type": "text",
+              "name": "Titre",
+              "settings": {
+                "text": "<h2>Un couple, une cuisine prêtée, une fournée chaque samedi.</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "type_preset": "h2",
+                "wrap": "balance"
+              }
+            },
+            "story_body": {
+              "type": "text",
+              "name": "Texte",
+              "settings": {
+                "text": "<p>[À REMPLACER : votre histoire en quelques lignes.] Nous préparons tout dans la cuisine du restaurant d'un ami, une fois par semaine.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "type_preset": "paragraph",
+                "text_color": "{{ settings.color_palette.color1 }}"
+              }
+            },
+            "story_link": {
+              "type": "button",
+              "name": "Lien",
+              "settings": {
+                "label": "Lire notre histoire",
+                "link": "/pages/notre-histoire",
+                "style_class": "button-unstyled"
+              }
+            }
+          },
+          "block_order": ["story_heading", "story_body", "story_link"]
+        }
+      },
+      "block_order": ["photo", "story_text"]
+    },
+    "partenaires": {
+      "type": "pm-partenaires",
+      "settings": {
+        "heading": "Où nous trouver",
+        "link_label": "Voir tous les points de vente",
+        "link": "/pages/ou-nous-trouver",
+        "max_partners": 3,
+        "padding_top": 64,
+        "padding_bottom": 96
+      }
+    },
+    "pros": {
+      "type": "section",
+      "name": "Bandeau Pros",
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "center",
+        "gap": 32,
+        "section_width": "page-width",
+        "background_media": "none",
+        "background_color": "{{ settings.color_palette.foreground }}",
+        "padding-block-start": 96,
+        "padding-block-end": 96
+      },
+      "blocks": {
+        "pros_text": {
+          "type": "group",
+          "name": "Texte",
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "gap": 16,
+            "width": "custom",
+            "custom_width": 60,
+            "width_mobile": "fill",
+            "height": "fit",
+            "background_media": "none"
+          },
+          "blocks": {
+            "pros_heading": {
+              "type": "text",
+              "name": "Titre",
+              "settings": {
+                "text": "<h2>Pour les cafés et les restaurants</h2>",
+                "width": "100%",
+                "max_width": "normal",
+                "type_preset": "h2",
+                "text_color": "{{ settings.color_palette.color5 }}",
+                "wrap": "balance"
+              }
+            },
+            "pros_body": {
+              "type": "text",
+              "name": "Texte",
+              "settings": {
+                "text": "<p>Un seul dessert pour toute la table, même avec des allergies au lait ou aux œufs. Surgelé, prêt à cuire ou à servir, livré chaque semaine.</p>",
+                "width": "100%",
+                "max_width": "normal",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "1.125rem",
+                "line_height": "loose"
+              }
+            }
+          },
+          "block_order": ["pros_heading", "pros_body"]
+        },
+        "pros_button": {
+          "type": "button",
+          "name": "Bouton",
+          "settings": {
+            "label": "Découvrir l'offre pro",
+            "link": "/pages/pros",
+            "style_class": "button-custom",
+            "custom_button_background": "{{ settings.color_palette.background }}",
+            "custom_button_text": "{{ settings.color_palette.foreground }}",
+            "custom_button_border": "{{ settings.color_palette.background }}"
+          }
+        }
+      },
+      "block_order": ["pros_text", "pros_button"]
     }
   },
-  "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
-  ]
+  "order": ["hero", "carte", "etapes", "histoire", "partenaires", "pros"]
 }

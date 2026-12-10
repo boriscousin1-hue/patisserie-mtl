@@ -1134,5 +1134,59 @@
     "storytelling": "Hikaye anlatımı",
     "text": "Metin",
     "blog_post": "Blog gönderisi"
+  },
+  "pm": {
+    "sections": {
+      "carte": "Weekly menu",
+      "etapes": "How it works (steps)",
+      "partenaires": "Partner locations"
+    },
+    "blocks": {
+      "cutoff": "Order deadline",
+      "step": "Step"
+    },
+    "settings": {
+      "heading": "Heading",
+      "intro": "Introduction",
+      "collection": "Collection",
+      "max_products": "Maximum products",
+      "image": "Image",
+      "background_color": "Background color",
+      "text_color": "Text color",
+      "padding_top": "Top padding",
+      "padding_bottom": "Bottom padding",
+      "title": "Title",
+      "text": "Text",
+      "link_label": "Link label",
+      "link": "Link",
+      "max_partners": "Maximum locations",
+      "cutoff_day": "Order deadline day (until 11:59 p.m.)",
+      "pickup_day": "Bake day",
+      "carte_info": "Each product shows its tagline (custom.accroche metafield), or else the start of its description. Prices come from Shopify.",
+      "partenaires_info": "Locations come from the “Partner location” metaobjects (Content > Metaobjects).",
+      "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser."
+    },
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    },
+    "defaults": {
+      "carte_heading": "This week's menu",
+      "carte_intro": "Everything is made to order. If it isn't ordered, it isn't baked.",
+      "etapes_heading": "How it works",
+      "step1_title": "Order before Wednesday midnight",
+      "step1_text": "We only bake what's ordered.",
+      "step2_title": "Choose pickup or delivery",
+      "step2_text": "Saturday morning pickup, or delivery in [TO REPLACE: neighbourhoods].",
+      "step3_title": "Enjoy on Saturday",
+      "step3_text": "Ideally with a coffee, right away.",
+      "partenaires_heading": "Where to find us",
+      "partenaires_link": "See all locations"
+    }
   }
 }

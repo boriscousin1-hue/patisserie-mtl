@@ -377,5 +377,23 @@
       "success_moderated": "Commentaire publié, en attente de modération",
       "success": "Commentaire publié"
     }
+  },
+  "pm": {
+    "cutoff": {
+      "message_html": "Prochaine fournée : {{ pickup }}. Commandes jusqu'au {{ cutoff }}, 23 h 59.",
+      "pickup_generic": "samedi",
+      "cutoff_generic": "mercredi"
+    },
+    "carte": {
+      "from_price": "À partir de {{ price }}",
+      "placeholder_name": "Nom du produit",
+      "editor_empty": "Choisissez une collection dans les réglages de la section pour remplir la carte. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    },
+    "etapes": {
+      "step_label": "Étape {{ number }}"
+    },
+    "partenaires": {
+      "editor_empty": "Aucun point de vente partenaire pour l'instant. Ajoutez des entrées « Point de vente partenaire » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    }
   }
 }

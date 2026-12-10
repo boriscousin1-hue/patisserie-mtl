@@ -1134,5 +1134,59 @@
     "storytelling": "Narration",
     "text": "Texte",
     "blog_post": "Article de blog"
+  },
+  "pm": {
+    "sections": {
+      "carte": "Carte de la semaine",
+      "etapes": "Comment ça marche (étapes)",
+      "partenaires": "Points de vente partenaires"
+    },
+    "blocks": {
+      "cutoff": "Date limite de commande",
+      "step": "Étape"
+    },
+    "settings": {
+      "heading": "Titre",
+      "intro": "Introduction",
+      "collection": "Collection",
+      "max_products": "Nombre maximum de produits",
+      "image": "Image",
+      "background_color": "Couleur de fond",
+      "text_color": "Couleur du texte",
+      "padding_top": "Marge du haut",
+      "padding_bottom": "Marge du bas",
+      "title": "Titre",
+      "text": "Texte",
+      "link_label": "Texte du lien",
+      "link": "Lien",
+      "max_partners": "Nombre maximum de points de vente",
+      "cutoff_day": "Jour limite de commande (jusqu'à 23 h 59)",
+      "pickup_day": "Jour de la fournée",
+      "carte_info": "Chaque produit affiche son accroche (métachamp custom.accroche), ou à défaut le début de sa description. Les prix viennent de Shopify.",
+      "partenaires_info": "Les points de vente viennent des métaobjets « Point de vente partenaire » (Contenu > Métaobjets).",
+      "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur."
+    },
+    "days": {
+      "sunday": "Dimanche",
+      "monday": "Lundi",
+      "tuesday": "Mardi",
+      "wednesday": "Mercredi",
+      "thursday": "Jeudi",
+      "friday": "Vendredi",
+      "saturday": "Samedi"
+    },
+    "defaults": {
+      "carte_heading": "La carte de la semaine",
+      "carte_intro": "Tout est fait à la commande. Ce qui n'est pas commandé n'est pas cuit.",
+      "etapes_heading": "Comment ça marche",
+      "step1_title": "Commandez avant mercredi minuit",
+      "step1_text": "On cuit seulement ce qui est commandé.",
+      "step2_title": "Choisissez cueillette ou livraison",
+      "step2_text": "Cueillette le samedi matin, ou livraison dans [À REMPLACER : quartiers].",
+      "step3_title": "Dégustez samedi",
+      "step3_text": "Idéalement avec un café, et sans attendre.",
+      "partenaires_heading": "Où nous trouver",
+      "partenaires_link": "Voir tous les points de vente"
+    }
   }
 }

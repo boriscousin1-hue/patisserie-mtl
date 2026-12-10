@@ -1,0 +1,101 @@
+{%- doc -%}
+  Affiche la prochaine fournée et la date limite de commande.
+  Les dates exactes sont calculées à l'heure de Montréal par assets/pm-cutoff.js ;
+  sans JavaScript, la phrase reste juste avec les jours génériques (« samedi », « mercredi »).
+{%- enddoc -%}
+
+{%- liquid
+  assign pickup_generic = 'pm.cutoff.pickup_generic' | t
+  assign cutoff_generic = 'pm.cutoff.cutoff_generic' | t
+  capture pickup_html
+    echo '<strong data-pm-pickup>' | append: pickup_generic | append: '</strong>'
+  endcapture
+  capture cutoff_html
+    echo '<span data-pm-cutoff>' | append: cutoff_generic | append: '</span>'
+  endcapture
+-%}
+
+<pm-cutoff
+  class="pm-cutoff"
+  data-cutoff-day="{{ block.settings.cutoff_day }}"
+  data-pickup-day="{{ block.settings.pickup_day }}"
+  data-locale="{{ request.locale.iso_code }}"
+  {% if block.settings.text_color != blank %}
+    style="--pm-cutoff-color: {{ block.settings.text_color }};"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  <p>{{ 'pm.cutoff.message_html' | t: pickup: pickup_html, cutoff: cutoff_html }}</p>
+</pm-cutoff>
+
+<script src="{{ 'pm-cutoff.js' | asset_url }}" type="module"></script>
+
+{% stylesheet %}
+  .pm-cutoff {
+    display: block;
+    color: var(--pm-cutoff-color, currentColor);
+  }
+
+  .pm-cutoff p {
+    margin: 0;
+    max-width: 60ch;
+  }
+
+  .pm-cutoff strong {
+    font-weight: 700;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:pm.blocks.cutoff",
+  "tag": null,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:pm.settings.cutoff_info"
+    },
+    {
+      "type": "select",
+      "id": "cutoff_day",
+      "label": "t:pm.settings.cutoff_day",
+      "default": "3",
+      "options": [
+        { "value": "0", "label": "t:pm.days.sunday" },
+        { "value": "1", "label": "t:pm.days.monday" },
+        { "value": "2", "label": "t:pm.days.tuesday" },
+        { "value": "3", "label": "t:pm.days.wednesday" },
+        { "value": "4", "label": "t:pm.days.thursday" },
+        { "value": "5", "label": "t:pm.days.friday" },
+        { "value": "6", "label": "t:pm.days.saturday" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "pickup_day",
+      "label": "t:pm.settings.pickup_day",
+      "default": "6",
+      "options": [
+        { "value": "0", "label": "t:pm.days.sunday" },
+        { "value": "1", "label": "t:pm.days.monday" },
+        { "value": "2", "label": "t:pm.days.tuesday" },
+        { "value": "3", "label": "t:pm.days.wednesday" },
+        { "value": "4", "label": "t:pm.days.thursday" },
+        { "value": "5", "label": "t:pm.days.friday" },
+        { "value": "6", "label": "t:pm.days.saturday" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:pm.settings.text_color",
+      "default": "{{ settings.color_palette.color4 }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:pm.blocks.cutoff"
+    }
+  ]
+}
+{% endschema %}
