@@ -1,6 +1,6 @@
 # patisserie-mtl
 
-Thème Shopify de `[À REMPLACER : nom de l'entreprise]`, pâtisserie et viennoiserie à Montréal.
+Thème Shopify de `[À REMPLACER : nom de l'entreprise]`, pâtisserie à Montréal.
 Basé sur [Horizon](https://github.com/Shopify/horizon) 4.5.0, le thème officiel gratuit de Shopify.
 
 > Dépôt privé : la licence d'Horizon (`LICENSE.md`) autorise ce thème pour notre propre boutique, mais interdit de le redistribuer.

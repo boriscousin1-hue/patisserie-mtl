@@ -133,6 +133,19 @@ Utilise des métachamps et des métaobjets plutôt que du texte en dur. Décris 
 
 ## Écarts décidés avec Boris (09/12/2026)
 
+Ces écarts priment sur le brief ci-dessus.
+
+- **Pâtisserie uniquement, pas de viennoiserie (11/12/2026).** Gamme de lancement révisée :
+
+  | Produit | Client | Format | Prix visé |
+  | --- | --- | --- | --- |
+  | Gâteau de fête, chocolat ou carottes | Particuliers | 20 cm, 12 portions, sur précommande | 60 à 65 $ |
+  | Biscuit aux pépites | Pros | Caisse de 48 boules surgelées | 1,30 $ la pièce |
+  | Brownie | Pros | Plaque de 24 carrés | 2,25 $ la pièce |
+  | Gâteau façon fromage, cajou et érable | Pros | 12 portions coupées et surgelées | 4,00 $ la portion |
+
+  La boîte du week-end, les croissants et les chocolatines sont abandonnés. Accroche de l'accueil : « Des gâteaux qu'on ne partage qu'à contrecœur. » Photos : coupes de gâteaux, glaçages, textures (plus de feuilletage).
+
 - **Projet au stade de l'idée** : pas encore de nom, de domaine, de logo ni de couleurs. Nom de code `patisserie-mtl` ; le nom de l'entreprise passe par une seule clé de traduction marquée `[À REMPLACER : nom]`.
 - **Horizon récupéré depuis le dépôt officiel GitHub** (`shopify theme init --clone-url https://github.com/Shopify/horizon.git`) au lieu de `shopify theme pull`, faute de boutique au départ. Version de base : Horizon 4.5.0 (commit `c531fd5`).
 - **Dépôt GitHub privé, obligatoire** : la licence d'Horizon interdit de redistribuer un thème dérivé.

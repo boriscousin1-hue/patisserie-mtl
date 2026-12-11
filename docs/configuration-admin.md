@@ -45,7 +45,7 @@ Ces points ne bloquent pas la construction du site, mais ils viennent avant la p
 
 Le thème lit deux menus par leur identifiant. Les pages Pros, Où nous trouver, etc. seront créées à l'étape 7 : on pourra compléter les liens à ce moment-là.
 
-- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Gâteaux de fête, Boîte du week-end, Où nous trouver, Pros, Notre histoire.
+- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Gâteaux de fête, Où nous trouver, Pros, Notre histoire.
 - [ ] **Pied de page** (identifiant `footer`, existe déjà) : FAQ, Cueillette et livraison, Notre histoire, Contact.
 
 ### Métaobjet « Point de vente partenaire » (Contenu > Métaobjets > Ajouter une définition)
@@ -104,12 +104,11 @@ Type **automatisée**, condition « Balise du produit est égale à ». L'identi
 | --- | --- | --- |
 | Commander pour samedi | `particuliers` | `particuliers` |
 | Gâteaux de fête | `gateaux-de-fete` | `gateaux` |
-| Boîte du week-end | `boite-du-week-end` | `boite` |
 | Pros | `pros` | `pros` |
 
 Dès que `particuliers` existe, la carte de la semaine et le bouton « Commander pour samedi » de l'accueil fonctionnent.
 
-### 5.3 Import des 7 produits
+### 5.3 Import des produits (4 produits, 5 lignes)
 
 - [ ] Produits > Importer > choisir `docs/produits-exemple.csv`, cocher « Remplacer les produits existants ayant le même identifiant ».
 - [ ] Après l'import, ouvrir **Gâteau de fête** : vérifier que les métachamps (accroche, portions, 100 % végétal) sont remplis. Si le badge « 100 % végétal » ou la liste d'allergènes ne sont pas repris, les renseigner à la main : le format de ces deux types dans un CSV n'est pas documenté précisément par Shopify.
@@ -120,13 +119,13 @@ Dès que `particuliers` existe, la carte de la semaine et le bouton « Commander
 
 Ce que contient le fichier :
 
-- **Particuliers** : Gâteau de fête (variantes Chocolat 65 $, Carottes 60 $), Boîte du week-end (26 $).
-- **Pros** : 5 produits vendus à la caisse. Prix de base = prix à la pièce × nombre de pièces (croissants 36,00 $, chocolatines 43,20 $, biscuits 62,40 $, brownies 54,00 $, gâteau façon fromage 48,00 $). Les vrais prix de gros viendront du catalogue B2B (étape 6).
+- **Particuliers** : Gâteau de fête (variantes Chocolat 65 $, Carottes 60 $).
+- **Pros** : 3 produits vendus à la caisse. Prix de base = prix à la pièce × nombre de pièces (biscuits 62,40 $, brownies 54,00 $, gâteau façon fromage 48,00 $). Les vrais prix de gros viendront du catalogue B2B (étape 6).
 - Textes de description et de référencement : propositions à relire.
 
 À savoir :
 
-- **Taxes** : le fichier met « Facturer la taxe » à **non** pour les 7 produits, selon la règle générale des produits de boulangerie détaxés (gâteau entier, lots de 6 et plus). **À confirmer avec un comptable avant le lancement**, produit par produit.
+- **Taxes** : le fichier met « Facturer la taxe » à **non** pour tous les produits, selon la règle générale des produits de boulangerie détaxés (gâteau entier, lots de 6 et plus). **À confirmer avec un comptable avant le lancement**, produit par produit.
 - **Produits pros visibles par tous pour l'instant** : leur visibilité réservée aux comptes entreprise sera réglée à l'étape 6. D'ici là, c'est sans conséquence sur une boutique de développement.
 
 ---

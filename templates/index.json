@@ -42,7 +42,7 @@
               "type": "text",
               "name": "Accroche",
               "settings": {
-                "text": "<h1>Des croissants qui feuillettent pour vrai.</h1>",
+                "text": "<h1>Des gâteaux qu'on ne partage qu'à contrecœur.</h1>",
                 "width": "100%",
                 "max_width": "none",
                 "alignment": "left",
@@ -54,7 +54,7 @@
               "type": "text",
               "name": "Sous-titre",
               "settings": {
-                "text": "<p>Viennoiseries et gâteaux de fête, faits à Montréal. Une fournée par semaine, le samedi.</p>",
+                "text": "<p>Gâteaux de fête au chocolat ou aux carottes, faits à Montréal. Une fournée par semaine, le samedi.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -179,7 +179,7 @@
       "blocks": {
         "photo": {
           "type": "image",
-          "name": "Photo à venir : vos mains qui façonnent les croissants",
+          "name": "Photo à venir : vos mains qui glacent un gâteau",
           "settings": {
             "image_ratio": "square"
           }
