@@ -54,7 +54,7 @@
               "type": "text",
               "name": "Sous-titre",
               "settings": {
-                "text": "<p>Gâteaux de fête au chocolat ou aux carottes, faits à Montréal. Une fournée par semaine, le samedi.</p>",
+                "text": "<p>Pâtisseries individuelles faites à Montréal : chocolat et framboise, pistache et fleur d’oranger, passion et coco… Une fournée par semaine, le samedi.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -291,7 +291,7 @@
               "type": "text",
               "name": "Texte",
               "settings": {
-                "text": "<p>Un seul dessert pour toute la table, même avec des allergies au lait ou aux œufs. Surgelé, prêt à cuire ou à servir, livré chaque semaine.</p>",
+                "text": "<p>Des pâtisseries individuelles que toute la table peut manger, même avec une allergie au lait ou aux œufs. Livrées chaque semaine.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "type_preset": "custom",

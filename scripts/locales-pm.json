@@ -19,13 +19,16 @@
     "produit": {
       "badge_vegetal": "100 % végétal",
       "badge_editor": "Badge « 100 % végétal » : visible quand le métachamp custom.vegetal est coché.",
-      "portions_value": "{{ count }} portions",
+      "portions_value": {
+        "one": "{{ count }} portion",
+        "other": "{{ count }} portions"
+      },
       "ingredients": "Ingrédients",
       "allergens": "Allergènes",
       "allergens_contains": "Contient : {{ list }}.",
       "cross_contamination": "Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes.",
       "conservation": "Conservation",
-      "cuisson": "Instructions de cuisson"
+      "cuisson": "Décongélation et service"
     }
   },
   "en.default.json": {
@@ -48,13 +51,16 @@
     "produit": {
       "badge_vegetal": "100% plant-based",
       "badge_editor": "“100% plant-based” badge: shown when the custom.vegetal metafield is checked.",
-      "portions_value": "{{ count }} servings",
+      "portions_value": {
+        "one": "{{ count }} serving",
+        "other": "{{ count }} servings"
+      },
       "ingredients": "Ingredients",
       "allergens": "Allergens",
       "allergens_contains": "Contains: {{ list }}.",
       "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
       "conservation": "Storage",
-      "cuisson": "Baking instructions"
+      "cuisson": "Thawing and serving"
     }
   },
   "fr.schema.json": {
@@ -90,7 +96,7 @@
       "partenaires_info": "Les points de vente viennent des métaobjets « Point de vente partenaire » (Contenu > Métaobjets).",
       "cutoff_info": "Les dates sont calculées à l'heure de Montréal dans le navigateur du visiteur.",
       "badge_info": "Affiché seulement si le métachamp produit custom.vegetal est coché.",
-      "infos_info": "Lit les métachamps custom.ingredients, custom.allergenes, custom.conservation, custom.portions et custom.cuisson. Les instructions de cuisson ne s'affichent qu'aux clients pros connectés.",
+      "infos_info": "Lit les métachamps custom.ingredients, custom.allergenes, custom.conservation, custom.portions et custom.cuisson. Les instructions de décongélation et de service ne s'affichent qu'aux clients pros connectés.",
       "open_first": "Ouvrir « Ingrédients » par défaut",
       "cross_contamination": "Mention de contamination croisée (facultatif)",
       "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues."
@@ -151,7 +157,7 @@
       "partenaires_info": "Locations come from the “Partner location” metaobjects (Content > Metaobjects).",
       "cutoff_info": "Dates are calculated in Montreal time in the visitor's browser.",
       "badge_info": "Shown only when the custom.vegetal product metafield is checked.",
-      "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Baking instructions are only shown to signed-in B2B customers.",
+      "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Thawing and serving instructions are only shown to signed-in B2B customers.",
       "open_first": "Open “Ingredients” by default",
       "cross_contamination": "Cross-contamination notice (optional)",
       "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language."

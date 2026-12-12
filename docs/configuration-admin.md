@@ -45,7 +45,7 @@ Ces points ne bloquent pas la construction du site, mais ils viennent avant la p
 
 Le thème lit deux menus par leur identifiant. Les pages Pros, Où nous trouver, etc. seront créées à l'étape 7 : on pourra compléter les liens à ce moment-là.
 
-- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Gâteaux de fête, Où nous trouver, Pros, Notre histoire.
+- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Nos pâtisseries (lien vers la collection `particuliers`), Où nous trouver, Pros, Notre histoire.
 - [ ] **Pied de page** (identifiant `footer`, existe déjà) : FAQ, Cueillette et livraison, Notre histoire, Contact.
 
 ### Métaobjet « Point de vente partenaire » (Contenu > Métaobjets > Ajouter une définition)
@@ -69,7 +69,7 @@ La section « Où nous trouver » de l'accueil reste **masquée** tant qu'il n'y
 
 Utilisé par la carte de la semaine (sinon, elle affiche le début de la description).
 
-- [ ] Paramètres > Métachamps et métaobjets > Produits > Ajouter une définition : nom `Accroche`, identifiant **`custom.accroche`**, type texte sur une ligne, accès vitrine activé. Exemple : « Ganache épaisse, mie fondante. 20 cm, douze portions. »
+- [ ] Paramètres > Métachamps et métaobjets > Produits > Ajouter une définition : nom `Accroche`, identifiant **`custom.accroche`**, type texte sur une ligne, accès vitrine activé. Exemple : « Ganache chocolat noir, cœur confit de framboise. »
 
 ### Réglages dans l'éditeur de thème (après l'import des produits, étape 4)
 
@@ -90,8 +90,8 @@ Paramètres > Métachamps et métaobjets > Produits > Ajouter une définition. P
 | Ingrédients | `custom.ingredients` | Texte sur plusieurs lignes | Fiche produit |
 | Allergènes | `custom.allergenes` | Texte sur une ligne, **liste de valeurs** | Fiche produit (« Contient : … ») |
 | Conservation | `custom.conservation` | Texte sur plusieurs lignes | Fiche produit |
-| Instructions de cuisson | `custom.cuisson` | Texte sur plusieurs lignes | Fiche produit, **visible seulement des clients pros connectés** |
-| Portions | `custom.portions` | Nombre entier | Fiche produit (« 12 portions ») |
+| Décongélation et service | `custom.cuisson` | Texte sur plusieurs lignes | Fiche produit, **visible seulement des clients pros connectés** (l'identifiant reste `cuisson`) |
+| Portions | `custom.portions` | Nombre entier | Fiche produit (« 1 portion ») |
 | 100 % végétal | `custom.vegetal` | Vrai ou faux | Badge discret de la fiche produit |
 
 Conseil pour **Allergènes** : dans la définition, ajouter une validation « choix prédéfinis » avec les allergènes prioritaires de Santé Canada qui peuvent vous concerner, écrits toujours de la même façon (ex. : `Blé (gluten)`, `Soya`, `Noix de cajou`, `Amandes`, `Arachides`, `Sésame`, `Moutarde`, `Sulfites`). La liste exacte est à valider avec vos recettes.
@@ -103,29 +103,30 @@ Type **automatisée**, condition « Balise du produit est égale à ». L'identi
 | Collection | Identifiant | Balise |
 | --- | --- | --- |
 | Commander pour samedi | `particuliers` | `particuliers` |
-| Gâteaux de fête | `gateaux-de-fete` | `gateaux` |
 | Pros | `pros` | `pros` |
 
 Dès que `particuliers` existe, la carte de la semaine et le bouton « Commander pour samedi » de l'accueil fonctionnent.
 
-### 5.3 Import des produits (4 produits, 5 lignes)
+### 5.3 Import des produits (5 pâtisseries individuelles)
 
 - [ ] Produits > Importer > choisir `docs/produits-exemple.csv`, cocher « Remplacer les produits existants ayant le même identifiant ».
-- [ ] Après l'import, ouvrir **Gâteau de fête** : vérifier que les métachamps (accroche, portions, 100 % végétal) sont remplis. Si le badge « 100 % végétal » ou la liste d'allergènes ne sont pas repris, les renseigner à la main : le format de ces deux types dans un CSV n'est pas documenté précisément par Shopify.
-- [ ] **Remplacer tous les `[À REMPLACER]`** : ingrédients, conservation, instructions de cuisson. Ce sont des informations de sécurité alimentaire : Claude ne les invente pas.
+- [ ] Après l'import, ouvrir **Chocolat noir, framboise** : vérifier que les métachamps (accroche, portions, 100 % végétal) sont remplis. Si le badge « 100 % végétal » ou la liste d'allergènes ne sont pas repris, les renseigner à la main : le format de ces deux types dans un CSV n'est pas documenté précisément par Shopify.
+- [ ] **Remplacer tous les `[À REMPLACER]`** : ingrédients, conservation, décongélation et service. Ce sont des informations de sécurité alimentaire : Claude ne les invente pas.
 - [ ] **Renseigner les allergènes** de chaque produit (laissés vides volontairement).
 - [ ] Vérifier la mention de contamination croisée affichée sur chaque fiche produit : « Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes. » **À adapter à la réalité de la cuisine** (thème > fiche produit > bloc Informations produit, ou demander à Claude de changer le texte par défaut).
 - [ ] Ajouter les photos (voir `docs/contenu-a-fournir.md`, à venir).
 
 Ce que contient le fichier :
 
-- **Particuliers** : Gâteau de fête (variantes Chocolat 65 $, Carottes 60 $).
-- **Pros** : 3 produits vendus à la caisse. Prix de base = prix à la pièce × nombre de pièces (biscuits 62,40 $, brownies 54,00 $, gâteau façon fromage 48,00 $). Les vrais prix de gros viendront du catalogue B2B (étape 6).
+- Les 5 pâtisseries de vos croquis : Pomme, gingembre, vanille ; Passion, coco, citron vert ; Pistache, fleur d'oranger ; Chocolat noir, framboise ; Tartelette fraise, thé noir. Les noms sont descriptifs : changez-les si vous en trouvez de plus jolis.
+- Chacune porte les balises `particuliers` et `pros` : elle apparaît dans les deux collections. Les prix et les quantités minimales pour les pros viendront du catalogue B2B (étape 6).
+- **Prix provisoire de 9,00 $ partout**, seulement pour voir la mise en page. **À remplacer** par vos vrais prix.
+- Si vous avez déjà importé l'ancien fichier (gâteau de fête, biscuits, brownies, gâteau façon fromage), supprimez ces 4 produits et la collection `gateaux-de-fete`.
 - Textes de description et de référencement : propositions à relire.
 
 À savoir :
 
-- **Taxes** : le fichier met « Facturer la taxe » à **non** pour tous les produits, selon la règle générale des produits de boulangerie détaxés (gâteau entier, lots de 6 et plus). **À confirmer avec un comptable avant le lancement**, produit par produit.
+- **Taxes** : le fichier met « Facturer la taxe » à **oui**. En règle générale, les pâtisseries vendues à l'unité (moins de 6) sont taxables, alors qu'un lot de 6 et plus ou un gâteau entier est détaxé. Une commande de 6 pâtisseries ou plus, fréquente chez les pros, pourrait donc ne pas être taxable : Shopify ne fait pas cette distinction tout seul. **À régler avec un comptable avant le lancement.**
 - **Produits pros visibles par tous pour l'instant** : leur visibilité réservée aux comptes entreprise sera réglée à l'étape 6. D'ici là, c'est sans conséquence sur une boutique de développement.
 
 ---

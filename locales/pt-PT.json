@@ -398,13 +398,16 @@
     "produit": {
       "badge_vegetal": "100% plant-based",
       "badge_editor": "“100% plant-based” badge: shown when the custom.vegetal metafield is checked.",
-      "portions_value": "{{ count }} servings",
+      "portions_value": {
+        "one": "{{ count }} serving",
+        "other": "{{ count }} servings"
+      },
       "ingredients": "Ingredients",
       "allergens": "Allergens",
       "allergens_contains": "Contains: {{ list }}.",
       "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
       "conservation": "Storage",
-      "cuisson": "Baking instructions"
+      "cuisson": "Thawing and serving"
     }
   }
 }

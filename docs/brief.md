@@ -135,16 +135,21 @@ Utilise des métachamps et des métaobjets plutôt que du texte en dur. Décris 
 
 Ces écarts priment sur le brief ci-dessus.
 
-- **Pâtisserie uniquement, pas de viennoiserie (11/12/2026).** Gamme de lancement révisée :
+- **Gamme réelle : 5 pâtisseries individuelles de Boris (11/12/2026).** Elles remplacent toute la gamme du brief ci-dessus (gâteaux de fête, boîte du week-end, viennoiseries, biscuits, brownies, gâteau façon fromage), qui avait été imaginée avec l'IA. Pas de viennoiserie.
 
-  | Produit | Client | Format | Prix visé |
-  | --- | --- | --- | --- |
-  | Gâteau de fête, chocolat ou carottes | Particuliers | 20 cm, 12 portions, sur précommande | 60 à 65 $ |
-  | Biscuit aux pépites | Pros | Caisse de 48 boules surgelées | 1,30 $ la pièce |
-  | Brownie | Pros | Plaque de 24 carrés | 2,25 $ la pièce |
-  | Gâteau façon fromage, cajou et érable | Pros | 12 portions coupées et surgelées | 4,00 $ la portion |
+  | Pâtisserie (nom provisoire) | Composition (d'après les croquis) |
+  | --- | --- |
+  | Pomme, gingembre, vanille | Crème vanille, cœur de compotée pomme-gingembre |
+  | Passion, coco, citron vert | Crème coco-citron vert, cœur passion |
+  | Pistache, fleur d'oranger | Crème fleur d'oranger, cœur praliné pistache |
+  | Chocolat noir, framboise | Ganache chocolat noir, cœur confit de framboise |
+  | Tartelette fraise, thé noir | Pâte sablée, biscuit sésame noir, fraises pochées au sirop de thé noir, crème montée au thé noir, fraises fraîches |
 
-  La boîte du week-end, les croissants et les chocolatines sont abandonnés. Accroche de l'accueil : « Des gâteaux qu'on ne partage qu'à contrecœur. » Photos : coupes de gâteaux, glaçages, textures (plus de feuilletage).
+  - **Format** : individuel, pour les particuliers **et** pour les pros (mêmes produits ; prix et minimums pros au catalogue B2B, étape 6).
+  - **Plus tard** : grands formats pour les fêtes et les mariages, chez les particuliers comme chez les pros.
+  - **Prix** : pas encore fixés.
+  - **Saisonnalité** : pas encore décidée (la tartelette dépend des fraises du Québec). La section « carte de la semaine » permet déjà de faire tourner la carte.
+  - Accroche de l'accueil conservée : « Des gâteaux qu'on ne partage qu'à contrecœur. » Photos : coupes montrant l'insert, textures des crèmes, décors.
 
 - **Projet au stade de l'idée** : pas encore de nom, de domaine, de logo ni de couleurs. Nom de code `patisserie-mtl` ; le nom de l'entreprise passe par une seule clé de traduction marquée `[À REMPLACER : nom]`.
 - **Horizon récupéré depuis le dépôt officiel GitHub** (`shopify theme init --clone-url https://github.com/Shopify/horizon.git`) au lieu de `shopify theme pull`, faute de boutique au départ. Version de base : Horizon 4.5.0 (commit `c531fd5`).
