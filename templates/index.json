@@ -124,7 +124,7 @@
         "heading": "La carte de la semaine",
         "intro": "Tout est fait à la commande. Ce qui n'est pas commandé n'est pas cuit.",
         "collection": "particuliers",
-        "max_products": 4,
+        "max_products": 8,
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding_top": 96,
         "padding_bottom": 96

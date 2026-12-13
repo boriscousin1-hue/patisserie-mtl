@@ -53,6 +53,9 @@ const products = [
   },
 ];
 
+module.exports = { products, PRIX_PROVISOIRE, A_REMPLACER_INGR, A_REMPLACER_CONS, A_REMPLACER_SERV, PRECOMMANDE };
+
+if (require.main === module) {
 const rows = products.map((p) => [
   p.title, p.handle, p.description + PRECOMMANDE, '', 'Pâtisserie individuelle', 'particuliers, pros, individuels',
   'TRUE', 'active',
@@ -67,3 +70,4 @@ const cell = (value) => (/[",\n;]/.test(value) ? '"' + value.replace(/"/g, '""')
 const csv = [headers, ...rows].map((r) => r.map(cell).join(',')).join('\n') + '\n';
 fs.writeFileSync(path.join(__dirname, '..', 'docs', 'produits-exemple.csv'), csv);
 console.log(`docs/produits-exemple.csv : ${rows.length} produits`);
+}

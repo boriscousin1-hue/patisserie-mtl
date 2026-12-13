@@ -25,7 +25,7 @@ shopify theme list
 1. Une étape = un commit, message en anglais avec préfixe (`feat:`, `fix:`, `chore:`, `docs:`), puis push.
 2. `shopify theme check --fail-level error` doit passer sans erreur avant chaque commit.
 3. **Jamais** `shopify theme publish`, ni de push sur le thème en ligne. Aperçu partagé : `shopify theme push --unpublished`.
-4. Ne jamais toucher aux réglages ou données de la boutique (produits, clients, commandes, taxes, applications). Tout ce que Boris doit faire va dans `docs/configuration-admin.md`.
+4. Règle levée par Boris le 12/12/2026 : Claude peut créer et modifier lui-même les réglages et les données de la boutique (métachamps, collections, produits, menus, pages…) avec `shopify store execute --allow-mutations` (API Admin GraphQL, après `shopify store auth`). Tout ce qui est fait ainsi reste consigné dans `docs/configuration-admin.md`, pour pouvoir le refaire sur la vraie boutique au lancement.
 5. Aucune application payante ni dépendance lourde sans accord.
 6. Inconnu → marqueur `[À REMPLACER : …]`, jamais une valeur inventée.
 7. Dépôt GitHub **privé** : la licence d'Horizon interdit de redistribuer un thème dérivé.

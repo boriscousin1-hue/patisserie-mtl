@@ -78,7 +78,14 @@ Utilisé par la carte de la semaine (sinon, elle affiche le début de la descrip
 
 ## 5. Produits, collections et fiche produit (étape 4)
 
-À faire **dans cet ordre** : les définitions de métachamps d'abord, sinon l'import ignore ces colonnes.
+✅ **Fait automatiquement par Claude le 12/12/2026** sur la boutique de test, avec `node scripts/configurer-boutique.js` : les 7 définitions de métachamps (5.1), les 2 collections publiées (5.2) et les 5 pâtisseries publiées (5.3). **Au lancement**, sur la vraie boutique : `shopify store auth --store <vraie-boutique>.myshopify.com --scopes read_products,write_products,read_publications,write_publications`, puis `node scripts/configurer-boutique.js <vraie-boutique>.myshopify.com`. Le script peut être relancé sans risque : il met à jour sans dupliquer.
+
+### Réglages que l'API ne permet pas de changer (à faire à la main)
+
+- [ ] **Format des prix** : Paramètres > Général > Devise de la boutique > **Modifier le format de la devise**. Les prix s'affichent aujourd'hui « $9.00 » ; au Québec on écrit « 9,00 $ ». Mettre `{{amount_with_comma_separator}} $` dans les deux champs « HTML » et `{{amount_with_comma_separator}} $ CAD` dans les deux champs « avec devise ».
+- [ ] **Fuseau horaire** : Paramètres > Général > Valeurs par défaut de la boutique > Fuseau horaire : **(GMT-05:00) Heure de l'Est (Toronto/Montréal)**. Il est aujourd'hui réglé sur Johannesburg, ce qui fausserait les heures des commandes. (Le message « commandez avant mercredi minuit » du site utilise déjà l'heure de Montréal, quoi qu'il arrive.)
+
+Le détail ci-dessous reste la référence de ce qui a été créé.
 
 ### 5.1 Définitions de métachamps produit
 
@@ -109,19 +116,17 @@ Dès que `particuliers` existe, la carte de la semaine et le bouton « Commander
 
 ### 5.3 Import des produits (5 pâtisseries individuelles)
 
-- [ ] Produits > Importer > choisir `docs/produits-exemple.csv`, cocher « Remplacer les produits existants ayant le même identifiant ».
-- [ ] Après l'import, ouvrir **Chocolat noir, framboise** : vérifier que les métachamps (accroche, portions, 100 % végétal) sont remplis. Si le badge « 100 % végétal » ou la liste d'allergènes ne sont pas repris, les renseigner à la main : le format de ces deux types dans un CSV n'est pas documenté précisément par Shopify.
+- [x] Produits créés par le script (le fichier `docs/produits-exemple.csv` reste disponible pour un import manuel : Produits > Importer).
 - [ ] **Remplacer tous les `[À REMPLACER]`** : ingrédients, conservation, décongélation et service. Ce sont des informations de sécurité alimentaire : Claude ne les invente pas.
 - [ ] **Renseigner les allergènes** de chaque produit (laissés vides volontairement).
 - [ ] Vérifier la mention de contamination croisée affichée sur chaque fiche produit : « Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes. » **À adapter à la réalité de la cuisine** (thème > fiche produit > bloc Informations produit, ou demander à Claude de changer le texte par défaut).
 - [ ] Ajouter les photos (voir `docs/contenu-a-fournir.md`, à venir).
 
-Ce que contient le fichier :
+Ce qui a été créé :
 
 - Les 5 pâtisseries de vos croquis : Pomme, gingembre, vanille ; Passion, coco, citron vert ; Pistache, fleur d'oranger ; Chocolat noir, framboise ; Tartelette fraise, thé noir. Les noms sont descriptifs : changez-les si vous en trouvez de plus jolis.
 - Chacune porte les balises `particuliers` et `pros` : elle apparaît dans les deux collections. Les prix et les quantités minimales pour les pros viendront du catalogue B2B (étape 6).
 - **Prix provisoire de 9,00 $ partout**, seulement pour voir la mise en page. **À remplacer** par vos vrais prix.
-- Si vous avez déjà importé l'ancien fichier (gâteau de fête, biscuits, brownies, gâteau façon fromage), supprimez ces 4 produits et la collection `gateaux-de-fete`.
 - Textes de description et de référencement : propositions à relire.
 
 À savoir :

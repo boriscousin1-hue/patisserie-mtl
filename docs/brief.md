@@ -20,7 +20,7 @@ Le site doit faire trois choses :
 4. Une étape = un commit Git au message clair. À la fin de chaque étape, dis-moi quoi regarder dans l'aperçu `shopify theme dev`.
 5. Mon environnement : Windows sur processeur ARM, PowerShell, VS Code. Une commande par ligne, sans `&&`.
 6. Ne publie jamais sur le thème en ligne. Pour partager un aperçu, utilise `shopify theme push --unpublished`.
-7. Ne modifie ni les réglages ni les données de la boutique : produits, clients, commandes, taxes, applications. Note tout ce que je dois faire moi-même dans `docs/configuration-admin.md`.
+7. ~~Ne modifie ni les réglages ni les données de la boutique.~~ Règle levée le 12/12/2026 : Claude configure la boutique lui-même et consigne tout dans `docs/configuration-admin.md`.
 8. Avant chaque commit, `shopify theme check` doit passer sans erreur.
 9. Vérifie la documentation Shopify à jour avec le Shopify AI Toolkit (ou le serveur Shopify Dev MCP) au lieu de deviner un objet Liquid, un filtre ou un réglage.
 10. N'installe aucune application payante et n'ajoute aucune dépendance lourde sans me demander.

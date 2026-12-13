@@ -1,0 +1,170 @@
+// Configure une boutique Shopify pour ce thème, via l'API Admin (Shopify CLI) :
+// définitions de métachamps produit, collections automatiques, pâtisseries.
+// On peut le relancer sans risque : ce qui existe déjà est mis à jour, pas dupliqué.
+//
+// Prérequis (une fois par boutique) :
+//   shopify store auth --store <boutique>.myshopify.com --scopes read_products,write_products,read_publications,write_publications
+// Usage :
+//   node scripts/configurer-boutique.js [<boutique>.myshopify.com]
+const { execFileSync } = require('child_process');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { products, PRIX_PROVISOIRE, A_REMPLACER_INGR, A_REMPLACER_CONS, A_REMPLACER_SERV, PRECOMMANDE } = require('./make-produits-csv');
+
+const STORE = process.argv[2] || 'patisserie-mtl-dev.myshopify.com';
+
+function gql(query, variables = {}, { mutation = false } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-gql-'));
+  const q = path.join(dir, 'q.graphql');
+  const v = path.join(dir, 'v.json');
+  fs.writeFileSync(q, query);
+  fs.writeFileSync(v, JSON.stringify(variables));
+  const args = ['store', 'execute', '--store', STORE, '--query-file', `"${q}"`, '--variable-file', `"${v}"`, '--json', '--no-input'];
+  if (mutation) args.push('--allow-mutations');
+  let out;
+  try {
+    out = execFileSync('shopify', args, { shell: true, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (err) {
+    throw new Error(`Échec de shopify store execute :\n${err.stdout || ''}\n${err.stderr || ''}`);
+  }
+  const start = out.indexOf('{');
+  const res = JSON.parse(out.slice(start));
+  if (res.errors) throw new Error(JSON.stringify(res.errors, null, 2));
+  return res.data;
+}
+
+function check(payload, label) {
+  const errors = payload && payload.userErrors;
+  if (errors && errors.length) throw new Error(`${label} : ${JSON.stringify(errors)}`);
+}
+
+// 1. Définitions de métachamps produit (espace de noms custom, lisibles par la vitrine).
+const DEFINITIONS = [
+  { name: 'Accroche', key: 'accroche', type: 'single_line_text_field' },
+  { name: 'Ingrédients', key: 'ingredients', type: 'multi_line_text_field' },
+  { name: 'Allergènes', key: 'allergenes', type: 'list.single_line_text_field' },
+  { name: 'Conservation', key: 'conservation', type: 'multi_line_text_field' },
+  { name: 'Décongélation et service', key: 'cuisson', type: 'multi_line_text_field', description: 'Visible seulement des clients pros connectés.' },
+  { name: 'Portions', key: 'portions', type: 'number_integer' },
+  { name: '100 % végétal', key: 'vegetal', type: 'boolean' },
+];
+
+function setupDefinitions() {
+  const existing = gql(`{ metafieldDefinitions(first: 100, ownerType: PRODUCT, namespace: "custom") { nodes { key type { name } } } }`)
+    .metafieldDefinitions.nodes;
+  for (const d of DEFINITIONS) {
+    const found = existing.find((e) => e.key === d.key);
+    if (found) {
+      if (found.type.name !== d.type) console.warn(`  ! custom.${d.key} existe déjà avec le type ${found.type.name} (attendu ${d.type})`);
+      else console.log(`  = custom.${d.key} existe déjà`);
+      continue;
+    }
+    const data = gql(
+      `mutation($d: MetafieldDefinitionInput!) { metafieldDefinitionCreate(definition: $d) { createdDefinition { key } userErrors { field message code } } }`,
+      { d: { name: d.name, namespace: 'custom', key: d.key, type: d.type, description: d.description, ownerType: 'PRODUCT', access: { storefront: 'PUBLIC_READ' } } },
+      { mutation: true },
+    );
+    check(data.metafieldDefinitionCreate, `custom.${d.key}`);
+    console.log(`  + custom.${d.key}`);
+  }
+}
+
+// 2. Canal « Boutique en ligne » (pour publier collections et produits).
+function onlineStorePublicationId() {
+  const pubs = gql(`{ publications(first: 20) { nodes { id name } } }`).publications.nodes;
+  const pub = pubs.find((p) => p.name === 'Online Store' || p.name === 'Boutique en ligne');
+  if (!pub) throw new Error(`Canal Boutique en ligne introuvable parmi : ${pubs.map((p) => p.name).join(', ')}`);
+  return pub.id;
+}
+
+function publish(id, publicationId) {
+  const data = gql(
+    `mutation($id: ID!, $input: [PublicationInput!]!) { publishablePublish(id: $id, input: $input) { userErrors { field message } } }`,
+    { id, input: [{ publicationId }] },
+    { mutation: true },
+  );
+  check(data.publishablePublish, `publication ${id}`);
+}
+
+// 3. Collections automatiques par balise. L'identifiant (handle) est lu par le thème.
+const COLLECTIONS = [
+  { title: 'Nos pâtisseries', handle: 'particuliers', tag: 'particuliers' },
+  { title: 'Pros', handle: 'pros', tag: 'pros' },
+];
+
+function setupCollections(publicationId) {
+  for (const c of COLLECTIONS) {
+    const found = gql(`query($q: String!) { collections(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${c.handle}` })
+      .collections.nodes.find((n) => n.handle === c.handle);
+    let id = found && found.id;
+    if (id) {
+      console.log(`  = collection ${c.handle} existe déjà`);
+    } else {
+      const data = gql(
+        `mutation($input: CollectionInput!) { collectionCreate(input: $input) { collection { id } userErrors { field message } } }`,
+        { input: { title: c.title, handle: c.handle, ruleSet: { appliedDisjunctively: false, rules: [{ column: 'TAG', relation: 'EQUALS', condition: c.tag }] } } },
+        { mutation: true },
+      );
+      check(data.collectionCreate, `collection ${c.handle}`);
+      id = data.collectionCreate.collection.id;
+      console.log(`  + collection ${c.handle}`);
+    }
+    publish(id, publicationId);
+  }
+}
+
+// 4. Pâtisseries (mêmes données que docs/produits-exemple.csv).
+function setupProducts(publicationId) {
+  for (const p of products) {
+    const found = gql(`query($q: String!) { products(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${p.handle}` })
+      .products.nodes.find((n) => n.handle === p.handle);
+    const metafields = [
+      ['accroche', 'single_line_text_field', p.accroche],
+      ['ingredients', 'multi_line_text_field', A_REMPLACER_INGR],
+      ['conservation', 'multi_line_text_field', A_REMPLACER_CONS],
+      ['cuisson', 'multi_line_text_field', A_REMPLACER_SERV],
+      ['portions', 'number_integer', '1'],
+      ['vegetal', 'boolean', 'true'],
+    ].map(([key, type, value]) => ({ namespace: 'custom', key, type, value }));
+    const input = {
+      title: p.title,
+      handle: p.handle,
+      descriptionHtml: p.description + PRECOMMANDE,
+      productType: 'Pâtisserie individuelle',
+      tags: ['particuliers', 'pros', 'individuels'],
+      status: 'ACTIVE',
+      seo: {
+        title: `${p.title} : pâtisserie à Montréal`,
+        description: `${p.accroche} Pâtisserie individuelle faite à Montréal, précommande avant mercredi minuit pour le samedi.`,
+      },
+      metafields,
+      productOptions: [{ name: 'Title', values: [{ name: 'Default Title' }] }],
+      variants: [{
+        optionValues: [{ optionName: 'Title', name: 'Default Title' }],
+        price: PRIX_PROVISOIRE,
+        taxable: true,
+        inventoryItem: { sku: p.sku, tracked: false, requiresShipping: true },
+      }],
+    };
+    if (found) input.id = found.id;
+    const data = gql(
+      `mutation($input: ProductSetInput!) { productSet(input: $input, synchronous: true) { product { id handle } userErrors { field message code } } }`,
+      { input },
+      { mutation: true },
+    );
+    check(data.productSet, `produit ${p.handle}`);
+    publish(data.productSet.product.id, publicationId);
+    console.log(`  ${found ? '~' : '+'} produit ${p.handle}`);
+  }
+}
+
+console.log(`Boutique : ${STORE}`);
+console.log('Métachamps produit');
+setupDefinitions();
+const publicationId = onlineStorePublicationId();
+console.log('Collections');
+setupCollections(publicationId);
+console.log('Pâtisseries');
+setupProducts(publicationId);
+console.log('Terminé.');
