@@ -220,7 +220,7 @@ Chaque nouvelle page a un titre et une description pour Google (Boutique en lign
 
 ### À faire par Boris
 
-- [ ] **Politique de confidentialité** : Shopify la gère automatiquement (texte générique, sans responsable Loi 25). Pour mettre notre brouillon Loi 25 : Paramètres > Politiques > Politique de confidentialité > désactiver la gestion automatique, puis dire à Claude de relancer `node scripts/configurer-contenu.js --forcer` (ou coller `docs/legal/confidentialite.html`). Les deux options se valent juridiquement si le texte final nomme le **responsable de la protection des renseignements personnels** (obligatoire au Québec).
+- [x] (fait le 13/12 : gestion automatique coupée, brouillon Loi 25 envoyé ; le responsable reste à nommer) **Politique de confidentialité** : Shopify la gère automatiquement (texte générique, sans responsable Loi 25). Pour mettre notre brouillon Loi 25 : Paramètres > Politiques > Politique de confidentialité > désactiver la gestion automatique, puis dire à Claude de relancer `node scripts/configurer-contenu.js --forcer` (ou coller `docs/legal/confidentialite.html`). Les deux options se valent juridiquement si le texte final nomme le **responsable de la protection des renseignements personnels** (obligatoire au Québec).
 - [ ] **Faire valider les 5 textes légaux** par un juriste, puis compléter les `[À REMPLACER]` (nom légal, NEQ, adresse, courriel, heures, zone, frais).
 - [ ] **Évaluation des facteurs relatifs à la vie privée** (Loi 25) pour les données conservées hors Québec (Shopify) : un court document interne, à garder.
 - [ ] **Notre histoire** : vos prénoms, depuis quand, pourquoi, et une photo de vous deux en cuisine (ajouter une section image avec texte dans Personnaliser).
