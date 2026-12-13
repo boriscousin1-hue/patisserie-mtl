@@ -40,7 +40,7 @@ Ces points ne bloquent pas la construction du site, mais ils viennent avant la p
 
 ### Nom de la boutique
 
-- [ ] Paramètres > Détails de la boutique > **Nom** : `Lissy Pâtisserie` (voir section 9).
+- [x] Paramètres > Détails de la boutique > **Nom** : `Lissy Pâtisserie` (fait le 13/12) (voir section 9).
 - [x] Logo : en place (variante A, `docs/logo/`), avec sa version claire et l'icône d'onglet.
 
 ### Menus (Contenu > Menus)
@@ -93,7 +93,7 @@ Les pages ont aussi des **scènes dessinées** (`scene-*.png`, générées par `
 ### Réglages que l'API ne permet pas de changer (à faire à la main)
 
 - [ ] **Format des prix** : Paramètres > Général > Devise de la boutique > **Modifier le format de la devise**. Les prix s'affichent aujourd'hui « $9.00 » ; au Québec on écrit « 9,00 $ ». Mettre `{{amount_with_comma_separator}} $` dans les deux champs « HTML » et `{{amount_with_comma_separator}} $ CAD` dans les deux champs « avec devise ».
-- [ ] **Fuseau horaire** : Paramètres > Général > Valeurs par défaut de la boutique > Fuseau horaire : **(GMT-05:00) Heure de l'Est (Toronto/Montréal)**. Il est aujourd'hui réglé sur Johannesburg, ce qui fausserait les heures des commandes. (Le message « commandez avant mercredi minuit » du site utilise déjà l'heure de Montréal, quoi qu'il arrive.)
+- [x] (fait le 13/12, Eastern Time) **Fuseau horaire** : Paramètres > Général > Valeurs par défaut de la boutique > Fuseau horaire : **(GMT-05:00) Heure de l'Est (Toronto/Montréal)**. Il est aujourd'hui réglé sur Johannesburg, ce qui fausserait les heures des commandes. (Le message « commandez avant mercredi minuit » du site utilise déjà l'heure de Montréal, quoi qu'il arrive.)
 
 Le détail ci-dessous reste la référence de ce qui a été créé.
 
@@ -239,11 +239,11 @@ Chaque nouvelle page a un titre et une description pour Google (Boutique en lign
 
 ### À faire par Boris
 
-- [ ] **Nom de la boutique : « Lissy Pâtisserie »** (Paramètres > Détails de la boutique > Nom). Shopify ne permet pas de le changer par l'API. Il apparaît dans l'onglet du navigateur, le bas de page, les courriels et pour Google. Le logo, lui, est déjà en place (`docs/logo/`, envoyé par `node scripts/logo-boutique.js`).
+- [x] (fait le 13/12) **Nom de la boutique : « Lissy Pâtisserie »** (Paramètres > Détails de la boutique > Nom). Shopify ne permet pas de le changer par l'API. Il apparaît dans l'onglet du navigateur, le bas de page, les courriels et pour Google. Le logo, lui, est déjà en place (`docs/logo/`, envoyé par `node scripts/logo-boutique.js`).
 - [ ] **Bannière de consentement** : Paramètres > Confidentialité des clients > Bannière de témoins : l'activer pour le Canada (Québec), avec « Refuser » aussi visible que « Accepter ».
 - [ ] **Description de la boutique** (Boutique en ligne > Préférences > titre et description de la page d'accueil) : sinon le texte de repli du thème est utilisé.
 - [ ] **Format des prix** (Paramètres > Paramètres généraux > Devise > Formater) : `{{amount_with_comma_separator}} $` pour afficher « 9,00 $ » au lieu de « $9.00 ».
-- [ ] **Fuseau horaire** : (GMT-05:00) Eastern Time (Toronto), pour que les dates de fournée soient justes dès l'affichage.
+- [x] (fait le 13/12) **Fuseau horaire** : (GMT-05:00) Eastern Time (Toronto), pour que les dates de fournée soient justes dès l'affichage.
 - [ ] **Référencement local** (Personnaliser > Paramètres du thème > Référencement local) : téléphone, et adresse seulement si des clients viennent sur place.
 - [ ] **Vitesse** : à mesurer au lancement sur la boutique ouverte (https://pagespeed.web.dev, mobile, objectif 90). L'aperçu local donne 61 à 71, mais il sert des fichiers non compressés sans le réseau de Shopify : ce chiffre ne compte pas. Les vraies photos devront être en JPG ou WebP, 2400 px de large au plus.
 
