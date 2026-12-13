@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lissy Pâtisserie : guide Shopify</title>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 15mm 16mm 17mm; }
+  :root { --forest:#1E3B30; --soft:#4C6158; --cajou:#F1E8DC; --sauge:#DDE5DC; --erable:#9A5B12; --coeur:#B8324A; }
+  * { box-sizing: border-box; }
+  body { font-family: Karla, sans-serif; color: var(--forest); font-size: 10.2pt; line-height: 1.42; margin: 0; }
+  h1, h2, h3 { font-family: 'Young Serif', serif; font-weight: 400; margin: 0; }
+  header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--forest); padding-bottom: 10px; margin-bottom: 14px; }
+  header img { height: 54px; }
+  header .meta { text-align: right; color: var(--soft); font-size: 9pt; }
+  h1 { font-size: 21pt; margin-bottom: 4px; }
+  .lead { color: var(--soft); margin: 0 0 12px; }
+  h2 { font-size: 14pt; margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; break-after: avoid; }
+  h2 .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: #FCFCFA; font-family: Karla, sans-serif; font-weight: 700; font-size: 10pt; }
+  h3 { font-size: 11pt; margin: 0 0 4px; }
+  p { margin: 4px 0; }
+  .card { background: var(--cajou); border-radius: 4px; padding: 9px 13px; margin: 7px 0; break-inside: avoid; }
+  .card.sauge { background: var(--sauge); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid2 .card { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+  th { text-align: left; font-size: 9pt; color: var(--soft); font-weight: 700; padding: 4px 6px; border-bottom: 1.5px solid var(--forest); }
+  td { padding: 5px 6px; vertical-align: top; border-bottom: 1px solid rgba(30,59,48,.15); }
+  tr { break-inside: avoid; }
+  td.k { width: 24%; font-weight: 700; }
+  .ui { font-weight: 700; white-space: nowrap; }
+  .path { font-family: Consolas, monospace; font-size: 9pt; background: rgba(255,255,255,.65); padding: 1px 4px; border-radius: 3px; }
+  ol { margin: 4px 0; padding-left: 18px; } ol li { margin: 1px 0; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; color: #FCFCFA; vertical-align: 1px; white-space: nowrap; }
+  .free { background: var(--forest); } .paid { background: var(--erable); } .soon { background: var(--soft); }
+  .note { color: var(--soft); font-size: 9pt; }
+  .warn { border-left: 3px solid var(--coeur); padding: 2px 0 2px 10px; margin: 6px 0; }
+  .pb { break-before: page; }
+  footer { margin-top: 16px; color: var(--soft); font-size: 8.5pt; border-top: 1px solid rgba(30,59,48,.2); padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../logo/lissy-logo-a.png" alt="Lissy Pâtisserie">
+  <div class="meta">Guide d'utilisation · 13 décembre 2026<br>Pour Boris &amp; Marine</div>
+</header>
+
+<h1>Shopify, mode d'emploi</h1>
+<p class="lead">Comment fonctionne la boutique, comment faire les gestes du quotidien, et ce qu'on peut y ajouter. Les noms des menus sont écrits en anglais, comme dans votre admin, avec la traduction entre parenthèses.</p>
+
+<h2><span class="n">1</span> Shopify en une minute</h2>
+<div class="grid2">
+  <div class="card">
+    <h3>Deux faces</h3>
+    <p><strong>La vitrine</strong> : le site que voient les clients, avec son <em>thème</em>, c'est-à-dire le design fait sur mesure pour Lissy.</p>
+    <p><strong>L'admin</strong> : votre arrière-boutique, sur <span class="path">admin.shopify.com</span> ou dans l'<strong>application Shopify</strong> pour téléphone. On y gère les commandes, les produits, les clients et les réglages.</p>
+  </div>
+  <div class="card">
+    <h3>Ce que Shopify fait tout seul</h3>
+    <p>Le panier, le paiement sécurisé, le calcul des taxes, les courriels de confirmation, les comptes clients, l'hébergement, les sauvegardes et la sécurité. Vous n'avez <strong>rien à installer</strong> pour vendre.</p>
+  </div>
+</div>
+<div class="card sauge">
+  <p><strong>Aujourd'hui, vous êtes sur une boutique de test.</strong> Elle est gratuite, protégée par le mot de passe <span class="path">Lissy</span>, et ne peut pas encaisser de vraies commandes. Au lancement, on crée la vraie boutique (forfait Basic, environ 39 $ US par mois, moins cher à l'année), et Claude y recopie tout. S'y ajoutent des frais par paiement, environ 3 % de chaque vente : tarifs exacts sur <span class="path">shopify.com/ca/pricing</span>.</p>
+</div>
+
+<h2><span class="n">2</span> Le tour de l'admin</h2>
+<table>
+  <tr><th>Menu (à gauche)</th><th>À quoi il sert pour Lissy</th></tr>
+  <tr><td class="k">Home <span class="note">(Accueil)</span></td><td>Le résumé du jour : ventes, commandes à préparer, conseils.</td></tr>
+  <tr><td class="k">Orders <span class="note">(Commandes)</span></td><td>Les commandes reçues. Chacune indique la <strong>fournée</strong> (« Fournée : samedi … ») sous <em>Additional details</em>.</td></tr>
+  <tr><td class="k">Products <span class="note">(Produits)</span></td><td>Les pâtisseries : nom, prix, photos, ingrédients, allergènes, conservation. Les <strong>Collections</strong> regroupent les produits (<em>particuliers</em> pour la carte, <em>pros</em> pour l'espace pro).</td></tr>
+  <tr><td class="k">Customers <span class="note">(Clients)</span></td><td>Les clients particuliers, et sous <strong>Companies</strong> (Entreprises) les cafés et restaurants pros.</td></tr>
+  <tr><td class="k">Content <span class="note">(Contenu)</span></td><td><strong>Metaobjects</strong> : les questions de la FAQ et les points de vente partenaires. <strong>Files</strong> : les images et PDF envoyés. <strong>Menus</strong> : les liens du haut et du bas du site.</td></tr>
+  <tr><td class="k">Online Store <span class="note">(Boutique en ligne)</span></td><td><strong>Themes › Customize</strong> pour modifier les textes et images du site ; <strong>Pages</strong> pour les pages (histoire, FAQ…) ; <strong>Preferences</strong> pour le mot de passe et le référencement Google.</td></tr>
+  <tr><td class="k">Marketing · Discounts</td><td>Les campagnes (infolettre, réseaux) et les <strong>codes promo</strong>.</td></tr>
+  <tr><td class="k">Analytics <span class="note">(Statistiques)</span></td><td>Les ventes, les visites et les produits les plus vendus.</td></tr>
+  <tr><td class="k">Settings <span class="note">(Paramètres, en bas)</span></td><td>Le nom, les paiements, la cueillette et la livraison, les taxes, les langues, les politiques et les courriels envoyés aux clients.</td></tr>
+</table>
+<p class="note">En bas à droite de l'admin, <strong>Sidekick</strong> est l'assistant de Shopify : on peut lui poser une question en français (« comment rembourser une commande ? »).</p>
+
+<h2 class="pb"><span class="n">3</span> Les gestes du quotidien</h2>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Une commande arrive</h3>
+    <ol>
+      <li>Vous recevez un courriel et une notification sur l'application.</li>
+      <li><span class="ui">Orders</span> › la commande : produits, client, et <strong>date de fournée</strong>.</li>
+      <li>Une fois prête : <span class="ui">Mark as ready for pickup</span> (prête pour la cueillette) ou <span class="ui">Fulfill</span> (livrée). Le client est prévenu par courriel.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Annuler ou rembourser</h3>
+    <ol>
+      <li><span class="ui">Orders</span> › la commande › <span class="ui">Refund</span>.</li>
+      <li>Choisir les articles et le montant, puis valider.</li>
+      <li>L'argent revient sur la carte du client sous quelques jours.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Changer un prix ou un texte de pâtisserie</h3>
+    <ol>
+      <li><span class="ui">Products</span> › la pâtisserie.</li>
+      <li>Prix dans <em>Pricing</em> ; ingrédients, allergènes et conservation en bas, dans <em>Metafields</em>.</li>
+      <li><span class="ui">Save</span>. Le site est à jour immédiatement.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Ajouter une nouvelle pâtisserie</h3>
+    <ol>
+      <li><span class="ui">Products › Add product</span>, ou <span class="ui">Duplicate</span> une pâtisserie existante (plus rapide).</li>
+      <li>Nom, prix, photos, métachamps.</li>
+      <li>Balises (<em>Tags</em>) : <span class="path">particuliers</span> pour la carte, <span class="path">pros</span> pour les cafés.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Retirer une pâtisserie de la carte</h3>
+    <p><span class="ui">Products</span> › la pâtisserie › <em>Status</em> : <span class="ui">Draft</span> (brouillon). Elle disparaît du site sans être supprimée. Remettre <span class="ui">Active</span> pour la faire revenir (pratique pour la tartelette fraise hors saison).</p>
+  </div>
+  <div class="card">
+    <h3>Accepter un café ou un restaurant</h3>
+    <ol>
+      <li>Sa demande arrive par courriel (formulaire « Demander un compte pro »).</li>
+      <li><span class="ui">Customers › Companies › Add company</span> : nom, adresse, contact, paiement à 30 jours.</li>
+      <li>Il se connecte avec son courriel et voit tout de suite les prix pros.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Modifier le site (textes, images)</h3>
+    <ol>
+      <li><span class="ui">Online Store › Themes › Customize</span>.</li>
+      <li>Cliquer sur le texte ou l'image à changer, modifier à droite.</li>
+      <li><span class="ui">Save</span>. Ne jamais cliquer sur <em>Publish</em> pour un autre thème.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>FAQ et points de vente</h3>
+    <p><span class="ui">Content › Metaobjects</span> › <em>Question de FAQ</em> ou <em>Point de vente partenaire</em> › <span class="ui">Add entry</span>. Le site les affiche tout seul. Un café qui sert vos pâtisseries apparaît ainsi sur la page « Où nous trouver ».</p>
+  </div>
+  <div class="card">
+    <h3>Changer le jour limite ou la fournée</h3>
+    <p><span class="ui">Customize</span> › icône ⚙ <em>Theme settings</em> › <strong>Précommande</strong> : jour limite (mercredi) et jour de fournée (samedi). Le message du site et la date des commandes suivent.</p>
+  </div>
+  <div class="card">
+    <h3>Créer un code promo</h3>
+    <p><span class="ui">Discounts › Create discount</span> : un pourcentage ou un montant, une date de fin, un nombre d'utilisations. Le client tape le code au paiement.</p>
+  </div>
+</div>
+
+<h2 class="pb"><span class="n">4</span> Ce qu'on peut ajouter</h2>
+<p>Shopify s'enrichit avec des <strong>applications</strong> (<span class="ui">Apps</span> › <em>Shopify App Store</em>). Commencez par celles de Shopify, gratuites. Chaque application ajoutée peut ralentir le site : n'en installez que si elle sert vraiment.</p>
+
+<table>
+  <tr><th style="width:26%">Fonction</th><th>Ce que ça apporte à Lissy</th><th style="width:15%">Prix</th></tr>
+  <tr><td class="k">Shopify Inbox</td><td>Une bulle de discussion sur le site : les clients posent leurs questions (allergies, commande spéciale) et vous répondez depuis l'application.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Shopify Email</td><td>Envoyer une infolettre (« la carte de la semaine ») aux clients qui se sont inscrits en bas du site. Modèles déjà prêts.</td><td><span class="tag free">gratuit</span> <span class="note">jusqu'à un quota par mois</span></td></tr>
+  <tr><td class="k">Shopify Forms</td><td>Un vrai formulaire de demande de compte pro, qui crée directement la fiche du café à valider.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Translate &amp; Adapt</td><td>Finir la version anglaise du site (accroches et titres). Prévu au lancement.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Shopify Flow</td><td>Automatisations : par exemple, un courriel au cuisinier chaque mercredi soir avec le total à préparer, ou une étiquette « pro » sur les grosses commandes.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Cartes-cadeaux</td><td>Vendre des cartes-cadeaux Lissy (pratique à Noël). Intégré à Shopify, dans <span class="ui">Products › Gift cards</span>.</td><td><span class="tag free">inclus</span></td></tr>
+  <tr><td class="k">Facebook &amp; Instagram</td><td>Relier le catalogue à Instagram pour identifier les pâtisseries dans les publications.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Google &amp; YouTube</td><td>Apparaître dans l'onglet Shopping de Google, et suivre les visites venues de Google.</td><td><span class="tag free">gratuit</span></td></tr>
+  <tr><td class="k">Shopify POS</td><td>Encaisser en personne (marché de Noël, cueillette) avec le téléphone et un petit lecteur de carte. Les ventes et les stocks se mélangent avec le site.</td><td><span class="tag free">appli gratuite</span> <span class="note">+ lecteur à acheter</span></td></tr>
+  <tr><td class="k">Créneaux de cueillette<br><span class="note">(ex. Pickeasy)</span></td><td>Laisser le client choisir une heure de cueillette et limiter le nombre de commandes par créneau. Utile seulement si les samedis deviennent chargés.</td><td><span class="tag free">gratuit</span> <span class="note">10 commandes/mois</span>, puis <span class="tag paid">≈ 10 $ US/mois</span></td></tr>
+  <tr><td class="k">Avis clients<br><span class="note">(ex. Judge.me)</span></td><td>Afficher les avis de vrais clients sous chaque pâtisserie, avec un courriel automatique après la cueillette. Uniquement de vrais avis.</td><td><span class="tag free">version gratuite</span></td></tr>
+  <tr><td class="k">Abonnements<br><span class="note">(Shopify Subscriptions)</span></td><td>Une « boîte du samedi » livrée chaque semaine, payée automatiquement. Pour plus tard, quand la clientèle est fidèle.</td><td><span class="tag free">gratuit</span></td></tr>
+</table>
+<p class="note">Prix et quotas indicatifs, relevés en décembre 2026 : vérifiez-les sur la fiche de l'application avant de l'installer. Une application payante a presque toujours un essai gratuit : pensez à la désinstaller si vous ne la gardez pas.</p>
+
+<h2><span class="n">5</span> À ne pas faire</h2>
+<div class="card">
+  <ul style="margin:0;padding-left:18px">
+    <li><strong>Ne pas publier un autre thème</strong> ni supprimer le thème Lissy : tout le design est dedans.</li>
+    <li><strong>Ne pas renommer ni supprimer les collections</strong> <span class="path">particuliers</span> et <span class="path">pros</span>, ni effacer leurs balises : l'accueil et l'espace pro s'en servent.</li>
+    <li><strong>Ne pas installer d'application « à l'essai » sans la retirer</strong> ensuite : certaines laissent du code qui ralentit le site.</li>
+    <li><strong>Pas de faux avis</strong>, et pas de photos d'Internet présentées comme vos pâtisseries.</li>
+    <li>Au moindre doute, <strong>demander à Claude</strong> avant de toucher au thème ou aux réglages de paiement.</li>
+  </ul>
+</div>
+
+<footer>Lissy Pâtisserie · guide interne · aide officielle : <span class="path">help.shopify.com/fr</span> · liste des tâches restantes : « Lissy-Patisserie-a-faire.pdf ».</footer>
+</body>
+</html>
