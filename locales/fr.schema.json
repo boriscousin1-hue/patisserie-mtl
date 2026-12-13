@@ -1140,7 +1140,8 @@
       "carte": "Carte de la semaine",
       "etapes": "Comment ça marche",
       "partenaires": "Points de vente",
-      "commande_pro": "Commande pro"
+      "commande_pro": "Commande pro",
+      "faq": "FAQ"
     },
     "blocks": {
       "cutoff": "Date limite de commande",
@@ -1181,7 +1182,13 @@
       "request_url": "Lien « Demander un compte pro »",
       "heading_b2b": "Titre pour les clients pros",
       "numbered": "Étapes numérotées",
-      "show_prices": "Afficher les prix"
+      "show_prices": "Afficher les prix",
+      "faq_info": "Les questions viennent des métaobjets « Question de FAQ » (Contenu > Métaobjets). La section reste masquée tant qu'il n'y en a aucune.",
+      "faq_categories": "Ordre des catégories",
+      "faq_categories_info": "Une catégorie par ligne, écrite exactement comme dans les questions. Les autres catégories s'affichent à la fin.",
+      "show_details": "Afficher l'adresse et les produits servis",
+      "empty_text": "Message si aucun point de vente",
+      "empty_text_info": "Visible par les clients tant que la liste est vide. Laissez vide pour masquer la section."
     },
     "days": {
       "sunday": "Dimanche",

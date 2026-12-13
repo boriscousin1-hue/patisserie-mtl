@@ -394,7 +394,8 @@
       "step_label": "Étape {{ number }}"
     },
     "partenaires": {
-      "editor_empty": "Aucun point de vente partenaire pour l'instant. Ajoutez des entrées « Point de vente partenaire » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+      "editor_empty": "Aucun point de vente partenaire pour l'instant. Ajoutez des entrées « Point de vente partenaire » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide.",
+      "products_label": "On y sert : "
     },
     "produit": {
       "badge_vegetal": "100 % végétal",
@@ -426,6 +427,10 @@
       "request_account": "Demander un compte pro",
       "login": "Déjà client ? Se connecter",
       "not_b2b": "Votre compte n'est pas encore relié à un commerce. Si vous avez fait une demande, nous vous répondons rapidement."
+    },
+    "faq": {
+      "other": "Autres questions",
+      "editor_empty": "Aucune question pour l'instant. Ajoutez des entrées « Question de FAQ » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
     }
   }
 }

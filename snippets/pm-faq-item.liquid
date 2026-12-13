@@ -1,0 +1,9 @@
+{%- comment -%}
+  Une question de FAQ repliable. Paramètre : q (métaobjet question_faq).
+{%- endcomment -%}
+<details class="pm-faq__item">
+  <summary class="pm-faq__question">{{ q.question.value | escape }}</summary>
+  <div class="pm-faq__answer">
+    <p>{{ q.reponse.value | escape | newline_to_br }}</p>
+  </div>
+</details>

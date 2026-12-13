@@ -43,17 +43,19 @@ Ces points ne bloquent pas la construction du site, mais ils viennent avant la p
 
 ### Menus (Contenu > Menus)
 
-Le thème lit deux menus par leur identifiant. Les pages Pros, Où nous trouver, etc. seront créées à l'étape 7 : on pourra compléter les liens à ce moment-là.
+Le thème lit deux menus par leur identifiant. **Fait automatiquement** (12/12, `scripts/configurer-boutique.js`) :
 
-- [ ] **Menu principal** (identifiant `main-menu`, existe déjà) : Nos pâtisseries (lien vers la collection `particuliers`), Où nous trouver, Pros, Notre histoire.
-- [ ] **Pied de page** (identifiant `footer`, existe déjà) : FAQ, Cueillette et livraison, Notre histoire, Contact.
+- [x] **Menu principal** (`main-menu`) : Nos pâtisseries, Où nous trouver, Notre histoire, Pros, FAQ.
+- [x] **Pied de page** (`footer`, titre « Infos pratiques ») : Questions fréquentes, Contact, Où nous trouver, Pâtisseries véganes à Montréal, Recherche. Les textes légaux s'affichent tout seuls en bas de page.
 
 ### Métaobjet « Point de vente partenaire » (Contenu > Métaobjets > Ajouter une définition)
 
 La section « Où nous trouver » de l'accueil reste **masquée** tant qu'il n'y a aucune entrée.
 
-- [ ] Nom : `Point de vente partenaire` ; **type (identifiant) : `point_de_vente`**, exactement.
-- [ ] Champs (identifiants exacts) :
+**Définition créée automatiquement** (12/12, `scripts/configurer-contenu.js`). Il ne reste qu'à ajouter les cafés : Contenu > Métaobjets > Point de vente partenaire > Ajouter une entrée.
+
+- [x] Nom : `Point de vente partenaire` ; **type (identifiant) : `point_de_vente`**.
+- [x] Champs :
 
   | Nom | Identifiant | Type |
   | --- | --- | --- |
@@ -63,7 +65,7 @@ La section « Où nous trouver » de l'accueil reste **masquée** tant qu'il n'y
   | Lien | `lien` | URL |
   | Produits servis | `produits` | Produit (liste) |
 
-- [ ] Options : activer l'**accès vitrine** (« Storefronts ») et la **publication**, sinon le thème ne voit pas les entrées.
+- [x] Accès vitrine activé (sinon le thème ne voit pas les entrées) et traduction activée.
 
 ### Métachamp produit « Accroche »
 
@@ -191,6 +193,34 @@ Le forfait **Basic inclut le B2B natif** depuis avril 2026 (comptes entreprises,
 - [ ] **Facultatif : Shopify Forms** (application gratuite de Shopify). Son formulaire « demande de compte grossiste » crée directement la fiche client à valider. À installer depuis l'App Store, puis à ajouter sur la page « Demander un compte pro » (Personnaliser > Ajouter une section > Applications). En attendant, le formulaire de contact suffit.
 - [ ] **Fiches techniques** : pour chaque produit, champ « Fiche technique » > téléverser le PDF.
 - [ ] **Vrais chiffres** : remise de gros, taille des boîtes, palier dégressif, termes de paiement, minimum de commande, jour de livraison (marqueurs `[À REMPLACER]` dans la page Pros).
+
+## 8. Pages de contenu et textes légaux (étape 7)
+
+### Fait automatiquement (12/12)
+
+`node scripts/configurer-boutique.js` (pages, menus) et `node scripts/configurer-contenu.js` (métaobjets, FAQ, textes légaux). Les deux se relancent sans rien écraser.
+
+| Page | Adresse | Modèle | Contenu |
+| --- | --- | --- | --- |
+| Où nous trouver | `/pages/ou-nous-trouver` | `page.ou-nous-trouver` | Liste des métaobjets « Point de vente partenaire » avec adresse ; message « arrive bientôt » tant qu'il n'y en a aucun |
+| Notre histoire | `/pages/notre-histoire` | `page.histoire` | Texte à compléter (`[À REMPLACER]`) + la carte |
+| Questions fréquentes | `/pages/faq` | `page.faq` | Métaobjets « Question de FAQ », regroupés par catégorie, repliables, avec données structurées pour Google |
+| Pâtisseries véganes à Montréal | `/pages/patisseries-veganes-montreal` | `page.vegetal` | Seule page qui dit « végane » : elle vise cette recherche Google. Liée depuis le pied de page uniquement |
+| Contact | `/pages/contact` | `page.contact` | Existait déjà |
+
+Chaque nouvelle page a un titre et une description pour Google (Boutique en ligne > Pages > la page > Aperçu du référencement).
+
+**FAQ** : 9 questions de départ (commandes, cueillette, allergies, conservation, pros). Les modifier : Contenu > Métaobjets > Question de FAQ. La catégorie se choisit dans une liste ; l'ordre des catégories se règle dans la section FAQ (Personnaliser > page FAQ). Dans une catégorie, l'ordre suit l'identifiant de la question (ordre alphabétique).
+
+**Textes légaux** (brouillons dans `docs/legal/`, envoyés dans Paramètres > Politiques) : conditions (TERMS_OF_SERVICE), remboursement adapté aux denrées périssables, livraison, coordonnées. Tous commencent par « BROUILLON À FAIRE VALIDER ».
+
+### À faire par Boris
+
+- [ ] **Politique de confidentialité** : Shopify la gère automatiquement (texte générique, sans responsable Loi 25). Pour mettre notre brouillon Loi 25 : Paramètres > Politiques > Politique de confidentialité > désactiver la gestion automatique, puis dire à Claude de relancer `node scripts/configurer-contenu.js --forcer` (ou coller `docs/legal/confidentialite.html`). Les deux options se valent juridiquement si le texte final nomme le **responsable de la protection des renseignements personnels** (obligatoire au Québec).
+- [ ] **Faire valider les 5 textes légaux** par un juriste, puis compléter les `[À REMPLACER]` (nom légal, NEQ, adresse, courriel, heures, zone, frais).
+- [ ] **Évaluation des facteurs relatifs à la vie privée** (Loi 25) pour les données conservées hors Québec (Shopify) : un court document interne, à garder.
+- [ ] **Notre histoire** : vos prénoms, depuis quand, pourquoi, et une photo de vous deux en cuisine (ajouter une section image avec texte dans Personnaliser).
+- [ ] **Partenaires** : ajouter chaque café qui sert vos pâtisseries (Contenu > Métaobjets > Point de vente partenaire). Ils apparaissent sur l'accueil et sur Où nous trouver.
 
 ---
 

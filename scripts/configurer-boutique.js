@@ -160,7 +160,8 @@ function setupProducts(publicationId) {
   }
 }
 
-// 5. Pages (le contenu détaillé des pages vient à l'étape 7). templateSuffix = modèle templates/page.<suffixe>.json.
+// 5. Pages. templateSuffix = modèle templates/page.<suffixe>.json ; seo = titre et description pour Google.
+// Une page existante n'est jamais écrasée : modifiez-la ensuite dans l'admin.
 const PAGES = [
   {
     handle: 'pros', title: 'Pour les cafés et les restaurants', templateSuffix: 'pros',
@@ -169,6 +170,45 @@ const PAGES = [
   {
     handle: 'demande-compte-pro', title: 'Demander un compte pro', templateSuffix: 'contact',
     body: "<p>Parlez-nous de votre commerce : son nom, son adresse, le type d'établissement et les quantités approximatives par semaine. Nous vous répondons sous [À REMPLACER : 2 jours ouvrables] avec vos accès.</p>",
+  },
+  {
+    handle: 'ou-nous-trouver', title: 'Où nous trouver', templateSuffix: 'ou-nous-trouver',
+    seo: ['Où trouver nos pâtisseries à Montréal', 'Les cafés et restaurants de Montréal qui servent nos pâtisseries individuelles, et la cueillette du samedi.'],
+    body: "<p>Vous voulez goûter nos pâtisseries sans attendre samedi ? Elles sont servies dans ces cafés et restaurants de Montréal.</p>",
+  },
+  {
+    handle: 'notre-histoire', title: 'Notre histoire', templateSuffix: 'histoire',
+    seo: ['Notre histoire : une pâtisserie de quartier à Montréal', "Un couple, une cuisine prêtée par un ami, une fournée par semaine : l'histoire de nos pâtisseries individuelles."],
+    body: [
+      "<p>Nous sommes [À REMPLACER : vos prénoms], un couple de Montréal. [À REMPLACER : depuis quand vous faites des pâtisseries, et pourquoi.]</p>",
+      "<p>Chaque semaine, nous préparons une seule fournée, dans la cuisine du restaurant d'un ami [À REMPLACER : son nom, si vous voulez le citer]. On cuit seulement ce qui est commandé : rien ne traîne en vitrine, rien ne se perd.</p>",
+      "<p>Nos recettes sont 100 % végétales. Ce n'est pas un régime, c'est notre façon de faire : le goût d'abord, et un dessert que tout le monde à table peut manger. [À REMPLACER : ce qui vous inspire.]</p>",
+      "<p>Des gâteaux qu'on ne partage qu'à contrecœur.</p>",
+    ].join(''),
+  },
+  {
+    handle: 'faq', title: 'Questions fréquentes', templateSuffix: 'faq',
+    seo: ['Questions fréquentes : commandes, cueillette, allergies', 'Délais de commande, cueillette du samedi, livraison, allergènes, conservation : toutes les réponses sur nos pâtisseries.'],
+    body: '<p>Vous ne trouvez pas votre réponse ? <a href="/pages/contact">Écrivez-nous</a>.</p>',
+  },
+  {
+    handle: 'patisseries-veganes-montreal', title: 'Pâtisseries véganes à Montréal', templateSuffix: 'vegetal',
+    seo: ['Pâtisseries véganes à Montréal, à commander en ligne', 'Pâtisseries individuelles 100 % végétales faites à Montréal : chocolat et framboise, pistache et fleur d\'oranger, passion et coco. Cueillette le samedi.'],
+    body: [
+      "<p>Vous cherchez des pâtisseries véganes à Montréal qui ont le goût des vraies ? C'est ce que nous faisons : des pâtisseries individuelles sans lait, sans œufs et sans beurre, préparées chaque semaine à Montréal.</p>",
+      '<h2>Nos pâtisseries</h2><ul>',
+      '<li>Chocolat noir et framboise : ganache au chocolat noir, cœur confit de framboise.</li>',
+      "<li>Pistache et fleur d'oranger : crème à la fleur d'oranger, cœur praliné pistache.</li>",
+      '<li>Passion, coco et citron vert : crème coco et citron vert, cœur passion.</li>',
+      '<li>Pomme, gingembre et vanille : crème vanille, cœur de compotée pomme et gingembre.</li>',
+      '<li>Tartelette fraise et thé noir : pâte sablée, biscuit au sésame noir, fraises pochées au thé noir et crème montée au thé.</li>',
+      '</ul>',
+      '<h2>Comment commander</h2>',
+      '<p>Commandez en ligne avant le mercredi 23 h 59. Récupérez votre commande le samedi à [À REMPLACER : lieu et heures], ou faites-vous livrer dans [À REMPLACER : quartiers].</p>',
+      '<h2>Allergies</h2>',
+      "<p>Nos recettes ne contiennent aucun ingrédient d'origine animale, mais elles sont préparées dans une cuisine où circulent d'autres aliments. Si vous avez une allergie, <a href=\"/pages/faq\">lisez notre FAQ</a> avant de commander.</p>",
+      '<p>Vous tenez un café ou un restaurant ? <a href="/pages/pros">Découvrez notre offre pro</a>.</p>',
+    ].join(''),
   },
 ];
 
@@ -179,7 +219,13 @@ function setupPages() {
     if (found) { console.log(`  = page ${p.handle}`); continue; }
     const data = gql(
       `mutation($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message code } } }`,
-      { page: { title: p.title, handle: p.handle, body: p.body, isPublished: true, templateSuffix: p.templateSuffix } },
+      { page: {
+        title: p.title, handle: p.handle, body: p.body, isPublished: true, templateSuffix: p.templateSuffix,
+        metafields: p.seo ? [
+          { namespace: 'global', key: 'title_tag', type: 'single_line_text_field', value: p.seo[0] },
+          { namespace: 'global', key: 'description_tag', type: 'multi_line_text_field', value: p.seo[1] },
+        ] : undefined,
+      } },
       { mutation: true },
     );
     check(data.pageCreate, `page ${p.handle}`);
@@ -187,7 +233,8 @@ function setupPages() {
   }
 }
 
-// 6. Menus (en-tête et pied de page). Leur titre s'affiche aux clients dans le pied de page. Les pages Où nous trouver, Notre histoire, FAQ viendront à l'étape 7.
+// 6. Menus (en-tête et pied de page). Leur titre s'affiche aux clients dans le pied de page.
+// Les textes légaux n'y sont pas : le pied de page les affiche tout seul (bloc « Liste des politiques »).
 function setupMenus() {
   const data = gql(`{
     menus(first: 20) { nodes { id handle } }
@@ -195,7 +242,12 @@ function setupMenus() {
     pros: collections(first: 1, query: "handle:pros") { nodes { id } }
     contact: pages(first: 1, query: "handle:contact") { nodes { id } }
     prosPage: pages(first: 1, query: "handle:pros") { nodes { id } }
+    pages(first: 50) { nodes { id handle } }
   }`);
+  const page = (handle, title) => {
+    const found = data.pages.nodes.find((n) => n.handle === handle);
+    return found ? [{ title, type: 'PAGE', resourceId: found.id }] : [];
+  };
   const menu = (handle) => data.menus.nodes.find((m) => m.handle === handle);
   const contact = data.contact.nodes[0];
   const contactItem = contact ? [{ title: 'Contact', type: 'PAGE', resourceId: contact.id }] : [];
@@ -204,15 +256,23 @@ function setupMenus() {
       handle: 'main-menu', title: 'La boutique',
       items: [
         { title: 'Nos pâtisseries', type: 'COLLECTION', resourceId: data.particuliers.nodes[0].id },
+        ...page('ou-nous-trouver', 'Où nous trouver'),
+        ...page('notre-histoire', 'Notre histoire'),
         data.prosPage.nodes[0]
           ? { title: 'Pros', type: 'PAGE', resourceId: data.prosPage.nodes[0].id }
           : { title: 'Pros', type: 'COLLECTION', resourceId: data.pros.nodes[0].id },
-        ...contactItem,
+        ...page('faq', 'FAQ'),
       ],
     },
     {
       handle: 'footer', title: 'Infos pratiques',
-      items: [...contactItem, { title: 'Recherche', type: 'SEARCH' }],
+      items: [
+        ...page('faq', 'Questions fréquentes'),
+        ...contactItem,
+        ...page('ou-nous-trouver', 'Où nous trouver'),
+        ...page('patisseries-veganes-montreal', 'Pâtisseries véganes à Montréal'),
+        { title: 'Recherche', type: 'SEARCH' },
+      ],
     },
   ];
   for (const m of menus) {
@@ -228,7 +288,7 @@ function setupMenus() {
   }
 }
 
-module.exports = { gql, check, onlineStorePublicationId, STORE };
+module.exports = { gql, check, onlineStorePublicationId, setupPages, setupMenus, STORE };
 
 if (require.main === module) {
   console.log(`Boutique : ${STORE}`);

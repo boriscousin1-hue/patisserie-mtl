@@ -9,7 +9,7 @@
   assign partners_count = partners.size | default: 0
 -%}
 
-{%- if partners_count > 0 or request.design_mode -%}
+{%- if partners_count > 0 or request.design_mode or section.settings.empty_text != blank -%}
   {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
 
   <div class="section-background color-custom-{{ section.id }}"></div>
@@ -44,9 +44,24 @@
               {%- if partner.quartier != blank -%}
                 <span class="pm-partenaires__area">{{ partner.quartier.value | escape }}</span>
               {%- endif -%}
+              {%- if section.settings.show_details -%}
+                {%- if partner.adresse != blank -%}
+                  <span class="pm-partenaires__address">{{ partner.adresse.value | escape | newline_to_br }}</span>
+                {%- endif -%}
+                {%- if partner.produits != blank -%}
+                  <span class="pm-partenaires__products">
+                    {{- 'pm.partenaires.products_label' | t -}}
+                    {%- for p in partner.produits.value -%}
+                      {{ p.title | escape }}{% unless forloop.last %}, {% endunless %}
+                    {%- endfor -%}
+                  </span>
+                {%- endif -%}
+              {%- endif -%}
             </li>
           {%- endfor -%}
         </ul>
+      {%- elsif section.settings.empty_text != blank -%}
+        <div class="pm-partenaires__empty">{{ section.settings.empty_text }}</div>
       {%- else -%}
         <p class="pm-partenaires__editor-note">{{ 'pm.partenaires.editor_empty' | t }}</p>
       {%- endif -%}
@@ -105,6 +120,17 @@
     color: var(--pm-muted, currentColor);
   }
 
+  .pm-partenaires__address,
+  .pm-partenaires__products {
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  .pm-partenaires__empty {
+    margin-top: 2rem;
+    max-width: 60ch;
+  }
+
   .pm-partenaires__editor-note {
     margin: 2rem 0 0;
     padding: 1rem;
@@ -147,11 +173,23 @@
       "label": "t:pm.settings.link"
     },
     {
+      "type": "checkbox",
+      "id": "show_details",
+      "label": "t:pm.settings.show_details",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "empty_text",
+      "label": "t:pm.settings.empty_text",
+      "info": "t:pm.settings.empty_text_info"
+    },
+    {
       "type": "range",
       "id": "max_partners",
       "label": "t:pm.settings.max_partners",
       "min": 3,
-      "max": 12,
+      "max": 24,
       "step": 3,
       "default": 3
     },

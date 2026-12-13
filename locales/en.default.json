@@ -417,7 +417,8 @@
       "step_label": "Step {{ number }}"
     },
     "partenaires": {
-      "editor_empty": "No partner locations yet. Add “Partner location” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+      "editor_empty": "No partner locations yet. Add “Partner location” entries in Content > Metaobjects. This section stays hidden on the store while it is empty.",
+      "products_label": "Served here: "
     },
     "produit": {
       "badge_vegetal": "100% plant-based",
@@ -449,6 +450,10 @@
       "request_account": "Request a wholesale account",
       "login": "Already a customer? Log in",
       "not_b2b": "Your account isn't linked to a business yet. If you've applied, we'll get back to you shortly."
+    },
+    "faq": {
+      "other": "Other questions",
+      "editor_empty": "No questions yet. Add “FAQ question” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
     }
   }
 }
