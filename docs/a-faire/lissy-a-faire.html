@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lissy Pâtisserie : ce qu'il reste à faire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  @page { size: Letter; margin: 16mm 16mm 18mm; }
+  :root { --forest:#1E3B30; --soft:#4C6158; --cajou:#F1E8DC; --sauge:#DDE5DC; --erable:#9A5B12; --coeur:#B8324A; }
+  * { box-sizing: border-box; }
+  body { font-family: Karla, sans-serif; color: var(--forest); font-size: 10.5pt; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { font-family: 'Young Serif', serif; font-weight: 400; margin: 0; }
+  header { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--forest); padding-bottom: 10px; margin-bottom: 14px; }
+  header img { height: 54px; }
+  header .meta { text-align: right; color: var(--soft); font-size: 9pt; }
+  h1 { font-size: 21pt; margin-bottom: 4px; }
+  .lead { color: var(--soft); margin: 0 0 14px; }
+  h2 { font-size: 14pt; margin: 18px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .n { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: #FCFCFA; font-family: Karla, sans-serif; font-weight: 700; font-size: 10pt; }
+  h3 { font-size: 11.5pt; margin: 12px 0 4px; }
+  .card { background: var(--cajou); border-radius: 4px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+  .card.sauge { background: var(--sauge); }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+  td { padding: 5px 6px; vertical-align: top; border-bottom: 1px solid rgba(30,59,48,.15); }
+  td:first-child { width: 30%; font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+  code, .mono { font-family: Consolas, monospace; font-size: 9.5pt; background: rgba(255,255,255,.6); padding: 1px 4px; border-radius: 3px; word-break: break-all; }
+  ul.check { list-style: none; padding: 0; margin: 4px 0; }
+  ul.check li { position: relative; padding: 3px 0 3px 24px; break-inside: avoid; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 5px; width: 13px; height: 13px; border: 1.6px solid var(--forest); border-radius: 3px; background: #fff; }
+  ul.done li::before, ul.check li.ok::before { content: "✓"; font-size: 10pt; line-height: 13px; text-align: center; color: #FCFCFA; background: var(--forest); }
+  .who { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 6px; border-radius: 9px; margin-left: 4px; vertical-align: 1px; }
+  .who.b { background: var(--forest); color: #FCFCFA; }
+  .who.c { background: var(--erable); color: #FCFCFA; }
+  .who.m { background: var(--coeur); color: #FCFCFA; }
+  .note { color: var(--soft); font-size: 9pt; }
+  .warn { border-left: 3px solid var(--erable); padding-left: 10px; color: var(--forest); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pb { break-before: page; }
+  footer { margin-top: 18px; color: var(--soft); font-size: 8.5pt; border-top: 1px solid rgba(30,59,48,.2); padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../logo/lissy-logo-a.png" alt="Lissy Pâtisserie">
+  <div class="meta">Récapitulatif au 13 décembre 2026<br>Boris Cousin &amp; Marine Bunel</div>
+</header>
+
+<h1>Ce qu'il reste à faire</h1>
+<p class="lead">Le site est construit et fonctionne en mode test. Ce document rassemble les accès, puis ce qui reste à faire pour le site et pour l'entreprise. Les cases cochées sont faites.</p>
+
+<p class="note">
+  <span class="who b">Boris</span> <span class="who m">Marine</span> à faire par vous ·
+  <span class="who c">Claude</span> à demander à Claude, qui s'en charge.
+</p>
+
+<h2><span class="n">1</span> Les accès</h2>
+
+<div class="card">
+  <h3>Voir le site</h3>
+  <table>
+    <tr><td>Aperçu du site</td><td><span class="mono">https://patisserie-mtl-dev.myshopify.com?preview_theme_id=211829162353</span></td></tr>
+    <tr><td>Mot de passe de la boutique</td><td><span class="mono">Lissy</span><br><span class="note">Demandé à la première visite. Shopify ne permet pas de l'enlever sur une boutique de test.</span></td></tr>
+    <tr><td>Voir la bannière des témoins</td><td>ajouter <span class="mono">&amp;pm-consent=apercu</span> à la fin du lien, en navigation privée</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Gérer la boutique</h3>
+  <table>
+    <tr><td>Administration Shopify</td><td><span class="mono">https://admin.shopify.com/store/patisserie-mtl-dev</span><br>Connexion : « Continuer avec Google », compte <span class="mono">boris.cousin1@gmail.com</span>.</td></tr>
+    <tr><td>Changer le mot de passe de la boutique</td><td>Online Store › Preferences › Password protection</td></tr>
+    <tr><td>Code du site</td><td>GitHub, dépôt privé <span class="mono">boriscousin1-hue/patisserie-mtl</span> ; sur le PC : <span class="mono">C:\Users\boris\sites\patisserie-mtl</span></td></tr>
+  </table>
+  <p class="note">La boutique actuelle est une boutique de <strong>test</strong> (gratuite). Elle ne peut pas encaisser de vraies commandes. Au lancement, on crée la vraie boutique et Claude y recopie tout.</p>
+</div>
+
+<h2><span class="n">2</span> Déjà fait</h2>
+<div class="cols">
+  <ul class="check done">
+    <li>Nom « Lissy Pâtisserie » et logo</li>
+    <li>Site complet : accueil, carte, fiches pâtisseries, pages Pros, FAQ, Notre histoire, Où nous trouver</li>
+    <li>Commande avant mercredi minuit pour la fournée du samedi</li>
+    <li>Espace pro : prix réduits, boîtes de 6, paiement à 30 jours</li>
+  </ul>
+  <ul class="check done">
+    <li>Site en français et en anglais</li>
+    <li>Heure de Montréal, prix au format « 9,00 $ »</li>
+    <li>Bannière des témoins aux couleurs du site (Loi 25)</li>
+    <li>Politique de confidentialité avec Marine comme responsable ; brouillons des conditions de vente, du remboursement et de la livraison</li>
+  </ul>
+</div>
+
+<h2><span class="n">3</span> Pour le site</h2>
+
+<h3>Tout de suite : trois réponses courtes</h3>
+<ul class="check">
+  <li>Le <strong>courriel de contact</strong> de la boutique <span class="who b">Boris</span><span class="who m">Marine</span></li>
+  <li><strong>La cueillette</strong> : quel jour, à quelles heures, à quelle adresse ou dans quel quartier</li>
+  <li><strong>La livraison</strong> : oui ou non ; si oui, quels quartiers, quel prix, quel créneau</li>
+</ul>
+<p class="note">Une fois ces réponses envoyées, Claude les reporte partout : FAQ, politiques, pages <span class="who c">Claude</span></p>
+
+<h3>Plus tard : le contenu</h3>
+<ul class="check">
+  <li><strong>Photos</strong> des 5 pâtisseries, entières et coupées, en carré. Ajouter une photo d'ambiance, une de vous en cuisine et une de la boîte pro. Lumière du jour, sans flash ; un téléphone suffit.</li>
+  <li><strong>Prix</strong> de chaque pâtisserie (aujourd'hui 9 $ partout, provisoire)</li>
+  <li><strong>Ingrédients complets et allergènes</strong> de chaque pâtisserie, avec la conservation (combien de jours au frigo)</li>
+  <li><strong>Pros</strong> : remise (aujourd'hui −30 %), taille des boîtes, minimum de commande, jour de livraison, paiement à 15 ou 30 jours</li>
+  <li><strong>Notre histoire</strong> : vos prénoms, depuis quand, pourquoi (3 ou 4 phrases)</li>
+  <li><strong>Réseaux sociaux</strong> : liens Instagram, Facebook…</li>
+</ul>
+<p class="note">La liste détaillée est dans le dossier du site : <span class="mono">docs/contenu-a-fournir.md</span>.</p>
+
+<h2 class="pb"><span class="n">4</span> Pour l'entreprise</h2>
+<p class="warn">Repères généraux pour une petite pâtisserie à Montréal, pas un avis juridique ni fiscal. Faites-les confirmer par un comptable, et par le MAPAQ pour ce qui touche l'alimentation.</p>
+
+<h3>Exister officiellement</h3>
+<ul class="check">
+  <li><strong>Choisir la forme de l'entreprise</strong> : travailleur autonome, société à deux (société en nom collectif) ou compagnie (inc.). Le choix change les impôts et la responsabilité : à voir avec un comptable.</li>
+  <li><strong>S'immatriculer au Registraire des entreprises du Québec</strong> (requis dès qu'on utilise un nom autre que le sien, comme « Lissy Pâtisserie »). On obtient un <strong>NEQ</strong>.</li>
+  <li><strong>Ouvrir un compte bancaire d'entreprise</strong>, distinct des comptes personnels</li>
+</ul>
+
+<h3>Préparer et vendre de la nourriture</h3>
+<ul class="check">
+  <li><strong>Permis du MAPAQ</strong> : il en faut un pour préparer des aliments destinés à la vente. Comme vous travaillez dans la cuisine d'un ami, demander au MAPAQ si son permis vous couvre ou s'il vous en faut un à vous.</li>
+  <li><strong>Formation en hygiène et salubrité alimentaires</strong> (MAPAQ) pour la personne responsable et celles qui manipulent les aliments</li>
+  <li><strong>Étiquetage</strong> des pâtisseries emballées : ingrédients et allergènes, selon les règles de Santé Canada</li>
+  <li><strong>Assurance responsabilité civile</strong>, en particulier pour les produits alimentaires (allergies, intoxication)</li>
+</ul>
+
+<h3>Taxes et argent</h3>
+<ul class="check">
+  <li><strong>TPS et TVQ</strong> : l'inscription devient obligatoire au-delà de 30 000 $ de ventes sur douze mois, et elle est possible avant. Les pâtisseries sont souvent taxées à l'unité et détaxées en lot de six ou plus : à faire confirmer.</li>
+  <li><strong>Garder toutes les factures</strong> (ingrédients, emballages, Shopify…) dès maintenant</li>
+</ul>
+
+<h3>Données personnelles (Loi 25)</h3>
+<ul class="check">
+  <li class="ok"><strong>Responsable désignée</strong> : Marine Bunel (fait, dans la politique de confidentialité)</li>
+  <li><strong>Faire relire</strong> les textes légaux du site (confidentialité, conditions de vente, remboursement, livraison) par un juriste ou un comptable</li>
+</ul>
+
+<h2><span class="n">5</span> Le jour du lancement</h2>
+<div class="card sauge">
+  <ul class="check">
+    <li><strong>Créer la vraie boutique Shopify</strong>, forfait Basic (environ 39 $ US par mois, moins cher à l'année) <span class="who b">Boris</span></li>
+    <li><strong>Recopier tout le site</strong> dessus : c'est automatisé, Claude s'en charge <span class="who c">Claude</span></li>
+    <li><strong>Choisir et acheter le nom de domaine</strong>, par exemple <span class="mono">lissypatisserie.ca</span> (disponibilité à vérifier) <span class="who b">Boris</span></li>
+    <li><strong>Activer Shopify Payments</strong> pour recevoir les paiements : il faut le NEQ et le compte bancaire de l'entreprise <span class="who b">Boris</span></li>
+    <li><strong>Passer une vraie commande test</strong> sur téléphone, comme un client, puis la rembourser</li>
+    <li><strong>Traduire en anglais</strong> les accroches restantes et mesurer la vitesse du site <span class="who c">Claude</span></li>
+    <li><strong>Retirer le mot de passe</strong> : le site est ouvert au public</li>
+  </ul>
+</div>
+
+<footer>Lissy Pâtisserie · document de travail interne · le détail technique se trouve dans le dossier du site (<span class="mono">docs/configuration-admin.md</span>, section 10).</footer>
+</body>
+</html>
