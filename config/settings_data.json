@@ -9,8 +9,8 @@
  */
 {
   "current": {
-    "logo_height": 36,
-    "logo_height_mobile": 28,
+    "logo_height": 60,
+    "logo_height_mobile": 40,
     "type_body_font": "karla_n4",
     "type_subheading_font": "karla_n7",
     "type_heading_font": "young_serif_n4",
@@ -88,7 +88,10 @@
       "color4": "#9A5B12",
       "color5": "#E0A23A"
     },
-    "pills_border_radius": 4
+    "pills_border_radius": 4,
+    "logo": "shopify://shop_images/lissy-logo-a.png",
+    "logo_inverse": "shopify://shop_images/lissy-logo-a-clair.png",
+    "favicon": "shopify://shop_images/lissy-logo-favicon.png"
   },
   "presets": {
     "Default": {

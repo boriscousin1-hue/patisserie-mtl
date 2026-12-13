@@ -239,6 +239,7 @@ Chaque nouvelle page a un titre et une description pour Google (Boutique en lign
 
 ### À faire par Boris
 
+- [ ] **Nom de la boutique : « Lissy Pâtisserie »** (Paramètres > Détails de la boutique > Nom). Shopify ne permet pas de le changer par l'API. Il apparaît dans l'onglet du navigateur, le bas de page, les courriels et pour Google. Le logo, lui, est déjà en place (`docs/logo/`, envoyé par `node scripts/logo-boutique.js`).
 - [ ] **Bannière de consentement** : Paramètres > Confidentialité des clients > Bannière de témoins : l'activer pour le Canada (Québec), avec « Refuser » aussi visible que « Accepter ».
 - [ ] **Description de la boutique** (Boutique en ligne > Préférences > titre et description de la page d'accueil) : sinon le texte de repli du thème est utilisé.
 - [ ] **Format des prix** (Paramètres > Paramètres généraux > Devise > Formater) : `{{amount_with_comma_separator}} # Configuration à faire soi-même
