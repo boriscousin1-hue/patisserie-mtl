@@ -433,9 +433,9 @@
       "editor_empty": "Aucune question pour l'instant. Ajoutez des entrées « Question de FAQ » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
     },
     "privacy": {
-      "cookie_preferences": "Préférences de témoins",
-      "banner_title": "Un petit témoin avec ça ?",
-      "banner_body": "Certains témoins (cookies) font marcher le panier. Avec votre accord, d’autres nous aident à mesurer les visites et à faire connaître nos pâtisseries.",
+      "cookie_preferences": "Préférences de cookies",
+      "banner_title": "Un petit cookie avec ça ?",
+      "banner_body": "Certains cookies font marcher le panier. Avec votre accord, d’autres nous aident à mesurer les visites et à faire connaître nos pâtisseries.",
       "banner_policy": "Politique de confidentialité",
       "banner_accept": "Accepter",
       "banner_refuse": "Refuser",
