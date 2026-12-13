@@ -3,7 +3,7 @@
 // On peut le relancer sans risque : ce qui existe déjà est mis à jour, pas dupliqué.
 //
 // Prérequis (une fois par boutique) :
-//   shopify store auth --store <boutique>.myshopify.com --scopes read_products,write_products,read_publications,write_publications
+//   shopify store auth --store <boutique>.myshopify.com --scopes read_products,write_products,read_publications,write_publications,read_online_store_navigation,write_online_store_navigation,read_online_store_pages,read_content
 // Usage :
 //   node scripts/configurer-boutique.js [<boutique>.myshopify.com]
 const { execFileSync } = require('child_process');
@@ -159,6 +159,44 @@ function setupProducts(publicationId) {
   }
 }
 
+// 5. Menus (en-tête et pied de page). Leur titre s'affiche aux clients dans le pied de page. Les pages Où nous trouver, Notre histoire, FAQ viendront à l'étape 7.
+function setupMenus() {
+  const data = gql(`{
+    menus(first: 20) { nodes { id handle } }
+    particuliers: collections(first: 1, query: "handle:particuliers") { nodes { id } }
+    pros: collections(first: 1, query: "handle:pros") { nodes { id } }
+    contact: pages(first: 1, query: "handle:contact") { nodes { id } }
+  }`);
+  const menu = (handle) => data.menus.nodes.find((m) => m.handle === handle);
+  const contact = data.contact.nodes[0];
+  const contactItem = contact ? [{ title: 'Contact', type: 'PAGE', resourceId: contact.id }] : [];
+  const menus = [
+    {
+      handle: 'main-menu', title: 'La boutique',
+      items: [
+        { title: 'Nos pâtisseries', type: 'COLLECTION', resourceId: data.particuliers.nodes[0].id },
+        { title: 'Pros', type: 'COLLECTION', resourceId: data.pros.nodes[0].id },
+        ...contactItem,
+      ],
+    },
+    {
+      handle: 'footer', title: 'Infos pratiques',
+      items: [...contactItem, { title: 'Recherche', type: 'SEARCH' }],
+    },
+  ];
+  for (const m of menus) {
+    const existing = menu(m.handle);
+    if (!existing) { console.warn(`  ! menu ${m.handle} introuvable`); continue; }
+    const res = gql(
+      `mutation($id: ID!, $title: String!, $handle: String!, $items: [MenuItemUpdateInput!]!) { menuUpdate(id: $id, title: $title, handle: $handle, items: $items) { menu { handle } userErrors { field message } } }`,
+      { id: existing.id, title: m.title, handle: m.handle, items: m.items },
+      { mutation: true },
+    );
+    check(res.menuUpdate, `menu ${m.handle}`);
+    console.log(`  ~ menu ${m.handle}`);
+  }
+}
+
 console.log(`Boutique : ${STORE}`);
 console.log('Métachamps produit');
 setupDefinitions();
@@ -167,4 +205,6 @@ console.log('Collections');
 setupCollections(publicationId);
 console.log('Pâtisseries');
 setupProducts(publicationId);
+console.log('Menus');
+setupMenus();
 console.log('Terminé.');

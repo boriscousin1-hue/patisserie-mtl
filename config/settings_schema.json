@@ -2117,5 +2117,13 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:pm.settings.preorder_group",
+    "settings": [
+      { "type": "paragraph", "content": "t:pm.settings.cutoff_info" },
+      { "type": "select", "id": "pm_cutoff_day", "label": "t:pm.settings.cutoff_day", "default": "3", "options": [{ "value": "0", "label": "t:pm.days.sunday" }, { "value": "1", "label": "t:pm.days.monday" }, { "value": "2", "label": "t:pm.days.tuesday" }, { "value": "3", "label": "t:pm.days.wednesday" }, { "value": "4", "label": "t:pm.days.thursday" }, { "value": "5", "label": "t:pm.days.friday" }, { "value": "6", "label": "t:pm.days.saturday" }] },
+      { "type": "select", "id": "pm_pickup_day", "label": "t:pm.settings.pickup_day", "default": "6", "options": [{ "value": "0", "label": "t:pm.days.sunday" }, { "value": "1", "label": "t:pm.days.monday" }, { "value": "2", "label": "t:pm.days.tuesday" }, { "value": "3", "label": "t:pm.days.wednesday" }, { "value": "4", "label": "t:pm.days.thursday" }, { "value": "5", "label": "t:pm.days.friday" }, { "value": "6", "label": "t:pm.days.saturday" }] }
+    ]
   }
 ]

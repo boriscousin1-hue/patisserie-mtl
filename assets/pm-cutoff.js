@@ -43,8 +43,22 @@ class PmCutoff extends HTMLElement {
 
     const cutoff = this.querySelector('[data-pm-cutoff]');
     const pickup = this.querySelector('[data-pm-pickup]');
+    const pickupOffset = daysToCutoff + daysCutoffToPickup;
     if (cutoff) cutoff.textContent = format(daysToCutoff);
-    if (pickup) pickup.textContent = format(daysToCutoff + daysCutoffToPickup);
+    if (pickup) pickup.textContent = format(pickupOffset);
+
+    // Panier : la date de la fournée part avec la commande (attribut « Fournée »), toujours en français
+    // et avec l'année, pour que la cuisine la lise de la même façon quelle que soit la langue du client.
+    const attribute = this.querySelector('[data-pm-attribute]');
+    if (attribute instanceof HTMLInputElement) {
+      attribute.value = new Date(base + pickupOffset * DAY_MS).toLocaleDateString('fr-CA', {
+        timeZone: 'UTC',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+    }
   }
 }
 

@@ -22,7 +22,7 @@ const PRIX_PROVISOIRE = '9.00';
 const A_REMPLACER_INGR = '[À REMPLACER : liste complète des ingrédients]';
 const A_REMPLACER_CONS = '[À REMPLACER : conservation et durée]';
 const A_REMPLACER_SERV = '[À REMPLACER : décongélation et service, pour les pros]';
-const PRECOMMANDE = '<p>Pâtisserie individuelle, sur précommande : commandez avant mercredi minuit pour la fournée du samedi.</p>';
+const PRECOMMANDE = '<p>Pâtisserie individuelle, préparée à la commande.</p>';
 
 // Les compositions viennent des croquis de Boris (11/12/2026). Noms descriptifs, à remplacer s'il en trouve d'autres.
 const products = [

@@ -247,6 +247,11 @@
               },
               "blocks": {}
             },
+            "pm_cutoff": {
+              "type": "pm-cutoff",
+              "name": "Date limite de commande",
+              "settings": {}
+            },
             "pm_infos": {
               "type": "pm-infos-produit",
               "name": "Informations produit",
@@ -261,6 +266,7 @@
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
+            "pm_cutoff",
             "text_aEtTtq",
             "pm_infos"
           ]
@@ -294,7 +300,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<h2>You may also like </h2>",
+            "text": "<h2>Vous aimerez aussi</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",

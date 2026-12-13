@@ -3,7 +3,8 @@
     "cutoff": {
       "message_html": "Prochaine fournée : {{ pickup }}. Commandes jusqu'au {{ cutoff }}, 23 h 59.",
       "pickup_generic": "samedi",
-      "cutoff_generic": "mercredi"
+      "cutoff_generic": "mercredi",
+      "cart_message_html": "Pour la fournée du {{ pickup }}. Commandes jusqu'au {{ cutoff }}, 23 h 59."
     },
     "carte": {
       "from_price": "À partir de {{ price }}",
@@ -35,7 +36,8 @@
     "cutoff": {
       "message_html": "Next bake: {{ pickup }}. Order by {{ cutoff }}, 11:59 p.m.",
       "pickup_generic": "Saturday",
-      "cutoff_generic": "Wednesday"
+      "cutoff_generic": "Wednesday",
+      "cart_message_html": "For the {{ pickup }} bake. Order by {{ cutoff }}, 11:59 p.m."
     },
     "carte": {
       "from_price": "From {{ price }}",
@@ -99,7 +101,9 @@
       "infos_info": "Lit les métachamps custom.ingredients, custom.allergenes, custom.conservation, custom.portions et custom.cuisson. Les instructions de décongélation et de service ne s'affichent qu'aux clients pros connectés.",
       "open_first": "Ouvrir « Ingrédients » par défaut",
       "cross_contamination": "Mention de contamination croisée (facultatif)",
-      "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues."
+      "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues.",
+      "preorder_group": "Précommande",
+      "cutoff_block_info": "Les jours limite et de fournée se règlent dans Paramètres du thème > Précommande. Les dates sont calculées à l'heure de Montréal."
     },
     "days": {
       "sunday": "Dimanche",
@@ -160,7 +164,9 @@
       "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Thawing and serving instructions are only shown to signed-in B2B customers.",
       "open_first": "Open “Ingredients” by default",
       "cross_contamination": "Cross-contamination notice (optional)",
-      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language."
+      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language.",
+      "preorder_group": "Preorder",
+      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time."
     },
     "days": {
       "sunday": "Sunday",

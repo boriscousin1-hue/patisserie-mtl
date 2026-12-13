@@ -1,0 +1,48 @@
+{%- doc -%}
+  Prochaine fournée et date limite de commande, calculées à l'heure de Montréal par assets/pm-cutoff.js.
+  Les jours viennent des réglages du thème (Précommande : pm_cutoff_day, pm_pickup_day).
+  Sans JavaScript, la phrase reste juste avec les jours génériques (« samedi », « mercredi »).
+
+  Dans le panier (context: 'cart'), la date de la fournée est aussi envoyée avec la commande,
+  comme attribut « Fournée » (champ caché relié au formulaire #cart-form).
+
+  @param {string} [context] - 'cart' dans le panier, vide ailleurs
+  @param {string} [color] - couleur du texte
+  @param {string} [shopify_attributes] - block.shopify_attributes, pour l'éditeur
+
+  @example
+  {% render 'pm-cutoff', context: 'cart', color: settings.color_palette.color4 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign pickup_generic = 'pm.cutoff.pickup_generic' | t
+  assign cutoff_generic = 'pm.cutoff.cutoff_generic' | t
+  capture pickup_html
+    echo '<strong data-pm-pickup>' | append: pickup_generic | append: '</strong>'
+  endcapture
+  capture cutoff_html
+    echo '<span data-pm-cutoff>' | append: cutoff_generic | append: '</span>'
+  endcapture
+-%}
+
+{{ 'pm-cutoff.css' | asset_url | stylesheet_tag }}
+
+<pm-cutoff
+  class="pm-cutoff{% if context == 'cart' %} pm-cutoff--cart{% endif %}"
+  data-cutoff-day="{{ settings.pm_cutoff_day | default: '3' }}"
+  data-pickup-day="{{ settings.pm_pickup_day | default: '6' }}"
+  data-locale="{{ request.locale.iso_code }}"
+  {% if color != blank %}
+    style="--pm-cutoff-color: {{ color }};"
+  {% endif %}
+  {{ shopify_attributes }}
+>
+  {%- if context == 'cart' -%}
+    <p>{{ 'pm.cutoff.cart_message_html' | t: pickup: pickup_html, cutoff: cutoff_html }}</p>
+    <input type="hidden" form="cart-form" name="attributes[Fournée]" value="" data-pm-attribute>
+  {%- else -%}
+    <p>{{ 'pm.cutoff.message_html' | t: pickup: pickup_html, cutoff: cutoff_html }}</p>
+  {%- endif -%}
+</pm-cutoff>
+
+<script src="{{ 'pm-cutoff.js' | asset_url }}" type="module"></script>

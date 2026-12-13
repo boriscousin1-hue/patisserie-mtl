@@ -107,8 +107,6 @@
               "type": "pm-cutoff",
               "name": "Date limite de commande",
               "settings": {
-                "cutoff_day": "3",
-                "pickup_day": "6",
                 "text_color": "{{ settings.color_palette.color4 }}"
               }
             }
@@ -179,6 +177,7 @@
       "blocks": {
         "photo": {
           "type": "image",
+          "disabled": true,
           "name": "Photo à venir : vos mains qui glacent un gâteau",
           "settings": {
             "image_ratio": "square"

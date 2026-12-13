@@ -405,7 +405,8 @@
     "cutoff": {
       "message_html": "Next bake: {{ pickup }}. Order by {{ cutoff }}, 11:59 p.m.",
       "pickup_generic": "Saturday",
-      "cutoff_generic": "Wednesday"
+      "cutoff_generic": "Wednesday",
+      "cart_message_html": "For the {{ pickup }} bake. Order by {{ cutoff }}, 11:59 p.m."
     },
     "carte": {
       "from_price": "From {{ price }}",

@@ -134,6 +134,35 @@ Ce qui a été créé :
 - **Taxes** : le fichier met « Facturer la taxe » à **oui**. En règle générale, les pâtisseries vendues à l'unité (moins de 6) sont taxables, alors qu'un lot de 6 et plus ou un gâteau entier est détaxé. Une commande de 6 pâtisseries ou plus, fréquente chez les pros, pourrait donc ne pas être taxable : Shopify ne fait pas cette distinction tout seul. **À régler avec un comptable avant le lancement.**
 - **Produits pros visibles par tous pour l'instant** : leur visibilité réservée aux comptes entreprise sera réglée à l'étape 6. D'ici là, c'est sans conséquence sur une boutique de développement.
 
+## 6. Précommande, cueillette et livraison (étape 5)
+
+### Ce que fait déjà le thème (rien à faire)
+
+- **Date limite et fournée** : le message « Prochaine fournée : samedi … Commandes jusqu'au mercredi …, 23 h 59 » s'affiche sur l'accueil, sur chaque fiche produit et dans le panier (tiroir et page). Les dates sont calculées à l'heure de Montréal. Les jours se changent dans Boutique en ligne > Thèmes > Personnaliser > Paramètres du thème > **Précommande**.
+- **Date de fournée sur chaque commande** : quand le client passe par le panier, la commande porte un attribut **« Fournée : samedi 19 décembre 2026 »**, visible dans l'admin (fiche de la commande, encadré « Attributs supplémentaires »). Testé le 12/12/2026.
+- **Pas de bouton « Acheter maintenant »** ni de paiement express (Apple Pay, Google Pay, Shop Pay) avant le panier : sinon le client sauterait le panier, donc le message et la date de fournée. Réglage : Paramètres du thème > Panier > boutons de paiement accéléré (décoché).
+- **Emplacements pour une application** : la fiche produit et la page panier acceptent déjà des blocs d'application (Personnaliser > Ajouter un bloc > Applications).
+
+### Cueillette et livraison dans Shopify (à faire quand l'adresse et la zone sont connues)
+
+Shopify gère nativement le choix « cueillette ou livraison » au paiement, gratuitement :
+
+- [ ] Paramètres > **Emplacements** : créer le lieu de cueillette avec son adresse `[À REMPLACER : lieu]`.
+- [ ] Paramètres > Expédition et livraison > **Cueillette en magasin** : l'activer pour ce lieu. Dans les instructions de cueillette, écrire les heures : « Le samedi de `[À REMPLACER : heures]` ».
+- [ ] Paramètres > Expédition et livraison > **Livraison locale** : l'activer, définir la zone (codes postaux `[À REMPLACER : quartiers ou codes postaux]`), le prix et le minimum de commande.
+
+### Application de créneaux : seulement si nécessaire
+
+Avec une seule fournée par semaine, la date est déjà connue (attribut « Fournée »). Une application ne sert que pour **choisir une heure de cueillette ou de livraison** et **limiter le nombre de commandes par créneau**. Options comparées le 12/12/2026 (tarifs de l'App Store, à revérifier) :
+
+| Application | Gratuit | Payant | Français | Note |
+| --- | --- | --- | --- | --- |
+| [Pickeasy](https://apps.shopify.com/order-delivery-date-time) | 10 commandes/mois, 1 lieu, créneaux avec limite, heure limite | 9,99 $ US/mois (Starter) | Oui | 5,0 (1 388 avis) |
+| [Bird Pickup & Delivery Date](https://apps.shopify.com/store-pickup-and-delivery-date) | 10 commandes/mois, 1 lieu, créneaux, heure limite | 19,99 $ US/mois | Non annoncé | 4,9 (535 avis) |
+| [Pickup & Delivery Buddy](https://apps.shopify.com/pickup-and-delivery-buddy) | 100 commandes/mois, date et heure | 9 $ US/mois (heure limite incluse) | Non annoncé | 5,0 (8 avis) |
+
+Recommandation : **commencer sans application** (cueillette et livraison natives + attribut « Fournée »). Si les créneaux deviennent nécessaires, **Pickeasy** (seule à annoncer le français, plan gratuit pour tester). Aucune application n'est installée sans l'accord de Boris.
+
 ---
 
 Sections à venir : B2B (entreprises, catalogues, règles de quantité, paiement à terme), taxes dans Shopify, cueillette et livraison locale, application de créneaux, Shopify Forms, métachamps et métaobjets, traductions, confidentialité (Loi 25), domaine.

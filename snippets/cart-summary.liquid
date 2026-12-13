@@ -252,6 +252,11 @@
   </div>
 </div>
 
+{%- comment -%} pm : fournée visée par la commande, enregistrée comme attribut du panier « Fournée ». {%- endcomment -%}
+{%- unless cart == empty -%}
+  {%- render 'pm-cutoff', context: 'cart', color: settings.color_palette.color4 -%}
+{%- endunless -%}
+
 <div class="cart__ctas">
   <button
     type="submit"

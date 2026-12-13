@@ -382,7 +382,8 @@
     "cutoff": {
       "message_html": "Prochaine fournée : {{ pickup }}. Commandes jusqu'au {{ cutoff }}, 23 h 59.",
       "pickup_generic": "samedi",
-      "cutoff_generic": "mercredi"
+      "cutoff_generic": "mercredi",
+      "cart_message_html": "Pour la fournée du {{ pickup }}. Commandes jusqu'au {{ cutoff }}, 23 h 59."
     },
     "carte": {
       "from_price": "À partir de {{ price }}",

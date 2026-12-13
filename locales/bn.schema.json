@@ -1171,7 +1171,9 @@
       "infos_info": "Reads the custom.ingredients, custom.allergenes, custom.conservation, custom.portions and custom.cuisson metafields. Thawing and serving instructions are only shown to signed-in B2B customers.",
       "open_first": "Open “Ingredients” by default",
       "cross_contamination": "Cross-contamination notice (optional)",
-      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language."
+      "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language.",
+      "preorder_group": "Preorder",
+      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time."
     },
     "days": {
       "sunday": "Sunday",
