@@ -24,8 +24,14 @@
   {% endif %}
   hidden
 >
-  <svg class="pm-consent__art" viewBox="0 0 240 92" aria-hidden="true" focusable="false">
-    <path d="M8 84 H232" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+  <svg class="pm-consent__art" viewBox="0 0 300 92" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="pm-consent-bite" maskUnits="userSpaceOnUse" x="236" y="30" width="64" height="62">
+        <rect x="236" y="30" width="64" height="62" fill="#fff"/>
+        <circle cx="281" cy="45" r="8" fill="#000"/><circle cx="287" cy="55" r="6" fill="#000"/><circle cx="274" cy="40" r="6" fill="#000"/>
+      </mask>
+    </defs>
+    <path d="M8 84 H292"stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".35"/>
     <path d="M18 80 C18 46 36 30 58 30 C80 30 98 46 98 80 Z" fill="#3B2216"/>
     <circle cx="44" cy="30" r="7" fill="#C2183A"/><circle cx="58" cy="25" r="7" fill="#C2183A"/><circle cx="72" cy="30" r="7" fill="#C2183A"/>
     <path d="M30 62 C44 56 72 56 86 62" stroke="#C2183A" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -38,6 +44,12 @@
     <path d="M198 62 C196 52 202 46 208 46 C212 46 214 50 213 54 C218 50 226 52 225 59 C224 63 220 64 216 63 Z" fill="#D83A4E"/>
     <path d="M206 46 L203 40 M206 46 L211 41" stroke="#4C7A3A" stroke-width="3" stroke-linecap="round"/>
     <g fill="#FCE3A8"><circle cx="203" cy="55" r="1.2"/><circle cx="210" cy="52" r="1.2"/><circle cx="217" cy="58" r="1.2"/></g>
+    <g mask="url(#pm-consent-bite)">
+      <circle cx="264" cy="61" r="21" fill="#A8692F"/>
+      <circle cx="264" cy="61" r="18" fill="#D9A15B"/>
+      <g fill="#3B2216"><circle cx="256" cy="52" r="3"/><circle cx="268" cy="56" r="2.6"/><circle cx="254" cy="66" r="2.8"/><circle cx="266" cy="71" r="3"/><circle cx="276" cy="64" r="2.4"/><circle cx="261" cy="60" r="1.8"/></g>
+    </g>
+    <g fill="#C98B4A"><circle cx="291" cy="79" r="2"/><circle cx="285" cy="81" r="1.4"/><circle cx="295" cy="74" r="1.2"/></g>
   </svg>
   <div class="pm-consent__text">
     <h2 class="pm-consent__title" id="pm-consent-title">{{ 'pm.privacy.banner_title' | t }}</h2>
