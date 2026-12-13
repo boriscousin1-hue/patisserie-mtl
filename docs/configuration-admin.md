@@ -240,7 +240,7 @@ Chaque nouvelle page a un titre et une description pour Google (Boutique en lign
 ### À faire par Boris
 
 - [x] (fait le 13/12) **Nom de la boutique : « Lissy Pâtisserie »** (Paramètres > Détails de la boutique > Nom). Shopify ne permet pas de le changer par l'API. Il apparaît dans l'onglet du navigateur, le bas de page, les courriels et pour Google. Le logo, lui, est déjà en place (`docs/logo/`, envoyé par `node scripts/logo-boutique.js`).
-- [ ] **Bannière de consentement** : Paramètres > Confidentialité des clients > Bannière de témoins : l'activer pour le Canada (Québec), avec « Refuser » aussi visible que « Accepter ».
+- [x] (fait le 13/12) **Bannière de consentement** : Paramètres > Confidentialité des clients > Bannière de témoins : activée pour le Canada (réglages automatiques coupés). Le thème affiche **sa propre bannière** aux couleurs du site (`snippets/pm-consent.liquid` + `assets/pm-consent.js`) dès que Shopify en veut une, et masque celle de Shopify ; le choix passe par l'API Customer Privacy de Shopify. La bannière de Shopify doit donc rester **activée** dans l'admin : c'est elle qui décide des régions. Aperçu forcé : ajouter `?pm-consent=apercu` à l'adresse.
 - [ ] **Description de la boutique** (Boutique en ligne > Préférences > titre et description de la page d'accueil) : sinon le texte de repli du thème est utilisé.
 - [x] (fait le 13/12) **Format des prix** (Paramètres > Paramètres généraux > Devise > Formater) : `{{amount_with_comma_separator}} $` pour afficher « 9,00 $ » au lieu de « $9.00 ».
 - [x] (fait le 13/12) **Fuseau horaire** : (GMT-05:00) Eastern Time (Toronto), pour que les dates de fournée soient justes dès l'affichage.

@@ -440,7 +440,13 @@
       "editor_empty": "No questions yet. Add “FAQ question” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
     },
     "privacy": {
-      "cookie_preferences": "Cookie preferences"
+      "cookie_preferences": "Cookie preferences",
+      "banner_title": "Care for a cookie with that?",
+      "banner_body": "Some cookies keep the cart working. With your consent, others help us measure visits and spread the word about our pastries.",
+      "banner_policy": "Privacy policy",
+      "banner_accept": "Accept",
+      "banner_refuse": "Decline",
+      "banner_choose": "Choose in detail"
     },
     "dates": {
       "format": "{{ weekday }}, {{ month }} {{ day }}",

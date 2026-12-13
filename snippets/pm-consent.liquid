@@ -1,0 +1,63 @@
+{%- doc -%}
+  Bannière de témoins (cookies) aux couleurs du site, qui remplace visuellement celle de Shopify.
+  Le consentement passe par l'API Customer Privacy de Shopify (assets/pm-consent.js) : la bannière ne s'affiche
+  que si Shopify le demande (région réglée dans Paramètres > Confidentialité des clients) et tant que le visiteur
+  n'a pas choisi. Si notre script échoue, la bannière de Shopify reste visible : le site reste conforme.
+  Aperçu forcé : ajouter ?pm-consent=apercu à l'adresse, ou ouvrir l'éditeur de thème.
+{%- enddoc -%}
+<style>
+  .pm-consent {
+    --pm-consent-bg: {{ settings.color_palette.color2 }};
+    --pm-consent-ink: {{ settings.color_palette.foreground }};
+    --pm-consent-muted: {{ settings.color_palette.color1 }};
+    --pm-consent-btn: {{ settings.color_palette.foreground }};
+    --pm-consent-btn-ink: {{ settings.color_palette.background }};
+  }
+</style>
+<section
+  class="pm-consent"
+  id="pm-consent"
+  aria-labelledby="pm-consent-title"
+  data-pm-consent
+  {% if request.design_mode %}
+    data-pm-consent-preview
+  {% endif %}
+  hidden
+>
+  <svg class="pm-consent__art" viewBox="0 0 240 92" aria-hidden="true" focusable="false">
+    <path d="M8 84 H232" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+    <path d="M18 80 C18 46 36 30 58 30 C80 30 98 46 98 80 Z" fill="#3B2216"/>
+    <circle cx="44" cy="30" r="7" fill="#C2183A"/><circle cx="58" cy="25" r="7" fill="#C2183A"/><circle cx="72" cy="30" r="7" fill="#C2183A"/>
+    <path d="M30 62 C44 56 72 56 86 62" stroke="#C2183A" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M108 80 C108 52 124 38 144 38 C164 38 180 52 180 80 Z" fill="#9DB57A"/>
+    <path d="M114 66 C128 61 160 61 174 66" stroke="#6E8A4E" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#FCFCFA"><circle cx="144" cy="30" r="4"/><circle cx="137" cy="34" r="4"/><circle cx="151" cy="34" r="4"/><circle cx="140" cy="41" r="4"/><circle cx="148" cy="41" r="4"/></g>
+    <circle cx="144" cy="36" r="3" fill="#E0A23A"/>
+    <path d="M186 80 L192 64 H228 L234 80 Z" fill="#C98B4A"/>
+    <path d="M190 66 H230" stroke="#A8692F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M198 62 C196 52 202 46 208 46 C212 46 214 50 213 54 C218 50 226 52 225 59 C224 63 220 64 216 63 Z" fill="#D83A4E"/>
+    <path d="M206 46 L203 40 M206 46 L211 41" stroke="#4C7A3A" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#FCE3A8"><circle cx="203" cy="55" r="1.2"/><circle cx="210" cy="52" r="1.2"/><circle cx="217" cy="58" r="1.2"/></g>
+  </svg>
+  <div class="pm-consent__text">
+    <h2 class="pm-consent__title" id="pm-consent-title">{{ 'pm.privacy.banner_title' | t }}</h2>
+    <p class="pm-consent__body">
+      {{ 'pm.privacy.banner_body' | t }}
+      {%- if shop.privacy_policy %}
+        <a href="{{ shop.privacy_policy.url }}">{{ 'pm.privacy.banner_policy' | t }}</a>
+      {%- endif -%}
+    </p>
+  </div>
+  <div class="pm-consent__actions">
+    <button type="button" class="pm-consent__button" data-pm-consent-choice="refuse">
+      {{- 'pm.privacy.banner_refuse' | t -}}
+    </button>
+    <button type="button" class="pm-consent__button" data-pm-consent-choice="accept">
+      {{- 'pm.privacy.banner_accept' | t -}}
+    </button>
+    <button type="button" class="pm-consent__link" data-pm-consent-choice="prefs" hidden>
+      {{- 'pm.privacy.banner_choose' | t -}}
+    </button>
+  </div>
+</section>
+<script src="{{ 'pm-consent.js' | asset_url }}" type="module" defer></script>

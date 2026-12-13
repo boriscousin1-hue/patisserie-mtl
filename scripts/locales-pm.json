@@ -54,7 +54,13 @@
       "editor_empty": "Aucune question pour l'instant. Ajoutez des entrées « Question de FAQ » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
     },
     "privacy": {
-      "cookie_preferences": "Préférences de témoins"
+      "cookie_preferences": "Préférences de témoins",
+      "banner_title": "Un petit témoin avec ça ?",
+      "banner_body": "Certains témoins (cookies) font marcher le panier. Avec votre accord, d’autres nous aident à mesurer les visites et à faire connaître nos pâtisseries.",
+      "banner_policy": "Politique de confidentialité",
+      "banner_accept": "Accepter",
+      "banner_refuse": "Refuser",
+      "banner_choose": "Choisir en détail"
     },
     "dates": {
       "format": "{{ weekday }} {{ day }} {{ month }}",
@@ -137,7 +143,13 @@
       "editor_empty": "No questions yet. Add “FAQ question” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
     },
     "privacy": {
-      "cookie_preferences": "Cookie preferences"
+      "cookie_preferences": "Cookie preferences",
+      "banner_title": "Care for a cookie with that?",
+      "banner_body": "Some cookies keep the cart working. With your consent, others help us measure visits and spread the word about our pastries.",
+      "banner_policy": "Privacy policy",
+      "banner_accept": "Accept",
+      "banner_refuse": "Decline",
+      "banner_choose": "Choose in detail"
     },
     "dates": {
       "format": "{{ weekday }}, {{ month }} {{ day }}",

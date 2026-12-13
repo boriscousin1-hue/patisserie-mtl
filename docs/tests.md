@@ -51,7 +51,8 @@ Préparer : Clients > Entreprises > Café exemple (test) > contact → mettre **
 
 ## 5. Confidentialité (Loi 25)
 
-- [ ] Première visite en navigation privée : la bannière de témoins s'affiche, « Refuser » est aussi visible que « Accepter ».
+- [ ] Première visite en navigation privée (depuis le Canada) : la bannière « Un petit témoin avec ça ? » s'affiche, celle de Shopify non ; « Refuser » est aussi visible que « Accepter ».
+- [ ] « Choisir en détail » ouvre les préférences détaillées ; après un choix, la bannière ne revient pas au rechargement.
 - [ ] Après « Refuser », aucun outil de mesure ne se charge (aucune application de suivi installée à ce jour).
 - [ ] Le lien « Préférences de témoins » du bas de page rouvre la bannière.
 - [ ] La politique de confidentialité nomme le responsable des renseignements personnels.
