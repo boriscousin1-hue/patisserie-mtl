@@ -455,6 +455,31 @@
     },
     "privacy": {
       "cookie_preferences": "Cookie preferences"
+    },
+    "dates": {
+      "format": "{{ weekday }}, {{ month }} {{ day }}",
+      "day_0": "Sunday",
+      "day_1": "Monday",
+      "day_2": "Tuesday",
+      "day_3": "Wednesday",
+      "day_4": "Thursday",
+      "day_5": "Friday",
+      "day_6": "Saturday",
+      "month_1": "January",
+      "month_2": "February",
+      "month_3": "March",
+      "month_4": "April",
+      "month_5": "May",
+      "month_6": "June",
+      "month_7": "July",
+      "month_8": "August",
+      "month_9": "September",
+      "month_10": "October",
+      "month_11": "November",
+      "month_12": "December"
+    },
+    "seo": {
+      "home_description": "100% plant-based individual pastries made in Montreal. Order by Wednesday midnight, Saturday pickup or delivery. Cafés and restaurants: wholesale offer."
     }
   }
 }

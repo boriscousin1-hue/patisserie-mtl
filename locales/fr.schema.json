@@ -1194,7 +1194,10 @@
       "seo_street": "Adresse (rue)",
       "seo_postal_code": "Code postal",
       "seo_phone": "Téléphone",
-      "seo_price_range": "Gamme de prix ($ à $$$$)"
+      "seo_price_range": "Gamme de prix ($ à $$$$)",
+      "content_width": "Largeur du contenu",
+      "content_width_text": "Colonne de lecture (centrée)",
+      "content_width_page": "Alignée sur les autres sections"
     },
     "days": {
       "sunday": "Dimanche",

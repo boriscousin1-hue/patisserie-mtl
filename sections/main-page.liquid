@@ -7,7 +7,7 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
-<div class="section page-width-content{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
+<div class="section {% if section.settings.pm_content_width == 'page' %}section--page-width{% else %}page-width-content{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
   <div
     class="
       spacing-style
@@ -44,6 +44,16 @@
     "groups": ["header"]
   },
   "settings": [
+    {
+      "type": "select",
+      "id": "pm_content_width",
+      "label": "t:pm.settings.content_width",
+      "options": [
+        { "value": "content", "label": "t:pm.settings.content_width_text" },
+        { "value": "page", "label": "t:pm.settings.content_width_page" }
+      ],
+      "default": "content"
+    },
     {
       "type": "select",
       "id": "content_direction",

@@ -55,6 +55,31 @@
     },
     "privacy": {
       "cookie_preferences": "Préférences de témoins"
+    },
+    "dates": {
+      "format": "{{ weekday }} {{ day }} {{ month }}",
+      "day_0": "dimanche",
+      "day_1": "lundi",
+      "day_2": "mardi",
+      "day_3": "mercredi",
+      "day_4": "jeudi",
+      "day_5": "vendredi",
+      "day_6": "samedi",
+      "month_1": "janvier",
+      "month_2": "février",
+      "month_3": "mars",
+      "month_4": "avril",
+      "month_5": "mai",
+      "month_6": "juin",
+      "month_7": "juillet",
+      "month_8": "août",
+      "month_9": "septembre",
+      "month_10": "octobre",
+      "month_11": "novembre",
+      "month_12": "décembre"
+    },
+    "seo": {
+      "home_description": "Pâtisseries individuelles 100 % végétales faites à Montréal. Commandez avant mercredi minuit, cueillette ou livraison le samedi. Cafés et restaurants : offre pro."
     }
   },
   "en.default.json": {
@@ -113,6 +138,31 @@
     },
     "privacy": {
       "cookie_preferences": "Cookie preferences"
+    },
+    "dates": {
+      "format": "{{ weekday }}, {{ month }} {{ day }}",
+      "day_0": "Sunday",
+      "day_1": "Monday",
+      "day_2": "Tuesday",
+      "day_3": "Wednesday",
+      "day_4": "Thursday",
+      "day_5": "Friday",
+      "day_6": "Saturday",
+      "month_1": "January",
+      "month_2": "February",
+      "month_3": "March",
+      "month_4": "April",
+      "month_5": "May",
+      "month_6": "June",
+      "month_7": "July",
+      "month_8": "August",
+      "month_9": "September",
+      "month_10": "October",
+      "month_11": "November",
+      "month_12": "December"
+    },
+    "seo": {
+      "home_description": "100% plant-based individual pastries made in Montreal. Order by Wednesday midnight, Saturday pickup or delivery. Cafés and restaurants: wholesale offer."
     }
   },
   "fr.schema.json": {
@@ -174,7 +224,10 @@
       "seo_street": "Adresse (rue)",
       "seo_postal_code": "Code postal",
       "seo_phone": "Téléphone",
-      "seo_price_range": "Gamme de prix ($ à $$$$)"
+      "seo_price_range": "Gamme de prix ($ à $$$$)",
+      "content_width": "Largeur du contenu",
+      "content_width_text": "Colonne de lecture (centrée)",
+      "content_width_page": "Alignée sur les autres sections"
     },
     "days": {
       "sunday": "Dimanche",
@@ -261,7 +314,10 @@
       "seo_street": "Street address",
       "seo_postal_code": "Postal code",
       "seo_phone": "Phone",
-      "seo_price_range": "Price range ($ to $$$$)"
+      "seo_price_range": "Price range ($ to $$$$)",
+      "content_width": "Content width",
+      "content_width_text": "Reading column (centred)",
+      "content_width_page": "Aligned with other sections"
     },
     "days": {
       "sunday": "Sunday",

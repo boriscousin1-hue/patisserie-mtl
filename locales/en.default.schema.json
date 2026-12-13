@@ -1301,7 +1301,10 @@
       "seo_street": "Street address",
       "seo_postal_code": "Postal code",
       "seo_phone": "Phone",
-      "seo_price_range": "Price range ($ to $$$$)"
+      "seo_price_range": "Price range ($ to $$$$)",
+      "content_width": "Content width",
+      "content_width_text": "Reading column (centred)",
+      "content_width_page": "Aligned with other sections"
     },
     "days": {
       "sunday": "Sunday",

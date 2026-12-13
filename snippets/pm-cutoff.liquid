@@ -1,7 +1,7 @@
 {%- doc -%}
   Prochaine fournée et date limite de commande, calculées à l'heure de Montréal par assets/pm-cutoff.js.
   Les jours viennent des réglages du thème (Précommande : pm_cutoff_day, pm_pickup_day).
-  Sans JavaScript, la phrase reste juste avec les jours génériques (« samedi », « mercredi »).
+  Les dates sont d'abord calculées en Liquid (fuseau de la boutique), puis corrigées par le script à l'heure de Montréal.
 
   Dans le panier (context: 'cart'), la date de la fournée est aussi envoyée avec la commande,
   comme attribut « Fournée » (champ caché relié au formulaire #cart-form).
@@ -15,8 +15,40 @@
 {%- enddoc -%}
 
 {%- liquid
-  assign pickup_generic = 'pm.cutoff.pickup_generic' | t
-  assign cutoff_generic = 'pm.cutoff.cutoff_generic' | t
+  # Dates calculées dès l'affichage (fuseau de la boutique), pour que la phrase ait déjà sa longueur finale :
+  # sinon le texte s'allonge quand le script passe et la page « saute » (CLS). Le script corrige ensuite
+  # à l'heure exacte de Montréal (cache de page, fuseau de la boutique mal réglé…).
+  assign cutoff_day = settings.pm_cutoff_day | default: '3' | plus: 0
+  assign pickup_day = settings.pm_pickup_day | default: '6' | plus: 0
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign today = 'now' | date: '%w' | plus: 0
+  assign days_to_cutoff = cutoff_day | minus: today | plus: 7 | modulo: 7
+  assign cutoff_to_pickup = pickup_day | minus: cutoff_day | plus: 7 | modulo: 7
+  if cutoff_to_pickup == 0
+    assign cutoff_to_pickup = 7
+  endif
+  assign pickup_offset = days_to_cutoff | plus: cutoff_to_pickup
+  assign cutoff_s = days_to_cutoff | times: 86400 | plus: now_s
+  assign pickup_s = pickup_offset | times: 86400 | plus: now_s
+
+  assign cutoff_wd = cutoff_s | date: '%w'
+  assign cutoff_wd = 'pm.dates.day_' | append: cutoff_wd
+  assign cutoff_wd = cutoff_wd | t
+  assign cutoff_mo = cutoff_s | date: '%-m'
+  assign cutoff_mo = 'pm.dates.month_' | append: cutoff_mo
+  assign cutoff_mo = cutoff_mo | t
+  assign cutoff_d = cutoff_s | date: '%-d'
+  assign cutoff_generic = 'pm.dates.format' | t: weekday: cutoff_wd, day: cutoff_d, month: cutoff_mo
+
+  assign pickup_wd = pickup_s | date: '%w'
+  assign pickup_wd = 'pm.dates.day_' | append: pickup_wd
+  assign pickup_wd = pickup_wd | t
+  assign pickup_mo = pickup_s | date: '%-m'
+  assign pickup_mo = 'pm.dates.month_' | append: pickup_mo
+  assign pickup_mo = pickup_mo | t
+  assign pickup_d = pickup_s | date: '%-d'
+  assign pickup_generic = 'pm.dates.format' | t: weekday: pickup_wd, day: pickup_d, month: pickup_mo
+
   capture pickup_html
     echo '<strong data-pm-pickup>' | append: pickup_generic | append: '</strong>'
   endcapture

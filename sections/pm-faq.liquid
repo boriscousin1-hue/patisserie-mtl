@@ -20,6 +20,11 @@
     endif
   endfor
   assign category_list = categories | split: sep
+  # Sans titre de section, les catégories sont des h2 (le h1 est le titre de la page) ; avec titre, des h3.
+  assign cat_tag = 'h2'
+  if section.settings.heading != blank
+    assign cat_tag = 'h3'
+  endif
 -%}
 
 {%- if questions_count > 0 or request.design_mode -%}
@@ -45,7 +50,7 @@
         {%- for category in category_list -%}
           {%- if category == blank -%}{%- continue -%}{%- endif -%}
           <div class="pm-faq__group">
-            <h3 class="pm-faq__category">{{ category | escape }}</h3>
+            <{{ cat_tag }} class="pm-faq__category">{{ category | escape }}</{{ cat_tag }}>
             {%- for q in questions -%}
               {%- assign q_category = q.categorie.value | strip -%}
               {%- if q_category == category -%}
@@ -64,7 +69,7 @@
         {%- endcapture -%}
         {%- if others != blank -%}
           <div class="pm-faq__group">
-            <h3 class="pm-faq__category">{{ 'pm.faq.other' | t }}</h3>
+            <{{ cat_tag }} class="pm-faq__category">{{ 'pm.faq.other' | t }}</{{ cat_tag }}>
             {{ others }}
           </div>
         {%- endif -%}

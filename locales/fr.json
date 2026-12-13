@@ -434,6 +434,31 @@
     },
     "privacy": {
       "cookie_preferences": "Préférences de témoins"
+    },
+    "dates": {
+      "format": "{{ weekday }} {{ day }} {{ month }}",
+      "day_0": "dimanche",
+      "day_1": "lundi",
+      "day_2": "mardi",
+      "day_3": "mercredi",
+      "day_4": "jeudi",
+      "day_5": "vendredi",
+      "day_6": "samedi",
+      "month_1": "janvier",
+      "month_2": "février",
+      "month_3": "mars",
+      "month_4": "avril",
+      "month_5": "mai",
+      "month_6": "juin",
+      "month_7": "juillet",
+      "month_8": "août",
+      "month_9": "septembre",
+      "month_10": "octobre",
+      "month_11": "novembre",
+      "month_12": "décembre"
+    },
+    "seo": {
+      "home_description": "Pâtisseries individuelles 100 % végétales faites à Montréal. Commandez avant mercredi minuit, cueillette ou livraison le samedi. Cafés et restaurants : offre pro."
     }
   }
 }

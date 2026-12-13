@@ -159,7 +159,13 @@ const shopLocales = gql(`{ shopLocales { locale published } }`).shopLocales;
 if (!shopLocales.some((l) => l.locale === LOCALE)) {
   check(gql(`mutation { shopLocaleEnable(locale: "${LOCALE}") { userErrors { field message } } }`, {}, { mutation: true }).shopLocaleEnable, 'langue');
 }
-check(gql(`mutation { shopLocaleUpdate(locale: "${LOCALE}", shopLocale: { published: true }) { userErrors { field message } } }`, {}, { mutation: true }).shopLocaleUpdate, 'publication langue');
+// Publier l'anglais ET le rattacher à tous les sites (web presences) : sans ça, /en répond 404.
+const presences = gql(`{ webPresences(first: 20) { nodes { id } } }`).webPresences.nodes.map((n) => n.id);
+check(gql(
+  `mutation($ids: [ID!]) { shopLocaleUpdate(locale: "${LOCALE}", shopLocale: { published: true, marketWebPresenceIds: $ids }) { shopLocale { marketWebPresences { id } } userErrors { field message } } }`,
+  { ids: presences },
+  { mutation: true },
+).shopLocaleUpdate, 'publication langue');
 
 const missing = [];
 let done = 0;

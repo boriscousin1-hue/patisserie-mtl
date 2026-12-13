@@ -19,10 +19,15 @@
 >
 
 {%- liquid
+  # pm : description de repli pour l'accueil tant que la description de la boutique (Préférences) est vide.
+  assign pm_description = page_description
+  if pm_description == blank and request.page_type == 'index'
+    assign pm_description = 'pm.seo.home_description' | t
+  endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = pm_description | default: shop.description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -115,9 +120,9 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if pm_description != blank %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ pm_description | escape }}"
   >
 {% endif %}
