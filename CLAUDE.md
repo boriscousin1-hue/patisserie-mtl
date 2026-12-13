@@ -1,6 +1,6 @@
 # patisserie-mtl : thème Shopify
 
-Thème Shopify d'une pâtisserie montréalaise 100 % végétale (nom de code ; nom réel à venir).
+Thème Shopify de **Lissy Pâtisserie**, pâtisserie montréalaise 100 % végétale (dépôt : nom de code `patisserie-mtl`). Boutique de test : `patisserie-mtl-dev.myshopify.com`.
 Référence complète : `docs/brief.md`. Le relire en cas de doute. Communiquer avec Boris en **français**.
 
 ## Pile technique
@@ -60,6 +60,20 @@ Maquette de référence : `docs/design/direction-b-carte.html`. Calme, éditoria
 - Polices : titres **Young Serif** (`young_serif_n4`), texte **Karla** (`karla_n4`, `karla_n7`).
 - Formes : arrondis 4 px (boutons, champs), 0 sur les cartes et produits. Pas de transitions de page ni d'effet au survol des cartes.
 - Un seul mouvement par page au plus. Pas d'étiquettes en majuscules, pas de « → » dans les boutons.
+
+## Pièges connus
+
+- Les fichiers d'Horizon sont en **CRLF** : un `String.replace` en Node qui cherche un simple saut de ligne échoue sans rien dire. Utiliser l'outil Edit ou normaliser les fins de ligne.
+- En JS, le signe dollar dans le texte de remplacement de `String.replace` est interprété (dollar suivi d'un accent grave = tout ce qui précède) : préférer `split/join` ou `slice`.
+- Jamais `sed -i` sur le thème pendant que `theme dev` tourne.
+- Après un nouveau `shopify store auth`, les identifiants de `theme dev` ne marchent plus : le relancer.
+- Clé de traduction construite (`'pm.dates.day_' | append: x`) : l'assigner d'abord, puis `| t` sur une autre ligne (sinon theme check proteste).
+- Nom de boutique, format des prix, fuseau horaire et confidentialité « automatique » ne se règlent pas par l'API : section 9 de `docs/configuration-admin.md`.
+- Les métaobjets sont listés par handle : handles numérotés (`01-…`) pour fixer l'ordre.
+
+## Scripts
+
+Tableau dans le `README.md`. Lancement sur la vraie boutique : section 10 de `docs/configuration-admin.md`. Ne jamais lancer `illustrations-boutique.js` sur la vraie boutique.
 
 ## Mettre à jour Horizon plus tard
 

@@ -151,7 +151,7 @@ Ces écarts priment sur le brief ci-dessus.
   - **Saisonnalité** : pas encore décidée (la tartelette dépend des fraises du Québec). La section « carte de la semaine » permet déjà de faire tourner la carte.
   - Accroche de l'accueil conservée : « Des gâteaux qu'on ne partage qu'à contrecœur. » Photos : coupes montrant l'insert, textures des crèmes, décors.
 
-- **Projet au stade de l'idée** : pas encore de nom, de domaine, de logo ni de couleurs. Nom de code `patisserie-mtl` ; le nom de l'entreprise passe par une seule clé de traduction marquée `[À REMPLACER : nom]`.
+- **Nom : « Lissy Pâtisserie »** (décidé le 12/12/2026), logo dans `docs/logo/` (variante A). Nom de code du dépôt : `patisserie-mtl`. Le site affiche le nom de la boutique Shopify (réglage de l'admin). Domaine pas encore choisi.
 - **Horizon récupéré depuis le dépôt officiel GitHub** (`shopify theme init --clone-url https://github.com/Shopify/horizon.git`) au lieu de `shopify theme pull`, faute de boutique au départ. Version de base : Horizon 4.5.0 (commit `c531fd5`).
 - **Dépôt GitHub privé, obligatoire** : la licence d'Horizon interdit de redistribuer un thème dérivé.
 - **Modèle** : Sonnet par défaut ; Opus pour l'étape 2 (design) et l'étape 6 (B2B).

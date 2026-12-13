@@ -4,8 +4,11 @@
 // On peut le relancer sans risque.
 //
 // Prérequis : shopify store auth (portées write_products, write_publications, write_customers).
-// Usage : node scripts/configurer-b2b.js [<boutique>.myshopify.com]
-process.env.PM_STORE = process.argv[2] || process.env.PM_STORE || '';
+// Usage : node scripts/configurer-b2b.js [<boutique>.myshopify.com] [--sans-exemple]
+//   --sans-exemple : ne crée pas l'entreprise d'exemple (à utiliser sur la vraie boutique).
+const storeArg = process.argv.slice(2).find((a) => !a.startsWith('--'));
+process.env.PM_STORE = storeArg || process.env.PM_STORE || '';
+const SANS_EXEMPLE = process.argv.includes('--sans-exemple');
 const { gql, check, STORE } = require('./configurer-boutique');
 
 const B2B = {
@@ -165,7 +168,8 @@ function setupQuantities(priceListId) {
 }
 
 console.log(`Boutique : ${STORE} — B2B`);
-setupCompany();
+if (SANS_EXEMPLE) console.log("Entreprise d'exemple : ignorée (--sans-exemple)");
+else setupCompany();
 const priceListId = setupCatalog(setupMarket());
 setupQuantities(priceListId);
 console.log('Terminé.');
