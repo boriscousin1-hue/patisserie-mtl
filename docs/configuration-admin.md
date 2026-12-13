@@ -21,8 +21,10 @@ Ce document grossit à chaque étape. Cocher au fur et à mesure.
 
 ## 2. Langues de la boutique
 
-- [ ] Paramètres > Langues : **français** comme langue par défaut, **anglais** en seconde langue publiée.
-- [ ] Vérifier dans la liste des langues si « Français (Canada) » est proposé séparément ; Claude le confirmera à l'étape 8 avec la doc Shopify.
+- [x] **Fait automatiquement** (12/12) : français par défaut, anglais publié (adresses en `/en/…`). Shopify ne propose qu'un seul « Français », pas de variante Canada.
+- [x] Contenu traduit en anglais par `node scripts/traduire-en.js` : produits, collections, pages, menus, FAQ, accroches. Les textes encore marqués `[À REMPLACER]` ne sont pas traduits : relancer le script (après avoir ajouté les vraies traductions au dictionnaire) une fois les vrais textes écrits.
+- [ ] **Textes légaux en anglais** : à traduire une fois validés par le juriste (inutile de traduire un brouillon).
+- [ ] **Textes des sections du thème** (accroche de l'accueil, titres de sections) : ils se traduisent sur le thème publié, avec l'application gratuite Translate & Adapt de Shopify. À faire au lancement, sur le thème final.
 
 ## 3. Avant d'ouvrir les ventes (hors du site, à vérifier avec les bons interlocuteurs)
 
@@ -85,6 +87,8 @@ Utilisé par la carte de la semaine (sinon, elle affiche le début de la descrip
 ### Illustrations provisoires (boutique de test seulement)
 
 Les 5 fiches produits de la boutique de test portent une **illustration dessinée** (vue en coupe d'après les croquis), pour voir le rendu en attendant les photos : `docs/illustrations-provisoires/`, envoyées par `node scripts/illustrations-boutique.js`. Le script refuse de tourner ailleurs que sur la boutique de test. Pour les retirer : `node scripts/illustrations-boutique.js --retirer`. **Ne jamais les mettre sur la vraie boutique** : ce ne sont pas des photos des produits.
+
+Les pages ont aussi des **scènes dessinées** (`scene-*.png`, générées par `node scripts/illustrations-scenes.js`, envoyées dans Contenu > Fichiers par le même script) : fond de la bannière d'accueil, carte de la semaine, four (histoire), boîte de 6 (pros), plan (où nous trouver). Les modèles du thème les appellent par leur nom de fichier : pour mettre une vraie photo, la choisir dans Personnaliser à la place de l'illustration.
 
 ### Réglages que l'API ne permet pas de changer (à faire à la main)
 

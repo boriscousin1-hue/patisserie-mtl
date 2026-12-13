@@ -452,6 +452,9 @@
     "faq": {
       "other": "Other questions",
       "editor_empty": "No questions yet. Add “FAQ question” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+    },
+    "privacy": {
+      "cookie_preferences": "Cookie preferences"
     }
   }
 }

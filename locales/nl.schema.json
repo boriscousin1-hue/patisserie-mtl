@@ -1188,7 +1188,13 @@
       "faq_categories_info": "One category per line, spelled exactly as in the questions. Other categories are shown last.",
       "show_details": "Show address and products served",
       "empty_text": "Message when there are no locations",
-      "empty_text_info": "Shown to customers while the list is empty. Leave blank to hide the section."
+      "empty_text_info": "Shown to customers while the list is empty. Leave blank to hide the section.",
+      "seo_group": "Local SEO",
+      "seo_info": "For Google: these details complete the hidden “bakery in Montreal” listing. Only enter the address if customers come on site.",
+      "seo_street": "Street address",
+      "seo_postal_code": "Postal code",
+      "seo_phone": "Phone",
+      "seo_price_range": "Price range ($ to $$$$)"
     },
     "days": {
       "sunday": "Sunday",

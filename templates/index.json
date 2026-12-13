@@ -12,10 +12,12 @@
         "section_width": "page-width",
         "section_height": "custom",
         "section_height_custom": 80,
-        "background_media": "none",
+        "background_media": "image",
         "background_color": "{{ settings.color_palette.color3 }}",
         "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-end": 0,
+        "background_image": "shopify://shop_images/scene-accueil.png",
+        "background_image_position": "cover"
       },
       "blocks": {
         "panel": {
@@ -101,7 +103,10 @@
                   }
                 }
               },
-              "block_order": ["order", "pro_link"]
+              "block_order": [
+                "order",
+                "pro_link"
+              ]
             },
             "cutoff": {
               "type": "pm-cutoff",
@@ -111,10 +116,17 @@
               }
             }
           },
-          "block_order": ["headline", "lede", "actions", "cutoff"]
+          "block_order": [
+            "headline",
+            "lede",
+            "actions",
+            "cutoff"
+          ]
         }
       },
-      "block_order": ["panel"]
+      "block_order": [
+        "panel"
+      ]
     },
     "carte": {
       "type": "pm-carte-semaine",
@@ -125,7 +137,8 @@
         "max_products": 8,
         "background_color": "{{ settings.color_palette.color2 }}",
         "padding_top": 96,
-        "padding_bottom": 96
+        "padding_bottom": 96,
+        "image": "shopify://shop_images/scene-carte.png"
       }
     },
     "etapes": {
@@ -158,7 +171,11 @@
           }
         }
       },
-      "block_order": ["step_1", "step_2", "step_3"]
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ]
     },
     "histoire": {
       "type": "section",
@@ -177,10 +194,13 @@
       "blocks": {
         "photo": {
           "type": "image",
-          "disabled": true,
-          "name": "Photo à venir : vos mains qui glacent un gâteau",
+          "name": "Illustration provisoire (à remplacer par une photo)",
           "settings": {
-            "image_ratio": "square"
+            "image_ratio": "square",
+            "image": "shopify://shop_images/scene-histoire.png",
+            "width": "custom",
+            "custom_width": 45,
+            "width_mobile": "fill"
           }
         },
         "story_text": {
@@ -228,10 +248,17 @@
               }
             }
           },
-          "block_order": ["story_heading", "story_body", "story_link"]
+          "block_order": [
+            "story_heading",
+            "story_body",
+            "story_link"
+          ]
         }
       },
-      "block_order": ["photo", "story_text"]
+      "block_order": [
+        "photo",
+        "story_text"
+      ]
     },
     "partenaires": {
       "type": "pm-partenaires",
@@ -266,9 +293,9 @@
           "settings": {
             "content_direction": "column",
             "horizontal_alignment_flex_direction_column": "flex-start",
-            "gap": 16,
+            "gap": 24,
             "width": "custom",
-            "custom_width": 60,
+            "custom_width": 55,
             "width_mobile": "fill",
             "height": "fit",
             "background_media": "none"
@@ -298,25 +325,51 @@
                 "font_size": "1.125rem",
                 "line_height": "loose"
               }
+            },
+            "pros_button": {
+              "type": "button",
+              "name": "Bouton",
+              "settings": {
+                "label": "Découvrir l'offre pro",
+                "link": "/pages/pros",
+                "style_class": "button-custom",
+                "custom_button_background": "{{ settings.color_palette.background }}",
+                "custom_button_text": "{{ settings.color_palette.foreground }}",
+                "custom_button_border": "{{ settings.color_palette.background }}"
+              }
             }
           },
-          "block_order": ["pros_heading", "pros_body"]
+          "block_order": [
+            "pros_heading",
+            "pros_body",
+            "pros_button"
+          ]
         },
-        "pros_button": {
-          "type": "button",
-          "name": "Bouton",
+        "pros_image": {
+          "type": "image",
+          "name": "Illustration provisoire",
           "settings": {
-            "label": "Découvrir l'offre pro",
-            "link": "/pages/pros",
-            "style_class": "button-custom",
-            "custom_button_background": "{{ settings.color_palette.background }}",
-            "custom_button_text": "{{ settings.color_palette.foreground }}",
-            "custom_button_border": "{{ settings.color_palette.background }}"
+            "image": "shopify://shop_images/scene-pros.png",
+            "image_ratio": "square",
+            "width": "custom",
+            "width_mobile": "fill",
+            "height": "fit",
+            "custom_width": 38
           }
         }
       },
-      "block_order": ["pros_text", "pros_button"]
+      "block_order": [
+        "pros_text",
+        "pros_image"
+      ]
     }
   },
-  "order": ["hero", "carte", "etapes", "histoire", "partenaires", "pros"]
+  "order": [
+    "hero",
+    "carte",
+    "etapes",
+    "histoire",
+    "partenaires",
+    "pros"
+  ]
 }

@@ -431,6 +431,9 @@
     "faq": {
       "other": "Autres questions",
       "editor_empty": "Aucune question pour l'instant. Ajoutez des entrées « Question de FAQ » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    },
+    "privacy": {
+      "cookie_preferences": "Préférences de témoins"
     }
   }
 }

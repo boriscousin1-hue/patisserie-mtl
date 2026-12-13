@@ -25,7 +25,9 @@
       --pm-placeholder: {{ settings.color_palette.color3 }};
     "
   >
-    <div class="pm-carte">
+    {%- assign pm_show_media = false -%}
+    {%- if section.settings.image != blank or request.design_mode -%}{%- assign pm_show_media = true -%}{%- endif -%}
+    <div class="pm-carte{% unless pm_show_media %} pm-carte--no-media{% endunless %}">
       <div class="pm-carte__head">
         {%- if section.settings.heading != blank -%}
           <h2 class="pm-carte__title">{{ section.settings.heading | escape }}</h2>
@@ -82,6 +84,7 @@
         {%- endif -%}
       </ul>
 
+      {%- if pm_show_media -%}
       <div class="pm-carte__media">
         {%- if section.settings.image != blank -%}
           {{
@@ -97,6 +100,7 @@
           <div class="pm-carte__img pm-carte__img--placeholder" aria-hidden="true"></div>
         {%- endif -%}
       </div>
+      {%- endif -%}
     </div>
   </div>
 {%- endif -%}
@@ -197,6 +201,10 @@
 
     .pm-carte__head {
       grid-column: 1 / -1;
+    }
+
+    .pm-carte--no-media {
+      grid-template-columns: minmax(0, 48rem);
     }
   }
 {% endstylesheet %}

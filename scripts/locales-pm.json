@@ -52,6 +52,9 @@
     "faq": {
       "other": "Autres questions",
       "editor_empty": "Aucune question pour l'instant. Ajoutez des entrées « Question de FAQ » dans Contenu > Métaobjets. Cette section reste masquée sur la boutique tant qu'elle est vide."
+    },
+    "privacy": {
+      "cookie_preferences": "Préférences de témoins"
     }
   },
   "en.default.json": {
@@ -107,6 +110,9 @@
     "faq": {
       "other": "Other questions",
       "editor_empty": "No questions yet. Add “FAQ question” entries in Content > Metaobjects. This section stays hidden on the store while it is empty."
+    },
+    "privacy": {
+      "cookie_preferences": "Cookie preferences"
     }
   },
   "fr.schema.json": {
@@ -162,7 +168,13 @@
       "faq_categories_info": "Une catégorie par ligne, écrite exactement comme dans les questions. Les autres catégories s'affichent à la fin.",
       "show_details": "Afficher l'adresse et les produits servis",
       "empty_text": "Message si aucun point de vente",
-      "empty_text_info": "Visible par les clients tant que la liste est vide. Laissez vide pour masquer la section."
+      "empty_text_info": "Visible par les clients tant que la liste est vide. Laissez vide pour masquer la section.",
+      "seo_group": "Référencement local",
+      "seo_info": "Pour Google : ces infos complètent la fiche « pâtisserie à Montréal » invisible aux clients. N'indiquez l'adresse que si vous recevez des clients sur place.",
+      "seo_street": "Adresse (rue)",
+      "seo_postal_code": "Code postal",
+      "seo_phone": "Téléphone",
+      "seo_price_range": "Gamme de prix ($ à $$$$)"
     },
     "days": {
       "sunday": "Dimanche",
@@ -243,7 +255,13 @@
       "faq_categories_info": "One category per line, spelled exactly as in the questions. Other categories are shown last.",
       "show_details": "Show address and products served",
       "empty_text": "Message when there are no locations",
-      "empty_text_info": "Shown to customers while the list is empty. Leave blank to hide the section."
+      "empty_text_info": "Shown to customers while the list is empty. Leave blank to hide the section.",
+      "seo_group": "Local SEO",
+      "seo_info": "For Google: these details complete the hidden “bakery in Montreal” listing. Only enter the address if customers come on site.",
+      "seo_street": "Street address",
+      "seo_postal_code": "Postal code",
+      "seo_phone": "Phone",
+      "seo_price_range": "Price range ($ to $$$$)"
     },
     "days": {
       "sunday": "Sunday",

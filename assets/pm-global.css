@@ -1,0 +1,38 @@
+/* Styles globaux maison (chargés par snippets/pm-head.liquid). */
+
+/* Pages de politiques (/policies/...) : intertitres à taille raisonnable, texte lisible. */
+.shopify-policy__container {
+  max-width: 44rem;
+}
+
+.shopify-policy__body h2 {
+  font-size: var(--font-h4--size, 1.375rem);
+  line-height: 1.25;
+  margin-block: 2.25rem 0.75rem;
+}
+
+.shopify-policy__body h3 {
+  font-size: var(--font-h5--size, 1.125rem);
+  margin-block: 1.75rem 0.5rem;
+}
+
+.shopify-policy__body ul {
+  padding-inline-start: 1.25rem;
+}
+
+.shopify-policy__body li + li {
+  margin-top: 0.35rem;
+}
+
+/* Lien « Préférences de témoins » : visible seulement si la bannière de Shopify est active. */
+.pm-cookie-prefs[hidden] {
+  display: none;
+}
+
+.pm-cookie-prefs__button {
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

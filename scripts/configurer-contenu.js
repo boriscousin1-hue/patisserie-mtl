@@ -46,24 +46,25 @@ const METAOBJECTS = [
 ];
 
 // Réponses vraies au 12/12/2026 ; les inconnues sont marquées [À REMPLACER].
+// L'identifiant (01-, 02-…) fixe l'ordre d'affichage ; les catégories suivent l'ordre de leur première question.
 const FAQ = [
-  ['commander-quand', 'Commandes', "Jusqu'à quand puis-je commander ?",
+  ['01-commander-quand', 'Commandes', "Jusqu'à quand puis-je commander ?",
     "Jusqu'au mercredi 23 h 59 pour la fournée du samedi. Après, votre commande passe à la fournée de la semaine suivante : la date s'affiche dans le panier."],
-  ['modifier-annuler', 'Commandes', 'Puis-je modifier ou annuler ma commande ?',
+  ['02-modifier-annuler', 'Commandes', 'Puis-je modifier ou annuler ma commande ?',
     "Oui, jusqu'au mercredi 23 h 59 : écrivez-nous et nous vous remboursons au complet. Après, la préparation est lancée et nous ne pouvons plus l'annuler."],
-  ['grands-formats', 'Commandes', 'Faites-vous des gâteaux pour les fêtes ou les mariages ?',
+  ['03-grands-formats', 'Commandes', 'Faites-vous des gâteaux pour les fêtes ou les mariages ?',
     'Pas encore. Les grands formats arrivent bientôt : écrivez-nous pour être prévenus.'],
-  ['cueillette', 'Cueillette et livraison', 'Où et quand récupérer ma commande ?',
+  ['04-cueillette', 'Cueillette et livraison', 'Où et quand récupérer ma commande ?',
     'Le samedi, de [À REMPLACER : heures], au [À REMPLACER : adresse]. Votre courriel de confirmation rappelle l\'adresse.'],
-  ['livraison', 'Cueillette et livraison', 'Livrez-vous ?',
+  ['05-livraison', 'Cueillette et livraison', 'Livrez-vous ?',
     'Oui, le samedi, dans [À REMPLACER : quartiers ou codes postaux]. Les frais s\'affichent avant le paiement. Nous n\'expédions pas par la poste : nos pâtisseries sont fraîches.'],
-  ['allergies', 'Ingrédients et allergies', 'Vos pâtisseries conviennent-elles en cas d\'allergie ?',
+  ['06-allergies', 'Ingrédients et allergies', 'Vos pâtisseries conviennent-elles en cas d\'allergie ?',
     "Nos recettes ne contiennent ni lait, ni œufs, ni aucun ingrédient d'origine animale. Mais nous cuisinons dans la cuisine d'un restaurant où circulent d'autres aliments, dont des allergènes courants : nous ne pouvons pas garantir l'absence de traces. Chaque fiche produit liste ses allergènes. En cas d'allergie grave, écrivez-nous avant de commander."],
-  ['vegetal', 'Ingrédients et allergies', 'Que veut dire « 100 % végétal » ?',
+  ['07-vegetal', 'Ingrédients et allergies', 'Que veut dire « 100 % végétal » ?',
     "Aucun ingrédient d'origine animale : pas de beurre, de crème, d'œufs, de gélatine ni de miel. Le goût, lui, reste celui d'une vraie pâtisserie."],
-  ['conservation', 'Conservation', 'Comment conserver mes pâtisseries ?',
+  ['08-conservation', 'Conservation', 'Comment conserver mes pâtisseries ?',
     'Au réfrigérateur, [À REMPLACER : combien de jours]. Sortez-les [À REMPLACER : 15 minutes] avant de les déguster.'],
-  ['pros-commander', 'Pros', 'Je tiens un café ou un restaurant : comment commander ?',
+  ['09-pros-commander', 'Pros', 'Je tiens un café ou un restaurant : comment commander ?',
     'Demandez un compte pro sur notre page Pros. Une fois votre compte ouvert, vous voyez vos prix et commandez la fournée de la semaine en ligne. Livraison chaque semaine, paiement à [À REMPLACER : 30] jours.'],
 ];
 

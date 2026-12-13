@@ -1188,7 +1188,13 @@
       "faq_categories_info": "Une catégorie par ligne, écrite exactement comme dans les questions. Les autres catégories s'affichent à la fin.",
       "show_details": "Afficher l'adresse et les produits servis",
       "empty_text": "Message si aucun point de vente",
-      "empty_text_info": "Visible par les clients tant que la liste est vide. Laissez vide pour masquer la section."
+      "empty_text_info": "Visible par les clients tant que la liste est vide. Laissez vide pour masquer la section.",
+      "seo_group": "Référencement local",
+      "seo_info": "Pour Google : ces infos complètent la fiche « pâtisserie à Montréal » invisible aux clients. N'indiquez l'adresse que si vous recevez des clients sur place.",
+      "seo_street": "Adresse (rue)",
+      "seo_postal_code": "Code postal",
+      "seo_phone": "Téléphone",
+      "seo_price_range": "Gamme de prix ($ à $$$$)"
     },
     "days": {
       "sunday": "Dimanche",

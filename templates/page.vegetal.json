@@ -32,10 +32,22 @@
           "type": "page-content",
           "settings": {},
           "blocks": {}
+        },
+        "illustration": {
+          "type": "image",
+          "name": "Illustration provisoire",
+          "settings": {
+            "image": "shopify://shop_images/scene-accueil.png",
+            "image_ratio": "landscape",
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit"
+          }
         }
       },
       "block_order": [
         "heading",
+        "illustration",
         "page-content"
       ],
       "settings": {
@@ -56,7 +68,8 @@
         "max_products": 8,
         "background_color": "#F1E8DC",
         "padding_top": 72,
-        "padding_bottom": 72
+        "padding_bottom": 72,
+        "image": "shopify://shop_images/scene-carte.png"
       }
     }
   },

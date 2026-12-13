@@ -1,0 +1,47 @@
+{%- comment -%}
+  Ajouts maison dans le <head> :
+  - données structurées Bakery (référencement local, zone desservie : Montréal) ; l'adresse précise vient des
+    réglages du thème « Référencement local » et n'est publiée que si elle est remplie ;
+  - styles globaux (pm-global.css) et script du lien « Préférences de témoins » (pm-global.js).
+{%- endcomment -%}
+{%- liquid
+  assign logo_url = ''
+  if settings.logo
+    assign logo_url = settings.logo | image_url: width: 500 | prepend: 'https:'
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "@id": {{ shop.url | append: '/#bakery' | json }},
+    "name": {{ shop.name | json }},
+    "url": {{ shop.url | json }},
+    {%- if logo_url != blank %}
+      "logo": {{ logo_url | json }},
+      "image": {{ logo_url | json }},
+    {%- endif %}
+    {%- if settings.pm_seo_phone != blank %}
+      "telephone": {{ settings.pm_seo_phone | json }},
+    {%- endif %}
+    {%- if settings.pm_seo_price_range != blank %}
+      "priceRange": {{ settings.pm_seo_price_range | json }},
+    {%- endif %}
+    "servesCuisine": "Pâtisserie",
+    "address": {
+      "@type": "PostalAddress",
+      {%- if settings.pm_seo_street != blank %}
+        "streetAddress": {{ settings.pm_seo_street | json }},
+      {%- endif %}
+      {%- if settings.pm_seo_postal_code != blank %}
+        "postalCode": {{ settings.pm_seo_postal_code | json }},
+      {%- endif %}
+      "addressLocality": "Montréal",
+      "addressRegion": "QC",
+      "addressCountry": "CA"
+    },
+    "areaServed": { "@type": "City", "name": "Montréal" }
+  }
+</script>
+{{ 'pm-global.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pm-global.js' | asset_url }}" type="module" defer></script>

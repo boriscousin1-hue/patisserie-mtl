@@ -40,6 +40,12 @@
             </li>
           {%- endif -%}
         {%- endfor -%}
+        {%- comment -%} pm : lien Loi 25, affiché par assets/pm-global.js si la bannière de Shopify est active {%- endcomment -%}
+        <li class="pm-cookie-prefs" data-pm-cookie-prefs hidden>
+          <button type="button" class="pm-cookie-prefs__button button-unstyled footer-utilities__text">
+            {{- 'pm.privacy.cookie_preferences' | t -}}
+          </button>
+        </li>
       </ul>
     </div>
   </anchored-popover-component>

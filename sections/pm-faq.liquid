@@ -1,15 +1,25 @@
 {%- comment -%}
   FAQ : questions lues dans les métaobjets « Question de FAQ » (type question_faq ; champs question, reponse, categorie).
-  Regroupées par catégorie, dans l'ordre donné par le réglage « Ordre des catégories ».
-  Les questions dont la catégorie n'est pas dans la liste s'affichent à la fin.
+  Ordre : celui des identifiants (01-…, 02-…). Les catégories apparaissent dans l'ordre de leur première question,
+  ce qui marche dans toutes les langues. Les questions sans catégorie s'affichent à la fin.
   Données structurées FAQPage incluses pour les moteurs de recherche.
 {%- endcomment -%}
 
 {%- liquid
   assign questions = shop.metaobjects.question_faq.values
   assign questions_count = questions.size | default: 0
-  assign category_list = section.settings.categories | newline_to_br | split: '<br />'
-  assign known = ''
+  assign sep = '§'
+  assign categories = ''
+  for q in questions
+    assign q_category = q.categorie.value | strip
+    if q_category != blank
+      assign needle = sep | append: q_category | append: sep
+      unless categories contains needle
+        assign categories = categories | append: needle
+      endunless
+    endif
+  endfor
+  assign category_list = categories | split: sep
 -%}
 
 {%- if questions_count > 0 or request.design_mode -%}
@@ -32,33 +42,24 @@
       {%- endif -%}
 
       {%- if questions_count > 0 -%}
-        {%- for raw_category in category_list -%}
-          {%- assign category = raw_category | strip -%}
+        {%- for category in category_list -%}
           {%- if category == blank -%}{%- continue -%}{%- endif -%}
-          {%- assign known = known | append: '|' | append: category | append: '|' -%}
-          {%- capture items -%}
+          <div class="pm-faq__group">
+            <h3 class="pm-faq__category">{{ category | escape }}</h3>
             {%- for q in questions -%}
               {%- assign q_category = q.categorie.value | strip -%}
               {%- if q_category == category -%}
                 {% render 'pm-faq-item', q: q %}
               {%- endif -%}
             {%- endfor -%}
-          {%- endcapture -%}
-          {%- if items != blank -%}
-            <div class="pm-faq__group">
-              <h3 class="pm-faq__category">{{ category | escape }}</h3>
-              {{ items }}
-            </div>
-          {%- endif -%}
+          </div>
         {%- endfor -%}
 
         {%- capture others -%}
           {%- for q in questions -%}
-            {%- assign q_category = q.categorie.value | strip -%}
-            {%- assign needle = '|' | append: q_category | append: '|' -%}
-            {%- unless known contains needle -%}
+            {%- if q.categorie.value == blank -%}
               {% render 'pm-faq-item', q: q %}
-            {%- endunless -%}
+            {%- endif -%}
           {%- endfor -%}
         {%- endcapture -%}
         {%- if others != blank -%}
@@ -182,13 +183,6 @@
       "type": "text",
       "id": "heading",
       "label": "t:pm.settings.heading"
-    },
-    {
-      "type": "textarea",
-      "id": "categories",
-      "label": "t:pm.settings.faq_categories",
-      "info": "t:pm.settings.faq_categories_info",
-      "default": "Commandes\nCueillette et livraison\nIngrédients et allergies\nConservation\nPros"
     },
     {
       "type": "color",
