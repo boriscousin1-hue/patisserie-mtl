@@ -80,6 +80,10 @@ Utilisé par la carte de la semaine (sinon, elle affiche le début de la descrip
 
 ✅ **Fait automatiquement par Claude le 12/12/2026** sur la boutique de test, avec `node scripts/configurer-boutique.js` : les 7 définitions de métachamps (5.1), les 2 collections publiées (5.2) et les 5 pâtisseries publiées (5.3). **Au lancement**, sur la vraie boutique : `shopify store auth --store <vraie-boutique>.myshopify.com --scopes read_products,write_products,read_publications,write_publications`, puis `node scripts/configurer-boutique.js <vraie-boutique>.myshopify.com`. Le script peut être relancé sans risque : il met à jour sans dupliquer.
 
+### Illustrations provisoires (boutique de test seulement)
+
+Les 5 fiches produits de la boutique de test portent une **illustration dessinée** (vue en coupe d'après les croquis), pour voir le rendu en attendant les photos : `docs/illustrations-provisoires/`, envoyées par `node scripts/illustrations-boutique.js`. Le script refuse de tourner ailleurs que sur la boutique de test. Pour les retirer : `node scripts/illustrations-boutique.js --retirer`. **Ne jamais les mettre sur la vraie boutique** : ce ne sont pas des photos des produits.
+
 ### Réglages que l'API ne permet pas de changer (à faire à la main)
 
 - [ ] **Format des prix** : Paramètres > Général > Devise de la boutique > **Modifier le format de la devise**. Les prix s'affichent aujourd'hui « $9.00 » ; au Québec on écrit « 9,00 $ ». Mettre `{{amount_with_comma_separator}} $` dans les deux champs « HTML » et `{{amount_with_comma_separator}} $ CAD` dans les deux champs « avec devise ».

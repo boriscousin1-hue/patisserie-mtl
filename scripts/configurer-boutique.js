@@ -12,7 +12,7 @@ const os = require('os');
 const path = require('path');
 const { products, PRIX_PROVISOIRE, A_REMPLACER_INGR, A_REMPLACER_CONS, A_REMPLACER_SERV, PRECOMMANDE } = require('./make-produits-csv');
 
-const STORE = process.argv[2] || 'patisserie-mtl-dev.myshopify.com';
+const STORE = (require.main === module ? process.argv[2] : process.env.PM_STORE) || 'patisserie-mtl-dev.myshopify.com';
 
 function gql(query, variables = {}, { mutation = false } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pm-gql-'));
@@ -197,14 +197,18 @@ function setupMenus() {
   }
 }
 
-console.log(`Boutique : ${STORE}`);
-console.log('Métachamps produit');
-setupDefinitions();
-const publicationId = onlineStorePublicationId();
-console.log('Collections');
-setupCollections(publicationId);
-console.log('Pâtisseries');
-setupProducts(publicationId);
-console.log('Menus');
-setupMenus();
-console.log('Terminé.');
+module.exports = { gql, check, onlineStorePublicationId, STORE };
+
+if (require.main === module) {
+  console.log(`Boutique : ${STORE}`);
+  console.log('Métachamps produit');
+  setupDefinitions();
+  const publicationId = onlineStorePublicationId();
+  console.log('Collections');
+  setupCollections(publicationId);
+  console.log('Pâtisseries');
+  setupProducts(publicationId);
+  console.log('Menus');
+  setupMenus();
+  console.log('Terminé.');
+}
