@@ -48,6 +48,7 @@ const DEFINITIONS = [
   { name: 'Décongélation et service', key: 'cuisson', type: 'multi_line_text_field', description: 'Visible seulement des clients pros connectés.' },
   { name: 'Portions', key: 'portions', type: 'number_integer' },
   { name: '100 % végétal', key: 'vegetal', type: 'boolean' },
+  { name: 'Fiche technique', key: 'fiche_technique', type: 'file_reference', description: 'PDF téléchargeable par les clients pros connectés.' },
 ];
 
 function setupDefinitions() {
@@ -159,13 +160,41 @@ function setupProducts(publicationId) {
   }
 }
 
-// 5. Menus (en-tête et pied de page). Leur titre s'affiche aux clients dans le pied de page. Les pages Où nous trouver, Notre histoire, FAQ viendront à l'étape 7.
+// 5. Pages (le contenu détaillé des pages vient à l'étape 7). templateSuffix = modèle templates/page.<suffixe>.json.
+const PAGES = [
+  {
+    handle: 'pros', title: 'Pour les cafés et les restaurants', templateSuffix: 'pros',
+    body: "<p>Des pâtisseries individuelles, préparées chaque semaine à Montréal et livrées chez vous. [À REMPLACER : une ou deux phrases sur ce que vous proposez aux pros.]</p>",
+  },
+  {
+    handle: 'demande-compte-pro', title: 'Demander un compte pro', templateSuffix: 'contact',
+    body: "<p>Parlez-nous de votre commerce : son nom, son adresse, le type d'établissement et les quantités approximatives par semaine. Nous vous répondons sous [À REMPLACER : 2 jours ouvrables] avec vos accès.</p>",
+  },
+];
+
+function setupPages() {
+  for (const p of PAGES) {
+    const found = gql(`query($q: String!) { pages(first: 1, query: $q) { nodes { id handle } } }`, { q: `handle:${p.handle}` })
+      .pages.nodes.find((n) => n.handle === p.handle);
+    if (found) { console.log(`  = page ${p.handle}`); continue; }
+    const data = gql(
+      `mutation($page: PageCreateInput!) { pageCreate(page: $page) { page { id } userErrors { field message code } } }`,
+      { page: { title: p.title, handle: p.handle, body: p.body, isPublished: true, templateSuffix: p.templateSuffix } },
+      { mutation: true },
+    );
+    check(data.pageCreate, `page ${p.handle}`);
+    console.log(`  + page ${p.handle}`);
+  }
+}
+
+// 6. Menus (en-tête et pied de page). Leur titre s'affiche aux clients dans le pied de page. Les pages Où nous trouver, Notre histoire, FAQ viendront à l'étape 7.
 function setupMenus() {
   const data = gql(`{
     menus(first: 20) { nodes { id handle } }
     particuliers: collections(first: 1, query: "handle:particuliers") { nodes { id } }
     pros: collections(first: 1, query: "handle:pros") { nodes { id } }
     contact: pages(first: 1, query: "handle:contact") { nodes { id } }
+    prosPage: pages(first: 1, query: "handle:pros") { nodes { id } }
   }`);
   const menu = (handle) => data.menus.nodes.find((m) => m.handle === handle);
   const contact = data.contact.nodes[0];
@@ -175,7 +204,9 @@ function setupMenus() {
       handle: 'main-menu', title: 'La boutique',
       items: [
         { title: 'Nos pâtisseries', type: 'COLLECTION', resourceId: data.particuliers.nodes[0].id },
-        { title: 'Pros', type: 'COLLECTION', resourceId: data.pros.nodes[0].id },
+        data.prosPage.nodes[0]
+          ? { title: 'Pros', type: 'PAGE', resourceId: data.prosPage.nodes[0].id }
+          : { title: 'Pros', type: 'COLLECTION', resourceId: data.pros.nodes[0].id },
         ...contactItem,
       ],
     },
@@ -208,6 +239,8 @@ if (require.main === module) {
   setupCollections(publicationId);
   console.log('Pâtisseries');
   setupProducts(publicationId);
+  console.log('Pages');
+  setupPages();
   console.log('Menus');
   setupMenus();
   console.log('Terminé.');

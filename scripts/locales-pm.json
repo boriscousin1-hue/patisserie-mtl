@@ -29,7 +29,24 @@
       "allergens_contains": "Contient : {{ list }}.",
       "cross_contamination": "Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes.",
       "conservation": "Conservation",
-      "cuisson": "Décongélation et service"
+      "cuisson": "Décongélation et service",
+      "fiche_technique": "Télécharger la fiche technique"
+    },
+    "pro": {
+      "welcome": "Bonjour {{ company }}. Voici la gamme de la semaine, à vos prix.",
+      "col_product": "Pâtisserie",
+      "col_price": "Prix à l'unité",
+      "col_quantity": "Quantité",
+      "rule": "Par {{ step }} (minimum {{ min }})",
+      "quantity_for": "Quantité : {{ product }}",
+      "add_to_cart": "Ajouter au panier",
+      "error_empty": "Indiquez au moins une quantité.",
+      "error_rule": "Vérifiez cette quantité : elle doit atteindre le minimum et se commander par boîte.",
+      "error_generic": "L'ajout au panier n'a pas fonctionné. Réessayez ou écrivez-nous.",
+      "editor_empty": "Choisissez la collection Pros dans les réglages de la section.",
+      "request_account": "Demander un compte pro",
+      "login": "Déjà client ? Se connecter",
+      "not_b2b": "Votre compte n'est pas encore relié à un commerce. Si vous avez fait une demande, nous vous répondons rapidement."
     }
   },
   "en.default.json": {
@@ -62,14 +79,32 @@
       "allergens_contains": "Contains: {{ list }}.",
       "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
       "conservation": "Storage",
-      "cuisson": "Thawing and serving"
+      "cuisson": "Thawing and serving",
+      "fiche_technique": "Download the technical sheet"
+    },
+    "pro": {
+      "welcome": "Hello {{ company }}. Here is this week's range, at your prices.",
+      "col_product": "Pastry",
+      "col_price": "Unit price",
+      "col_quantity": "Quantity",
+      "rule": "In multiples of {{ step }} (minimum {{ min }})",
+      "quantity_for": "Quantity: {{ product }}",
+      "add_to_cart": "Add to cart",
+      "error_empty": "Enter at least one quantity.",
+      "error_rule": "Check this quantity: it must meet the minimum and be ordered by the box.",
+      "error_generic": "We couldn't add this to your cart. Try again or contact us.",
+      "editor_empty": "Choose the Pros collection in the section settings.",
+      "request_account": "Request a wholesale account",
+      "login": "Already a customer? Log in",
+      "not_b2b": "Your account isn't linked to a business yet. If you've applied, we'll get back to you shortly."
     }
   },
   "fr.schema.json": {
     "sections": {
       "carte": "Carte de la semaine",
       "etapes": "Comment ça marche",
-      "partenaires": "Points de vente"
+      "partenaires": "Points de vente",
+      "commande_pro": "Commande pro"
     },
     "blocks": {
       "cutoff": "Date limite de commande",
@@ -103,7 +138,14 @@
       "cross_contamination": "Mention de contamination croisée (facultatif)",
       "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues.",
       "preorder_group": "Précommande",
-      "cutoff_block_info": "Les jours limite et de fournée se règlent dans Paramètres du thème > Précommande. Les dates sont calculées à l'heure de Montréal."
+      "cutoff_block_info": "Les jours limite et de fournée se règlent dans Paramètres du thème > Précommande. Les dates sont calculées à l'heure de Montréal.",
+      "commande_pro_info": "Les clients entreprises connectés voient la commande rapide avec leurs prix. Les autres visiteurs voient l'invitation à demander un compte, sans prix.",
+      "heading_public": "Titre pour les visiteurs",
+      "text_public": "Texte pour les visiteurs",
+      "request_url": "Lien « Demander un compte pro »",
+      "heading_b2b": "Titre pour les clients pros",
+      "numbered": "Étapes numérotées",
+      "show_prices": "Afficher les prix"
     },
     "days": {
       "sunday": "Dimanche",
@@ -125,14 +167,18 @@
       "step3_title": "Dégustez samedi",
       "step3_text": "Idéalement avec un café, et sans attendre.",
       "partenaires_heading": "Où nous trouver",
-      "partenaires_link": "Voir tous les points de vente"
+      "partenaires_link": "Voir tous les points de vente",
+      "pro_heading_public": "Commander comme pro",
+      "pro_text_public": "<p>Avec un compte pro, vous voyez vos prix et commandez toute la semaine en quelques clics.</p>",
+      "pro_heading_b2b": "Commande de la semaine"
     }
   },
   "en.default.schema.json": {
     "sections": {
       "carte": "Weekly menu",
       "etapes": "How it works (steps)",
-      "partenaires": "Partner locations"
+      "partenaires": "Partner locations",
+      "commande_pro": "Wholesale order"
     },
     "blocks": {
       "cutoff": "Order deadline",
@@ -166,7 +212,14 @@
       "cross_contamination": "Cross-contamination notice (optional)",
       "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language.",
       "preorder_group": "Preorder",
-      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time."
+      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time.",
+      "commande_pro_info": "Signed-in business customers see the quick order form with their prices. Other visitors see the invitation to request an account, without prices.",
+      "heading_public": "Heading for visitors",
+      "text_public": "Text for visitors",
+      "request_url": "“Request an account” link",
+      "heading_b2b": "Heading for business customers",
+      "numbered": "Numbered steps",
+      "show_prices": "Show prices"
     },
     "days": {
       "sunday": "Sunday",
@@ -188,7 +241,10 @@
       "step3_title": "Enjoy on Saturday",
       "step3_text": "Ideally with a coffee, right away.",
       "partenaires_heading": "Where to find us",
-      "partenaires_link": "See all locations"
+      "partenaires_link": "See all locations",
+      "pro_heading_public": "Order as a business",
+      "pro_text_public": "<p>With a wholesale account, you see your prices and place your weekly order in a few clicks.</p>",
+      "pro_heading_b2b": "This week's order"
     }
   }
 }

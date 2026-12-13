@@ -431,7 +431,24 @@
       "allergens_contains": "Contains: {{ list }}.",
       "cross_contamination": "Made in a shared kitchen that also handles milk, eggs, tree nuts, peanuts and gluten. May contain traces.",
       "conservation": "Storage",
-      "cuisson": "Thawing and serving"
+      "cuisson": "Thawing and serving",
+      "fiche_technique": "Download the technical sheet"
+    },
+    "pro": {
+      "welcome": "Hello {{ company }}. Here is this week's range, at your prices.",
+      "col_product": "Pastry",
+      "col_price": "Unit price",
+      "col_quantity": "Quantity",
+      "rule": "In multiples of {{ step }} (minimum {{ min }})",
+      "quantity_for": "Quantity: {{ product }}",
+      "add_to_cart": "Add to cart",
+      "error_empty": "Enter at least one quantity.",
+      "error_rule": "Check this quantity: it must meet the minimum and be ordered by the box.",
+      "error_generic": "We couldn't add this to your cart. Try again or contact us.",
+      "editor_empty": "Choose the Pros collection in the section settings.",
+      "request_account": "Request a wholesale account",
+      "login": "Already a customer? Log in",
+      "not_b2b": "Your account isn't linked to a business yet. If you've applied, we'll get back to you shortly."
     }
   }
 }

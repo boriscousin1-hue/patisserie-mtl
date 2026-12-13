@@ -1139,7 +1139,8 @@
     "sections": {
       "carte": "Carte de la semaine",
       "etapes": "Comment ça marche",
-      "partenaires": "Points de vente"
+      "partenaires": "Points de vente",
+      "commande_pro": "Commande pro"
     },
     "blocks": {
       "cutoff": "Date limite de commande",
@@ -1173,7 +1174,14 @@
       "cross_contamination": "Mention de contamination croisée (facultatif)",
       "cross_contamination_info": "Laisser vide pour utiliser le texte par défaut, traduit automatiquement. Un texte saisi ici remplace le texte par défaut dans toutes les langues.",
       "preorder_group": "Précommande",
-      "cutoff_block_info": "Les jours limite et de fournée se règlent dans Paramètres du thème > Précommande. Les dates sont calculées à l'heure de Montréal."
+      "cutoff_block_info": "Les jours limite et de fournée se règlent dans Paramètres du thème > Précommande. Les dates sont calculées à l'heure de Montréal.",
+      "commande_pro_info": "Les clients entreprises connectés voient la commande rapide avec leurs prix. Les autres visiteurs voient l'invitation à demander un compte, sans prix.",
+      "heading_public": "Titre pour les visiteurs",
+      "text_public": "Texte pour les visiteurs",
+      "request_url": "Lien « Demander un compte pro »",
+      "heading_b2b": "Titre pour les clients pros",
+      "numbered": "Étapes numérotées",
+      "show_prices": "Afficher les prix"
     },
     "days": {
       "sunday": "Dimanche",
@@ -1195,7 +1203,10 @@
       "step3_title": "Dégustez samedi",
       "step3_text": "Idéalement avec un café, et sans attendre.",
       "partenaires_heading": "Où nous trouver",
-      "partenaires_link": "Voir tous les points de vente"
+      "partenaires_link": "Voir tous les points de vente",
+      "pro_heading_public": "Commander comme pro",
+      "pro_text_public": "<p>Avec un compte pro, vous voyez vos prix et commandez toute la semaine en quelques clics.</p>",
+      "pro_heading_b2b": "Commande de la semaine"
     }
   }
 }

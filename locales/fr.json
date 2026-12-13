@@ -408,7 +408,24 @@
       "allergens_contains": "Contient : {{ list }}.",
       "cross_contamination": "Préparé dans une cuisine partagée où l'on manipule aussi du lait, des œufs, des noix, des arachides et du gluten. Des traces peuvent être présentes.",
       "conservation": "Conservation",
-      "cuisson": "Décongélation et service"
+      "cuisson": "Décongélation et service",
+      "fiche_technique": "Télécharger la fiche technique"
+    },
+    "pro": {
+      "welcome": "Bonjour {{ company }}. Voici la gamme de la semaine, à vos prix.",
+      "col_product": "Pâtisserie",
+      "col_price": "Prix à l'unité",
+      "col_quantity": "Quantité",
+      "rule": "Par {{ step }} (minimum {{ min }})",
+      "quantity_for": "Quantité : {{ product }}",
+      "add_to_cart": "Ajouter au panier",
+      "error_empty": "Indiquez au moins une quantité.",
+      "error_rule": "Vérifiez cette quantité : elle doit atteindre le minimum et se commander par boîte.",
+      "error_generic": "L'ajout au panier n'a pas fonctionné. Réessayez ou écrivez-nous.",
+      "editor_empty": "Choisissez la collection Pros dans les réglages de la section.",
+      "request_account": "Demander un compte pro",
+      "login": "Déjà client ? Se connecter",
+      "not_b2b": "Votre compte n'est pas encore relié à un commerce. Si vous avez fait une demande, nous vous répondons rapidement."
     }
   }
 }

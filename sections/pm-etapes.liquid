@@ -1,5 +1,6 @@
 {%- comment -%}
   Comment ça marche : une vraie séquence d'étapes, rendue en liste ordonnée (« Étape 1 », « Étape 2 »…).
+  Avec « numérotées » décoché : simple liste (ex. avantages de l'offre pro).
 {%- endcomment -%}
 
 {% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
@@ -19,10 +20,12 @@
       <h2 class="pm-etapes__title">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
 
-    <ol class="pm-etapes__list" role="list">
+    {%- if section.settings.numbered -%}<ol class="pm-etapes__list" role="list">{%- else -%}<ul class="pm-etapes__list" role="list">{%- endif -%}
       {%- for block in section.blocks -%}
         <li class="pm-etapes__step" {{ block.shopify_attributes }}>
-          <span class="pm-etapes__label">{{ 'pm.etapes.step_label' | t: number: forloop.index }}</span>
+          {%- if section.settings.numbered -%}
+            <span class="pm-etapes__label">{{ 'pm.etapes.step_label' | t: number: forloop.index }}</span>
+          {%- endif -%}
           {%- if block.settings.title != blank -%}
             <h3 class="pm-etapes__step-title">{{ block.settings.title | escape }}</h3>
           {%- endif -%}
@@ -31,7 +34,7 @@
           {%- endif -%}
         </li>
       {%- endfor -%}
-    </ol>
+    {%- if section.settings.numbered -%}</ol>{%- else -%}</ul>{%- endif -%}
   </div>
 </div>
 
@@ -93,6 +96,12 @@
       "id": "heading",
       "label": "t:pm.settings.heading",
       "default": "t:pm.defaults.etapes_heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "t:pm.settings.numbered",
+      "default": true
     },
     {
       "type": "color",

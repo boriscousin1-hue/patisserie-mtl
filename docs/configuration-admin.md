@@ -167,6 +167,31 @@ Avec une seule fournée par semaine, la date est déjà connue (attribut « Four
 
 Recommandation : **commencer sans application** (cueillette et livraison natives + attribut « Fournée »). Si les créneaux deviennent nécessaires, **Pickeasy** (seule à annoncer le français, plan gratuit pour tester). Aucune application n'est installée sans l'accord de Boris.
 
+## 7. Espace Pros et B2B (étape 6)
+
+Le forfait **Basic inclut le B2B natif** depuis avril 2026 (comptes entreprises, prix de gros, quantités, prix dégressifs, paiement à terme). Limite à connaître : sur Basic, un catalogue ne peut pas être rattaché directement à une entreprise (réservé à Plus). On passe donc par un **marché « Pros »** qui s'applique à **toutes** les entreprises clientes : chaque café accepté reçoit automatiquement les prix pros.
+
+### Déjà fait par Claude sur la boutique de test (`node scripts/configurer-b2b.js`)
+
+- Marché **Pros** (toutes les entreprises) + catalogue **Pros** + liste de prix **Prix pros** : **−30 % provisoire** sur le prix public.
+- Pour chaque pâtisserie : vente **par 6** (minimum 6, puis de 6 en 6) et **prix dégressif dès 24** (0,50 $ de moins par pièce). **Valeurs provisoires** : à remplacer dans le haut du script (`B2B = { … }`), puis relancer le script.
+- Entreprise d'exemple **« Café exemple (test) »**, paiement **à 30 jours**, contact `cafe-exemple@example.com`. **À supprimer avant le lancement.**
+- Pages **Pour les cafés et les restaurants** (`/pages/pros`) et **Demander un compte pro** (`/pages/demande-compte-pro`, formulaire de contact du thème). Le menu « Pros » pointe vers la page.
+- Métachamp produit **Fiche technique** (`custom.fiche_technique`, fichier) : le lien de téléchargement n'apparaît qu'aux pros connectés.
+
+### Ce que voit chacun
+
+- **Visiteur** : la page Pros présente l'offre, la gamme **sans prix**, et les boutons « Demander un compte pro » et « Déjà client ? Se connecter ».
+- **Café connecté** : la même page devient un **bon de commande** : toute la gamme avec ses prix pros, la règle de quantité, les prix dégressifs et un seul bouton « Ajouter au panier ». Le paiement se fait ensuite avec les termes de l'entreprise (30 jours).
+
+### À faire par Boris
+
+- [ ] **Tester l'espace pro** : Clients > Entreprises > Café exemple (test) > contact : remplacer l'adresse `cafe-exemple@example.com` par la vôtre (ex. `vous+cafe@gmail.com`), puis se connecter sur la boutique avec cette adresse (code reçu par courriel) et ouvrir `/pages/pros`. *Claude n'a pas pu tester cette vue lui-même : la connexion demande un code envoyé par courriel.*
+- [ ] **Accepter un nouveau café** : quand une demande arrive (courriel du formulaire), Clients > Entreprises > Créer une entreprise, avec le lieu de livraison, les termes de paiement et le contact. Il reçoit les prix pros automatiquement.
+- [ ] **Facultatif : Shopify Forms** (application gratuite de Shopify). Son formulaire « demande de compte grossiste » crée directement la fiche client à valider. À installer depuis l'App Store, puis à ajouter sur la page « Demander un compte pro » (Personnaliser > Ajouter une section > Applications). En attendant, le formulaire de contact suffit.
+- [ ] **Fiches techniques** : pour chaque produit, champ « Fiche technique » > téléverser le PDF.
+- [ ] **Vrais chiffres** : remise de gros, taille des boîtes, palier dégressif, termes de paiement, minimum de commande, jour de livraison (marqueurs `[À REMPLACER]` dans la page Pros).
+
 ---
 
 Sections à venir : B2B (entreprises, catalogues, règles de quantité, paiement à terme), taxes dans Shopify, cueillette et livraison locale, application de créneaux, Shopify Forms, métachamps et métaobjets, traductions, confidentialité (Loi 25), domaine.

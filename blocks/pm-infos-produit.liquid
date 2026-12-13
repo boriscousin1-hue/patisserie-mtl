@@ -1,7 +1,7 @@
 {%- doc -%}
   Informations produit dépliables, lues dans les métachamps custom.* :
   ingrédients, allergènes (+ mention de contamination croisée, toujours affichée), conservation,
-  portions, et instructions de cuisson réservées aux clients pros connectés (customer.b2b?).
+  portions, et instructions de service + fiche technique (custom.fiche_technique, fichier) réservées aux clients pros connectés (customer.b2b?).
   Une rangée sans donnée n'est pas affichée.
 {%- enddoc -%}
 
@@ -48,6 +48,12 @@
       <summary class="pm-infos__summary">{{ 'pm.produit.conservation' | t }}</summary>
       <div class="pm-infos__content">{{ mf.conservation.value | escape | newline_to_br }}</div>
     </details>
+  {%- endif -%}
+
+  {%- if customer and customer.b2b? and mf.fiche_technique != blank -%}
+    <p class="pm-infos__fiche">
+      <a href="{{ mf.fiche_technique.value.url }}" download>{{ 'pm.produit.fiche_technique' | t }}</a>
+    </p>
   {%- endif -%}
 
   {%- if show_cuisson -%}

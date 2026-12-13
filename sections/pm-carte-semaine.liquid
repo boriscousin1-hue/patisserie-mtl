@@ -48,6 +48,7 @@
               <a class="pm-carte__item" href="{{ product.url }}">
                 <span class="pm-carte__line">
                   <span class="pm-carte__name">{{ product.title | escape }}</span>
+                  {%- if section.settings.show_prices -%}
                   <span class="pm-carte__dots" aria-hidden="true"></span>
                   <span class="pm-carte__price">
                     {%- if product.price_varies -%}
@@ -57,6 +58,7 @@
                       {{- product.price | money -}}
                     {%- endif -%}
                   </span>
+                  {%- endif -%}
                 </span>
                 {%- if accroche != blank -%}
                   <span class="pm-carte__desc">{{ accroche | escape }}</span>
@@ -225,6 +227,12 @@
       "type": "collection",
       "id": "collection",
       "label": "t:pm.settings.collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prices",
+      "label": "t:pm.settings.show_prices",
+      "default": true
     },
     {
       "type": "range",

@@ -1,0 +1,313 @@
+{%- comment -%}
+  Espace pro. Client entreprise connecté (customer.b2b?) : commande rapide de toute la gamme sur une page,
+  avec les prix de gros, les quantités par boîte et les prix dégressifs du catalogue B2B.
+  Tout autre visiteur : invitation à demander un compte ou à se connecter, sans aucun prix.
+{%- endcomment -%}
+
+{%- liquid
+  assign is_b2b = false
+  if customer and customer.b2b?
+    assign is_b2b = true
+  endif
+  assign collection = section.settings.collection
+  assign request_url = section.settings.request_url | default: '/pages/demande-compte-pro'
+-%}
+
+{% render 'contrast-override', background_color: section.settings.background_color, section_id: section.id %}
+
+<div class="section-background color-custom-{{ section.id }}"></div>
+<div
+  class="section section--page-width color-custom-{{ section.id }}"
+  style="
+    --pm-pad-top: {{ section.settings.padding_top }}px;
+    --pm-pad-bottom: {{ section.settings.padding_bottom }}px;
+    --pm-accent: {{ settings.color_palette.color4 }};
+    --pm-muted: {{ settings.color_palette.color1 }};
+  "
+>
+  <div class="pm-pro">
+    {%- if is_b2b -%}
+      <h2 class="pm-pro__title">{{ section.settings.heading_b2b | escape }}</h2>
+      <p class="pm-pro__intro">
+        {{ 'pm.pro.welcome' | t: company: customer.current_company.name | escape }}
+      </p>
+      {% render 'pm-cutoff', color: settings.color_palette.color4 %}
+
+      {%- if collection != blank and collection.products.size > 0 -%}
+        <pm-commande-pro data-cart-url="{{ routes.cart_url }}">
+          <form class="pm-pro__form" novalidate>
+            <table class="pm-pro__table">
+              <caption class="visually-hidden">{{ section.settings.heading_b2b | escape }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ 'pm.pro.col_product' | t }}</th>
+                  <th scope="col">{{ 'pm.pro.col_price' | t }}</th>
+                  <th scope="col">{{ 'pm.pro.col_quantity' | t }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for product in collection.products -%}
+                  {%- liquid
+                    assign variant = product.selected_or_first_available_variant
+                    assign rule_min = variant.quantity_rule.min | default: 1
+                    assign rule_step = variant.quantity_rule.increment | default: 1
+                    assign input_id = 'PmPro-' | append: section.id | append: '-' | append: variant.id
+                  -%}
+                  <tr>
+                    <th scope="row" class="pm-pro__product">
+                      {%- if product.featured_image -%}
+                        {{ product.featured_image | image_url: width: 120 | image_tag: width: 60, height: 60, loading: 'lazy', class: 'pm-pro__thumb', alt: '' }}
+                      {%- endif -%}
+                      <span>
+                        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+                        {%- if rule_step > 1 or rule_min > 1 -%}
+                          <small class="pm-pro__rule">
+                            {{- 'pm.pro.rule' | t: min: rule_min, step: rule_step -}}
+                          </small>
+                        {%- endif -%}
+                      </span>
+                    </th>
+                    <td class="pm-pro__price">
+                      {{ variant.price | money }}
+                      {% render 'volume-pricing-info', variant: variant, unique_id: section.id, show_label: true %}
+                    </td>
+                    <td>
+                      <label class="visually-hidden" for="{{ input_id }}">
+                        {{- 'pm.pro.quantity_for' | t: product: product.title | escape -}}
+                      </label>
+                      <input
+                        class="pm-pro__qty"
+                        id="{{ input_id }}"
+                        type="number"
+                        inputmode="numeric"
+                        name="{{ variant.id }}"
+                        value="0"
+                        min="0"
+                        step="{{ rule_step }}"
+                        data-min="{{ rule_min }}"
+                        {% if variant.quantity_rule.max %}max="{{ variant.quantity_rule.max }}"{% endif %}
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+            <p class="pm-pro__message" role="status" aria-live="polite" data-pm-message></p>
+            <button type="submit" class="button">{{ 'pm.pro.add_to_cart' | t }}</button>
+            <template data-pm-error-empty>{{ 'pm.pro.error_empty' | t }}</template>
+            <template data-pm-error-rule>{{ 'pm.pro.error_rule' | t }}</template>
+            <template data-pm-error-generic>{{ 'pm.pro.error_generic' | t }}</template>
+          </form>
+        </pm-commande-pro>
+        <script src="{{ 'pm-commande-pro.js' | asset_url }}" type="module"></script>
+      {%- else -%}
+        <p>{{ 'pm.pro.editor_empty' | t }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <h2 class="pm-pro__title">{{ section.settings.heading_public | escape }}</h2>
+      {%- if section.settings.text_public != blank -%}
+        <div class="pm-pro__intro">{{ section.settings.text_public }}</div>
+      {%- endif -%}
+      <div class="pm-pro__actions">
+        <a class="button" href="{{ request_url }}">{{ 'pm.pro.request_account' | t }}</a>
+        {%- if customer -%}
+          <p class="pm-pro__note">{{ 'pm.pro.not_b2b' | t }}</p>
+        {%- else -%}
+          <a class="pm-pro__login" href="{{ routes.account_login_url }}">{{ 'pm.pro.login' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pm-pro {
+    padding-block: var(--pm-pad-top) var(--pm-pad-bottom);
+    display: grid;
+    gap: 1.25rem;
+    max-width: 60rem;
+  }
+
+  .pm-pro__title {
+    margin: 0;
+  }
+
+  .pm-pro__intro {
+    margin: 0;
+    max-width: 60ch;
+    color: var(--pm-muted, currentColor);
+  }
+
+  .pm-pro__intro p {
+    margin: 0 0 0.75rem;
+  }
+
+  .pm-pro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .pm-pro__login {
+    color: inherit;
+  }
+
+  .pm-pro__note {
+    margin: 0;
+    color: var(--pm-muted, currentColor);
+  }
+
+  .pm-pro__form {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+
+  .pm-pro__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .pm-pro__table th,
+  .pm-pro__table td {
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.15);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .pm-pro__table thead th {
+    font-size: 0.875rem;
+    color: var(--pm-muted, currentColor);
+    font-weight: 400;
+  }
+
+  .pm-pro__product {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 400;
+  }
+
+  .pm-pro__product a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  .pm-pro__thumb {
+    width: 3rem;
+    height: 3rem;
+    object-fit: cover;
+    flex: none;
+  }
+
+  .pm-pro__rule {
+    display: block;
+    color: var(--pm-muted, currentColor);
+  }
+
+  .pm-pro__price {
+    white-space: nowrap;
+  }
+
+  .pm-pro__qty {
+    width: 5.5rem;
+    padding: 0.5rem;
+    font: inherit;
+    border: 1px solid var(--pm-muted, currentColor);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+  }
+
+  .pm-pro__message {
+    margin: 0;
+    min-height: 1.5em;
+    color: var(--pm-accent, currentColor);
+  }
+
+  @media screen and (max-width: 749px) {
+    .pm-pro__thumb {
+      display: none;
+    }
+
+    .pm-pro__table th,
+    .pm-pro__table td {
+      padding-inline: 0.25rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:pm.sections.commande_pro",
+  "tag": "section",
+  "class": "pm-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:pm.settings.commande_pro_info"
+    },
+    {
+      "type": "text",
+      "id": "heading_public",
+      "label": "t:pm.settings.heading_public",
+      "default": "t:pm.defaults.pro_heading_public"
+    },
+    {
+      "type": "richtext",
+      "id": "text_public",
+      "label": "t:pm.settings.text_public",
+      "default": "t:pm.defaults.pro_text_public"
+    },
+    {
+      "type": "url",
+      "id": "request_url",
+      "label": "t:pm.settings.request_url"
+    },
+    {
+      "type": "text",
+      "id": "heading_b2b",
+      "label": "t:pm.settings.heading_b2b",
+      "default": "t:pm.defaults.pro_heading_b2b"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:pm.settings.collection"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:pm.settings.background_color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:pm.settings.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:pm.settings.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 8,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:pm.sections.commande_pro"
+    }
+  ]
+}
+{% endschema %}

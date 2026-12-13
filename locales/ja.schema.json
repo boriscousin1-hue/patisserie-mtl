@@ -1139,7 +1139,8 @@
     "sections": {
       "carte": "Weekly menu",
       "etapes": "How it works (steps)",
-      "partenaires": "Partner locations"
+      "partenaires": "Partner locations",
+      "commande_pro": "Wholesale order"
     },
     "blocks": {
       "cutoff": "Order deadline",
@@ -1173,7 +1174,14 @@
       "cross_contamination": "Cross-contamination notice (optional)",
       "cross_contamination_info": "Leave empty to use the default text, translated automatically. Text entered here replaces the default in every language.",
       "preorder_group": "Preorder",
-      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time."
+      "cutoff_block_info": "Deadline and bake days are set in Theme settings > Preorder. Dates are calculated in Montreal time.",
+      "commande_pro_info": "Signed-in business customers see the quick order form with their prices. Other visitors see the invitation to request an account, without prices.",
+      "heading_public": "Heading for visitors",
+      "text_public": "Text for visitors",
+      "request_url": "“Request an account” link",
+      "heading_b2b": "Heading for business customers",
+      "numbered": "Numbered steps",
+      "show_prices": "Show prices"
     },
     "days": {
       "sunday": "Sunday",
@@ -1195,7 +1203,10 @@
       "step3_title": "Enjoy on Saturday",
       "step3_text": "Ideally with a coffee, right away.",
       "partenaires_heading": "Where to find us",
-      "partenaires_link": "See all locations"
+      "partenaires_link": "See all locations",
+      "pro_heading_public": "Order as a business",
+      "pro_text_public": "<p>With a wholesale account, you see your prices and place your weekly order in a few clicks.</p>",
+      "pro_heading_b2b": "This week's order"
     }
   }
 }

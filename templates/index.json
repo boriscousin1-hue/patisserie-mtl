@@ -290,7 +290,7 @@
               "type": "text",
               "name": "Texte",
               "settings": {
-                "text": "<p>Des pâtisseries individuelles que toute la table peut manger, même avec une allergie au lait ou aux œufs. Livrées chaque semaine.</p>",
+                "text": "<p>Des pâtisseries individuelles sans lait ni œufs dans la recette : vos clients véganes commandent le même dessert que les autres. Livrées chaque semaine.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "type_preset": "custom",
